@@ -3,6 +3,7 @@ import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { fmt } from '../../lib/math';
 import { ScaleBarFig } from './problems';
+import MapDemo from './MapDemo';
 
 // ---------------- 格子畫板：放大與縮小 ----------------
 
@@ -16,9 +17,35 @@ interface Shape {
 
 const SHAPES: Shape[] = [
   // 小房子：正方形牆面 + 屋頂，面積 12 格
-  { name: '🏠 小房子', points: [[0, 4], [0, 2], [2, 0], [4, 2], [4, 4]], side: [4, 0], angleAt: 2, angleDeg: 90 },
+  {
+    name: '🏠 小房子',
+    points: [
+      [0, 4],
+      [0, 2],
+      [2, 0],
+      [4, 2],
+      [4, 4],
+    ],
+    side: [4, 0],
+    angleAt: 2,
+    angleDeg: 90,
+  },
   // 箭頭：面積 10 格
-  { name: '➡️ 箭頭', points: [[0, 1], [3, 1], [3, 0], [5, 2], [3, 4], [3, 3], [0, 3]], side: [6, 5], angleAt: 3, angleDeg: 90 },
+  {
+    name: '➡️ 箭頭',
+    points: [
+      [0, 1],
+      [3, 1],
+      [3, 0],
+      [5, 2],
+      [3, 4],
+      [3, 3],
+      [0, 3],
+    ],
+    side: [6, 5],
+    angleAt: 3,
+    angleDeg: 90,
+  },
 ];
 
 const FACTORS = [
@@ -43,7 +70,21 @@ function sideLen(pts: [number, number][], [i, j]: [number, number]): number {
 
 const CELL = 22;
 
-function GridShape({ pts, side, angleAt, angleDeg, color, label }: { pts: [number, number][]; side: [number, number]; angleAt: number; angleDeg: number; color: string; label: string }) {
+function GridShape({
+  pts,
+  side,
+  angleAt,
+  angleDeg,
+  color,
+  label,
+}: {
+  pts: [number, number][];
+  side: [number, number];
+  angleAt: number;
+  angleDeg: number;
+  color: string;
+  label: string;
+}) {
   const maxX = Math.max(...pts.map((p) => p[0]));
   const maxY = Math.max(...pts.map((p) => p[1]));
   const cols = Math.ceil(maxX) + 2;
@@ -55,20 +96,54 @@ function GridShape({ pts, side, angleAt, angleDeg, color, label }: { pts: [numbe
   const len = sideLen(pts, side);
   return (
     <figure className="flex flex-col items-center">
-      <svg viewBox={`0 0 ${cols * CELL} ${rows * CELL + 4}`} width={cols * CELL} height={rows * CELL + 4} className="h-auto max-w-full" role="img" aria-label={`${label}，標示邊長 ${fmt(len)} 格，角 ${angleDeg} 度`}>
+      <svg
+        viewBox={`0 0 ${cols * CELL} ${rows * CELL + 4}`}
+        width={cols * CELL}
+        height={rows * CELL + 4}
+        className="h-auto max-w-full"
+        role="img"
+        aria-label={`${label}，標示邊長 ${fmt(len)} 格，角 ${angleDeg} 度`}
+      >
         {Array.from({ length: cols + 1 }, (_, i) => (
           <line key={`c${i}`} x1={i * CELL} y1={0} x2={i * CELL} y2={rows * CELL} stroke="#e2e8f0" />
         ))}
         {Array.from({ length: rows + 1 }, (_, i) => (
           <line key={`r${i}`} x1={0} y1={i * CELL} x2={cols * CELL} y2={i * CELL} stroke="#e2e8f0" />
         ))}
-        <polygon points={pts.map((p) => P(p).join(',')).join(' ')} fill={color} fillOpacity={0.55} stroke="#0f172a" strokeWidth={2.5} strokeLinejoin="round" />
+        <polygon
+          points={pts.map((p) => P(p).join(',')).join(' ')}
+          fill={color}
+          fillOpacity={0.55}
+          stroke="#0f172a"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
         <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#be123c" strokeWidth={5} strokeLinecap="round" />
         <circle cx={vx} cy={vy} r={9} fill="#0ea5e9" fillOpacity={0.35} stroke="#0369a1" strokeWidth={2} />
-        <text x={vx} y={vy - 12} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0369a1" stroke="white" strokeWidth="3" paintOrder="stroke">
+        <text
+          x={vx}
+          y={vy - 12}
+          textAnchor="middle"
+          fontSize="13"
+          fontWeight="bold"
+          fill="#0369a1"
+          stroke="white"
+          strokeWidth="3"
+          paintOrder="stroke"
+        >
           {angleDeg}°
         </text>
-        <text x={(ax + bx) / 2} y={(ay + by) / 2 + 18} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#be123c" stroke="white" strokeWidth="3" paintOrder="stroke">
+        <text
+          x={(ax + bx) / 2}
+          y={(ay + by) / 2 + 18}
+          textAnchor="middle"
+          fontSize="13"
+          fontWeight="bold"
+          fill="#be123c"
+          stroke="white"
+          strokeWidth="3"
+          paintOrder="stroke"
+        >
           {fmt(len)} 格
         </text>
       </svg>
@@ -111,7 +186,14 @@ function GridEnlarger() {
       <div className="flex flex-wrap items-end justify-center gap-6 overflow-x-auto rounded-2xl bg-slate-50 p-4">
         <GridShape pts={shape.points} side={shape.side} angleAt={shape.angleAt} angleDeg={shape.angleDeg} color="#fcd34d" label="原圖" />
         <span className="self-center text-3xl text-slate-400">→</span>
-        <GridShape pts={scaled} side={shape.side} angleAt={shape.angleAt} angleDeg={shape.angleDeg} color="#7dd3fc" label={k === 0.5 ? '1/2 縮小圖' : `${k} 倍放大圖`} />
+        <GridShape
+          pts={scaled}
+          side={shape.side}
+          angleAt={shape.angleAt}
+          angleDeg={shape.angleDeg}
+          color="#7dd3fc"
+          label={k === 0.5 ? '1/2 縮小圖' : `${k} 倍放大圖`}
+        />
       </div>
 
       <div className="grid gap-3 text-lg sm:grid-cols-3">
@@ -203,7 +285,12 @@ function MapScale() {
     <Card title="彩虹島地圖：用比例尺算出真實距離" icon="🗺️">
       <p className="text-lg text-slate-600">點兩個地點，量出地圖上的距離（每一格是 1 公分），再選一個比例尺算出實際距離。</p>
       <div className="overflow-x-auto">
-        <svg viewBox={`0 0 ${MAP_W * PX} ${MAP_H * PX}`} className="w-full rounded-2xl" role="img" aria-label="虛構的彩虹島地圖，每格 1 公分">
+        <svg
+          viewBox={`0 0 ${MAP_W * PX} ${MAP_H * PX}`}
+          className="w-full rounded-2xl"
+          role="img"
+          aria-label="虛構的彩虹島地圖，每格 1 公分"
+        >
           <rect width={MAP_W * PX} height={MAP_H * PX} fill="#bae6fd" />
           <path
             d="M 40 60 Q 120 10 260 40 Q 400 20 470 90 Q 520 170 470 250 Q 380 310 240 290 Q 110 300 50 240 Q 0 150 40 60 Z"
@@ -240,12 +327,36 @@ function MapScale() {
           {PLACES.map((pl) => {
             const on = sel.includes(pl.id);
             return (
-              <g key={pl.id} onClick={() => click(pl.id)} style={{ cursor: 'pointer' }} role="button" aria-pressed={on} aria-label={pl.name}>
-                <circle cx={pl.x * PX} cy={pl.y * PX} r={18} fill={on ? '#fbbf24' : 'white'} stroke={on ? '#b45309' : '#64748b'} strokeWidth="3" />
+              <g
+                key={pl.id}
+                onClick={() => click(pl.id)}
+                style={{ cursor: 'pointer' }}
+                role="button"
+                aria-pressed={on}
+                aria-label={pl.name}
+              >
+                <circle
+                  cx={pl.x * PX}
+                  cy={pl.y * PX}
+                  r={18}
+                  fill={on ? '#fbbf24' : 'white'}
+                  stroke={on ? '#b45309' : '#64748b'}
+                  strokeWidth="3"
+                />
                 <text x={pl.x * PX} y={pl.y * PX + 7} textAnchor="middle" fontSize="20">
                   {pl.icon}
                 </text>
-                <text x={pl.x * PX} y={pl.y * PX + 36} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a" stroke="white" strokeWidth="4" paintOrder="stroke">
+                <text
+                  x={pl.x * PX}
+                  y={pl.y * PX + 36}
+                  textAnchor="middle"
+                  fontSize="13"
+                  fontWeight="bold"
+                  fill="#0f172a"
+                  stroke="white"
+                  strokeWidth="4"
+                  paintOrder="stroke"
+                >
                   {pl.name}
                 </text>
               </g>
@@ -295,7 +406,8 @@ function MapScale() {
             </div>
           </div>
           <MascotSays mood="cheer" size={64}>
-            從{p.name}到{q.name}，地圖上{exact ? '' : '大約 '}{d} 公分，實際大約是 <b>{realCm >= 100000 ? `${fmt(realCm / 100000)} 公里` : `${fmt(realCm / 100)} 公尺`}</b>！
+            從{p.name}到{q.name}，地圖上{exact ? '' : '大約 '}
+            {d} 公分，實際大約是 <b>{realCm >= 100000 ? `${fmt(realCm / 100000)} 公里` : `${fmt(realCm / 100)} 公尺`}</b>！
             {!exact && <span className="block text-base text-slate-500">（斜的距離不是整數公分，這裡四捨五入到 0.1 公分）</span>}
           </MascotSays>
         </>
@@ -307,6 +419,7 @@ function MapScale() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <MapDemo />
       <GridEnlarger />
       <MapScale />
     </div>

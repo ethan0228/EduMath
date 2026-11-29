@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import DiscountDemo from './DiscountDemo';
 import { Btn, Card } from '../../components/Card';
 import { F } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
@@ -105,7 +106,7 @@ function StationeryShop() {
   const winner = promo < disc ? 'a' : promo > disc ? 'b' : 'same';
 
   return (
-    <Card title="阿數文具店：打折怎麼算？" icon="🏷️">
+    <Card title="轉角文具店：打折怎麼算？" icon="🏷️">
       <div className="flex flex-wrap gap-2">
         {ITEMS.map((it) => (
           <Btn key={it.name} active={it === item} onClick={() => { setItem(it); setGuess(null); }}>
@@ -178,6 +179,7 @@ function StationeryShop() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <DiscountDemo />
       <HundredGrid />
       <StationeryShop />
     </div>

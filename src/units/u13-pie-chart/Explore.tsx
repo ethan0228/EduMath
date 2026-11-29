@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import StripToPieDemo from './StripToPieDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { parseNumber } from '../../engine/parse';
@@ -253,6 +254,7 @@ function ReadingPractice() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <StripToPieDemo />
       <PieMaker />
       <ReadingPractice />
     </div>

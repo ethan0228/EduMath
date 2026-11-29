@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import BlocksDemo from './BlocksDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { isPrime, primeFactors } from '../../lib/math';
@@ -255,6 +256,7 @@ function FactorTree() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <BlocksDemo />
       <PrimeSieve />
       <FactorTree />
     </div>

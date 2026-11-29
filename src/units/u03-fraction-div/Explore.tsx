@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PourDemo from './PourDemo';
 import { Btn, Card } from '../../components/Card';
 import { F, ShowFrac } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
@@ -203,6 +204,7 @@ function WhyFlip({ a, b, L, A, B }: { a: Fraction; b: Fraction; L: number; A: nu
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <PourDemo />
       <BarModel />
     </div>
   );

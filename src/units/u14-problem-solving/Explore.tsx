@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ChickenRabbitDemo from './ChickenRabbitDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 
@@ -255,6 +256,7 @@ function TablePattern() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <ChickenRabbitDemo />
       <ChickenRabbit />
       <SumDiffBars />
       <TablePattern />

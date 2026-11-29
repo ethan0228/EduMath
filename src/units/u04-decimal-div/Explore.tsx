@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import CoinDemo from './CoinDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { round } from '../../lib/math';
@@ -289,6 +290,7 @@ function DivisorSlider() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <CoinDemo />
       <StepGuide />
       <DivisorSlider />
     </div>

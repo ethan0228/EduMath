@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BusDemo from './BusDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { fmt } from '../../lib/math';
@@ -280,6 +281,7 @@ function ConversionLadder() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <BusDemo />
       <Race />
       <ConversionLadder />
     </div>

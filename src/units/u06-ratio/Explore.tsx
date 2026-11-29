@@ -3,6 +3,7 @@ import { Btn, Card } from '../../components/Card';
 import { F, ShowFrac } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
 import { frac, gcd, simplify } from '../../lib/math';
+import MixDemo from './MixDemo';
 
 // ---------------- 果汁調配器 ----------------
 
@@ -51,11 +52,21 @@ function Stepper({ label, value, onChange, color }: { label: string; value: numb
     <div className="flex items-center justify-between gap-2">
       <span className={`text-base font-semibold ${color}`}>{label}</span>
       <div className="flex items-center gap-1">
-        <button type="button" aria-label={`${label}減 1`} onClick={() => onChange(Math.max(0, value - 1))} className="h-9 w-9 rounded-lg bg-slate-100 text-xl font-bold hover:bg-slate-200">
+        <button
+          type="button"
+          aria-label={`${label}減 1`}
+          onClick={() => onChange(Math.max(0, value - 1))}
+          className="h-9 w-9 rounded-lg bg-slate-100 text-xl font-bold hover:bg-slate-200"
+        >
           −
         </button>
         <span className="w-8 text-center text-2xl font-bold">{value}</span>
-        <button type="button" aria-label={`${label}加 1`} onClick={() => onChange(Math.min(MAX_CUPS, value + 1))} className="h-9 w-9 rounded-lg bg-slate-100 text-xl font-bold hover:bg-slate-200">
+        <button
+          type="button"
+          aria-label={`${label}加 1`}
+          onClick={() => onChange(Math.min(MAX_CUPS, value + 1))}
+          className="h-9 w-9 rounded-lg bg-slate-100 text-xl font-bold hover:bg-slate-200"
+        >
           +
         </button>
       </div>
@@ -72,7 +83,10 @@ function CupPanel({ name, mix, setMix }: { name: string; mix: Mix; setMix: (m: M
         <Stepper label="💧 水" color="text-sky-600" value={mix.water} onChange={(water) => setMix({ ...mix, water })} />
       </div>
       <p className="text-lg">
-        原汁 : 水 = <b className="font-mono">{mix.juice} : {mix.water}</b>
+        原汁 : 水 ={' '}
+        <b className="font-mono">
+          {mix.juice} : {mix.water}
+        </b>
       </p>
       <p className="text-lg">
         比值 ={' '}
@@ -114,15 +128,17 @@ function JuiceMixer() {
     if (cmp === 0) {
       verdict = (
         <>
-          兩杯<b>一樣濃</b>！比值都是 <ShowFrac f={simplify(frac(a.juice, a.water))} />，<b>比值相等的比就是相等的比</b>：{a.juice} : {a.water} = {b.juice} : {b.water}
+          兩杯<b>一樣濃</b>！比值都是 <ShowFrac f={simplify(frac(a.juice, a.water))} />，<b>比值相等的比就是相等的比</b>：{a.juice} :{' '}
+          {a.water} = {b.juice} : {b.water}
         </>
       );
     } else {
       const denser = cmp > 0 ? 'A' : 'B';
       verdict = (
         <>
-          <b>{denser} 杯比較濃</b>！比值比一比：<ShowFrac f={simplify(frac(a.juice, a.water))} />{' '}
-          {cmp > 0 ? '>' : '<'} <ShowFrac f={simplify(frac(b.juice, b.water))} />，比值越大，原汁越多、越濃。
+          <b>{denser} 杯比較濃</b>！比值比一比：
+          <ShowFrac f={simplify(frac(a.juice, a.water))} /> {cmp > 0 ? '>' : '<'} <ShowFrac f={simplify(frac(b.juice, b.water))} />
+          ，比值越大，原汁越多、越濃。
           {a.juice - a.water === b.juice - b.water && (
             <span className="block text-rose-700">注意：兩杯「水都比原汁多 {a.water - a.juice} 杯」，濃度卻不一樣喔！</span>
           )}
@@ -265,7 +281,8 @@ function EqualRatioTable() {
           '按按看 ×2、×3、÷2，觀察「比值」有沒有改變？'
         ) : (
           <>
-            前項和後項同乘或同除以同一個數，比值都是 <F n={simplify(frac(base[0], base[1])).n} d={simplify(frac(base[0], base[1])).d} />，所以這些比都相等！
+            前項和後項同乘或同除以同一個數，比值都是 <F n={simplify(frac(base[0], base[1])).n} d={simplify(frac(base[0], base[1])).d} />
+            ，所以這些比都相等！
           </>
         )}
       </MascotSays>
@@ -276,6 +293,7 @@ function EqualRatioTable() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <MixDemo />
       <JuiceMixer />
       <EqualRatioTable />
     </div>

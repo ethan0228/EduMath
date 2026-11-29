@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import PrismDemo from './PrismDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { fmt } from '../../lib/math';
@@ -255,6 +256,7 @@ function NetExplorer() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <PrismDemo />
       <StackBuilder />
       <NetExplorer />
     </div>

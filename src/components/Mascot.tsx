@@ -1,4 +1,4 @@
-// 原創吉祥物「阿數」：一隻戴眼鏡、愛算數的圓滾滾小貓頭鷹
+// 原創吉祥物「P.E.」（Principal Ethan）：一隻戴眼鏡、愛算數的圓滾滾小貓頭鷹
 export type Mood = 'happy' | 'cheer' | 'think' | 'wave';
 
 export default function Mascot({ mood = 'happy', size = 96, className = '' }: { mood?: Mood; size?: number; className?: string }) {
@@ -39,7 +39,7 @@ export default function Mascot({ mood = 'happy', size = 96, className = '' }: { 
       height={size}
       className={`${mood === 'cheer' ? 'animate-bounce' : ''} ${className}`}
       role="img"
-      aria-label="吉祥物阿數"
+      aria-label="吉祥物 P.E."
     >
       {/* 身體 */}
       {leftWing}
@@ -53,6 +53,15 @@ export default function Mascot({ mood = 'happy', size = 96, className = '' }: { 
       {/* 耳羽 */}
       <path d="M24 36 l-4 -16 l14 10 z" fill="#f59e0b" />
       <path d="M76 36 l4 -16 l-14 10 z" fill="#f59e0b" />
+      {/* 學士帽：帽身寫著 P.E. */}
+      <path d="M31 17 h38 v11 q-19 6 -38 0 z" fill="#1e3a8a" />
+      <text x="50" y="27" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#fcd34d">
+        P.E.
+      </text>
+      <path d="M10 13 L50 2 L90 13 L50 22 z" fill="#1e40af" stroke="#172554" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="50" cy="12" r="2.2" fill="#fcd34d" />
+      <path d="M50 12 L84 15 V29" stroke="#fcd34d" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <path d="M81.5 29 h5 l1 6 h-7 z" fill="#fcd34d" />
       {/* 眼鏡 */}
       <circle cx="40" cy="46" r="11" fill="#fff" stroke="#0ea5e9" strokeWidth="3" />
       <circle cx="60" cy="46" r="11" fill="#fff" stroke="#0ea5e9" strokeWidth="3" />
@@ -67,7 +76,7 @@ export default function Mascot({ mood = 'happy', size = 96, className = '' }: { 
       <path d="M40 92 l-3 5 m3 -5 l0 6 m0 -6 l3 5" stroke="#ea580c" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M60 92 l-3 5 m3 -5 l0 6 m0 -6 l3 5" stroke="#ea580c" strokeWidth="2.5" strokeLinecap="round" />
       {mood === 'think' && (
-        <text x="86" y="22" fontSize="18" fontWeight="bold" fill="#0ea5e9">
+        <text x="4" y="40" fontSize="18" fontWeight="bold" fill="#0ea5e9">
           ?
         </text>
       )}

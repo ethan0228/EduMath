@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import FrogDemo from './FrogDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { gcd, lcm, primeFactors } from '../../lib/math';
@@ -319,6 +320,7 @@ function BusTimeline() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <FrogDemo />
       <FactorVenn />
       <TileWall />
       <BusTimeline />

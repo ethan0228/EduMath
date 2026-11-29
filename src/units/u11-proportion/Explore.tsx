@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import PencilDemo from './PencilDemo';
 import { Btn, Card } from '../../components/Card';
 import { ShowFrac } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
@@ -264,6 +265,7 @@ function SortGame() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <PencilDemo />
       <RelationLab />
       <SortGame />
     </div>

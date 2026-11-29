@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ShopDemo from './ShopDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { parse, Render, ruleFor, steps, ShowNum } from './expr';
@@ -212,6 +213,7 @@ function AreaModel() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <ShopDemo />
       <ExpressionBlocks />
       <AreaModel />
     </div>

@@ -4,6 +4,7 @@ import { F } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
 import { fmt, frac, simplify } from '../../lib/math';
 import { sectorPath } from './figures';
+import WheelDemo from './WheelDemo';
 
 // ---------------- 切披薩拼長方形 ----------------
 
@@ -59,7 +60,11 @@ function PizzaToRectangle() {
             fill={k < half ? (k % 2 ? '#38bdf8' : '#7dd3fc') : k % 2 ? '#fb923c' : '#fdba74'}
             stroke="white"
             strokeWidth="1"
-            style={{ transform: transformFor(k), transition: 'transform 1.1s ease-in-out', transitionDelay: `${(k % half) * (0.4 / half)}s` }}
+            style={{
+              transform: transformFor(k),
+              transition: 'transform 1.1s ease-in-out',
+              transitionDelay: `${(k % half) * (0.4 / half)}s`,
+            }}
           />
         ))}
         {rearranged && (
@@ -115,7 +120,15 @@ function PiRuler() {
       <p className="text-lg text-slate-600">把圓滾一圈，量量看圓周長裡可以放幾條直徑？</p>
       <label className="flex items-center gap-3 text-lg">
         直徑
-        <input type="range" min={1} max={6} value={d} onChange={(e) => setD(Number(e.target.value))} className="w-48 accent-sky-600" aria-label="直徑" />
+        <input
+          type="range"
+          min={1}
+          max={6}
+          value={d}
+          onChange={(e) => setD(Number(e.target.value))}
+          className="w-48 accent-sky-600"
+          aria-label="直徑"
+        />
         <b>{d} 公分</b>
       </label>
       <svg viewBox="0 0 600 120" className="w-full" role="img" aria-label="圓周長和直徑的比較">
@@ -169,18 +182,36 @@ function SectorExplorer() {
         <div className="space-y-4 text-lg">
           <label className="flex items-center gap-3">
             圓心角
-            <input type="range" min={15} max={360} step={15} value={angle} onChange={(e) => setAngle(Number(e.target.value))} className="w-44 accent-amber-500" aria-label="圓心角" />
+            <input
+              type="range"
+              min={15}
+              max={360}
+              step={15}
+              value={angle}
+              onChange={(e) => setAngle(Number(e.target.value))}
+              className="w-44 accent-amber-500"
+              aria-label="圓心角"
+            />
             <b>{angle}°</b>
           </label>
           <label className="flex items-center gap-3">
             半徑
-            <input type="range" min={1} max={20} value={r} onChange={(e) => setR(Number(e.target.value))} className="w-44 accent-sky-600" aria-label="半徑" />
+            <input
+              type="range"
+              min={1}
+              max={20}
+              value={r}
+              onChange={(e) => setR(Number(e.target.value))}
+              className="w-44 accent-sky-600"
+              aria-label="半徑"
+            />
             <b>{r} 公分</b>
           </label>
           <div className="rounded-2xl bg-amber-50 p-4 leading-loose">
             扇形佔整個圓的 {angle}/360 = {part.d === 1 ? part.n : <F n={part.n} d={part.d} />}
             <br />
-            面積 = {r} × {r} × 3.14 × {part.d === 1 ? part.n : <F n={part.n} d={part.d} />} = <b className="text-xl">{fmt(area)}</b> 平方公分
+            面積 = {r} × {r} × 3.14 × {part.d === 1 ? part.n : <F n={part.n} d={part.d} />} = <b className="text-xl">{fmt(area)}</b>{' '}
+            平方公分
           </div>
         </div>
       </div>
@@ -191,6 +222,7 @@ function SectorExplorer() {
 export default function Explore() {
   return (
     <div className="space-y-6">
+      <WheelDemo />
       <PiRuler />
       <PizzaToRectangle />
       <SectorExplorer />

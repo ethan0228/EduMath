@@ -1,4 +1,4 @@
-# 數學探險島 — 國小六年級數學互動學習網站
+# P.E.的數學探險島 — 國小六年級數學互動學習網站
 
 依 108 課綱設計，給國小六年級學生使用的數學互動網站。完整規劃見 [PLAN.md](PLAN.md)。
 
@@ -20,7 +20,7 @@ npm run preview  # 預覽正式版（可測試離線功能）
 | `src/units/uXX-*/` | 每個單元：`Explore`（互動探索）、`Lesson`（重點）、`problems.tsx`（出題器＋迷思診斷） |
 | `src/engine/` | 題目型別、答案解析與判分、適性難度 |
 | `src/store/progress.tsx` | 學習進度（只存在瀏覽器 localStorage，不收集個資） |
-| `src/components/` | 共用元件：題目卡、答案輸入、分數顯示、吉祥物「阿數」 |
+| `src/components/` | 共用元件：題目卡、答案輸入、分數顯示、吉祥物「P.E.」 |
 
 ## 新增一個單元
 

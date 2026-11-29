@@ -40,7 +40,18 @@ export default function Layout() {
       <main className="mx-auto max-w-5xl px-4 py-6">
         <Outlet />
       </main>
-      <footer className="pb-6 text-center text-sm text-slate-400">國小六年級數學・依 108 課綱設計・學習紀錄只存在這台裝置</footer>
+      <footer className="space-y-1 pb-6 text-center text-sm text-slate-400">
+        <p>國小六年級數學・依 108 課綱設計・學習紀錄只存在這台裝置</p>
+        <p>
+          意見回饋：
+          <a
+            href={`mailto:ethan0228@gmail.com?subject=${encodeURIComponent(`P.E.的數學探險島 意見回饋（v${__APP_VERSION__}）`)}`}
+            className="text-sky-600 underline hover:text-sky-800"
+          >
+            ethan0228@gmail.com
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }

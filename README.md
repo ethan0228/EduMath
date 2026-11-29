@@ -2,6 +2,10 @@
 
 依 108 課綱設計，給國小六年級學生使用的數學互動網站。完整規劃見 [PLAN.md](PLAN.md)。
 
+🌐 **網站：<https://ethan0228.github.io/EduMath/>**（測試中）
+
+推到 `main` 後，GitHub Actions 會自動測試、打包並部署到 GitHub Pages（設定在 `.github/workflows/deploy.yml`）。版本號取自 `package.json`，顯示在網站左上角。
+
 ## 開發
 
 ```bash

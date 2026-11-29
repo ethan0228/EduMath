@@ -14,7 +14,12 @@ export default function Layout() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2">
           <Link to="/" className="flex items-center gap-2 text-white">
             <Mascot size={52} mood="wave" />
-            <span className="text-2xl font-black tracking-wide">P.E.的數學探險島</span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-2xl font-black tracking-wide">P.E.的數學探險島</span>
+              <span className="text-xs font-medium text-sky-100" title={`打包日期 ${__BUILD_DATE__}`}>
+                v{__APP_VERSION__}（測試中）・{__BUILD_DATE__}
+              </span>
+            </span>
           </Link>
           <nav className="flex items-center gap-1">
             <NavLink to="/" end className={navCls}>

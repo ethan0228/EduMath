@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import pkg from './package.json' with { type: 'json' };
 
 /**
  * 產生離線用的 Service Worker：
@@ -60,6 +61,11 @@ self.addEventListener('fetch', (e) => {
 
 export default defineConfig({
   base: './',
+  // 版本號與打包日期，顯示在網站左上角
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
   plugins: [react(), tailwindcss(), offlineServiceWorker()],
   test: { environment: 'node' },
 });

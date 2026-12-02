@@ -16,7 +16,7 @@ function SubmitButton({ disabled }: { disabled?: boolean }) {
     <button
       type="submit"
       disabled={disabled}
-      className="rounded-xl bg-sky-600 px-6 py-3 text-xl font-bold text-white shadow hover:bg-sky-700 disabled:opacity-40"
+      className="rounded-xl bg-sky-700 px-6 py-3 text-xl font-bold text-white shadow hover:bg-sky-800 disabled:opacity-40"
     >
       送出答案
     </button>
@@ -93,7 +93,7 @@ export default function AnswerInput({ spec, disabled, onSubmit }: Props) {
           {spec.unit && <span className="text-xl text-slate-600">{spec.unit}</span>}
         </div>
         <SubmitButton disabled={disabled} />
-        <p className="w-full text-sm text-slate-500">整數答案只填「整數」格；帶分數或假分數都可以。</p>
+        <p className="w-full text-sm text-slate-600">答案是整數時，只要填「整數」格。分數可以寫成帶分數或假分數。</p>
       </form>
     );
   }

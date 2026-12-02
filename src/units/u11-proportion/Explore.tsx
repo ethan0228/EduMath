@@ -135,7 +135,7 @@ function RelationLab() {
         ))}
       </div>
 
-      <div className="max-w-full overflow-hidden">
+      <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="數量關係表">
         <RelTable xLabel={`x：${s.xName}`} yLabel={`y：${s.yName}`} xs={[...tableXs, ...(done ? [] : [nextX])]} ys={[...tableXs.map((x) => relY(s.kind, s.c, x)), ...(done ? [] : [null])]} />
       </div>
 
@@ -157,8 +157,7 @@ function RelationLab() {
       )}
       {msg && <p className="rounded-xl bg-sky-50 p-3 text-lg text-sky-900">{msg}</p>}
 
-      <div className="grid items-start gap-4 md:grid-cols-2">
-        <Plot s={s} xs={shown} />
+      <div>
         <div className="space-y-2">
           <p className="text-base font-bold text-slate-500">每一欄算算看：</p>
           {OPS.map((op) => {
@@ -178,12 +177,16 @@ function RelationLab() {
           })}
         </div>
       </div>
+      <details className="rounded-xl bg-slate-50 p-4">
+        <summary className="cursor-pointer text-lg font-bold">延伸閱讀：把表格的數量畫成點</summary>
+        <Plot s={s} xs={shown} />
+      </details>
 
       <MascotSays mood={count >= 3 ? 'cheer' : 'think'} size={64}>
         {count >= 3 ? (
           <>
             這是「<b>{KIND_NAME[s.kind]}</b>」，可以寫成 <b className="font-mono">{s.kind === 'diff' ? `y = x + ${s.c}` : formulaOf(s.kind, s.c)}</b>
-            {s.kind === 'prop' ? '。點都排在一條通過 0 的直線上！' : s.kind === 'diff' ? '。兩個量一起變大，但不是正比喔！' : '。'}
+            {s.kind === 'prop' ? '。用總價除以枝數，每次都得到一枝的價錢！' : '。'}
           </>
         ) : (
           '多看幾欄，找找看哪一列的數字一直不變？'
@@ -220,8 +223,8 @@ function SortGame() {
   const score = Object.entries(answers).filter(([i, a]) => CARDS[Number(i)].proportional === a).length;
   const finished = Object.keys(answers).length === CARDS.length;
   return (
-    <Card title="分分看：是不是正比？" icon="🧺">
-      <p className="text-lg text-slate-600">一起變大不一定是正比！看看 y ÷ x 是不是都一樣。</p>
+    <Card title="比一比：每一欄的商都一樣嗎？" icon="🧺">
+      <p className="text-lg text-slate-600">用下面那一列的數除以上面那一列的數，看每一欄的答案是不是都一樣。</p>
       <div className="grid gap-3 md:grid-cols-2">
         {CARDS.map((c, i) => {
           const a = answers[i];
@@ -233,13 +236,13 @@ function SortGame() {
               <RelTable xLabel={c.xName} yLabel={c.yName} xs={c.xs} ys={c.ys} />
               {!answered ? (
                 <div className="flex gap-2">
-                  <Btn onClick={() => setAnswers((s) => ({ ...s, [i]: true }))}>是正比</Btn>
-                  <Btn onClick={() => setAnswers((s) => ({ ...s, [i]: false }))}>不是正比</Btn>
+                  <Btn onClick={() => setAnswers((s) => ({ ...s, [i]: true }))}>商都一樣</Btn>
+                  <Btn onClick={() => setAnswers((s) => ({ ...s, [i]: false }))}>商不一樣</Btn>
                 </div>
               ) : (
                 <p className="text-base">
                   <b>{right ? '✓ 答對了！' : '✗ 再想想：'}</b>
-                  {c.proportional ? '是正比。' : '不是正比。'}
+                  {c.proportional ? '商都一樣。' : '商不一樣。'}
                   {c.why}
                 </p>
               )}
@@ -255,7 +258,7 @@ function SortGame() {
       </div>
       {finished && (
         <MascotSays mood="cheer" size={64}>
-          判斷正比的祕訣：<b>y ÷ x 都一樣</b>，而且 x 變成幾倍，y 也變成幾倍！
+          如果每一份都一樣多，份數變成幾倍，全部也會變成幾倍！
         </MascotSays>
       )}
     </Card>

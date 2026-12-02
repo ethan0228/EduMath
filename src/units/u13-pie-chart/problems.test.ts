@@ -60,6 +60,13 @@ describe('unit 13 圓形圖', () => {
     expect(r.pcts.reduce((a, b) => a + b, 0)).toBe(100);
   });
 
+  it('keeps five visible categories when random data cannot be used', () => {
+    const result = makeData(() => 0, { k: 5, totals: [100] });
+    expect(result.total).toBe(100);
+    expect(result.pcts).toEqual([35, 25, 20, 15, 5]);
+    expect(result.counts).toEqual(result.pcts);
+  });
+
   it('diagnoses typical mistakes', () => {
     const tags = new Set<string>();
     for (let seed = 1; seed <= 400; seed++) {

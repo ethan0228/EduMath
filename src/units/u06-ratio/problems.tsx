@@ -310,7 +310,7 @@ function proportionStory(rng: Rng, level: Level, seed: number): Problem {
       level,
       prompt: (
         <p>
-          同一個時間，{p} 公尺長的竹竿，影子長 {q} 公尺。旁邊一棵大樹的影子長 {q * m} 公尺，這棵樹高多少公尺？
+          一根直立的竹竿高 {p} 公尺，影子長 {q} 公尺。同一時間，旁邊一棵樹的影子長 {q * m} 公尺。這棵樹高多少公尺？
         </p>
       ),
       ...numberAnswer(ans, {

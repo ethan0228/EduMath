@@ -63,7 +63,7 @@ export default function Practice({ unit }: { unit: UnitMeta }) {
               onClick={() => chooseLevel(lv)}
               aria-pressed={adaptive.level === lv}
               className={`rounded-full px-4 py-1.5 text-base font-semibold ${
-                adaptive.level === lv ? 'bg-sky-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-50'
+                adaptive.level === lv ? 'bg-sky-700 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-50'
               }`}
             >
               {'★'.repeat(lv)} {LEVEL_NAME[lv]}
@@ -95,6 +95,7 @@ export default function Practice({ unit }: { unit: UnitMeta }) {
         key={problem.key}
         problem={problem}
         mode="practice"
+      focusPrompt={qNo > 1}
         onFinish={onFinish}
         onNext={() => {
           setEvent(null);

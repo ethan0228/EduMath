@@ -42,7 +42,7 @@ export default function UnitPage() {
             to={`/unit/${unit.id}/${t.id}`}
             className={({ isActive }) =>
               `rounded-2xl px-5 py-2.5 text-lg font-bold ${
-                isActive ? 'bg-sky-600 text-white shadow' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-sky-50'
+                isActive ? 'bg-sky-700 text-white shadow' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-sky-50'
               }`
             }
           >
@@ -77,7 +77,7 @@ export default function UnitPage() {
         <div className="flex justify-end">
           <Link
             to={`/unit/${unit.id}/${tab === 'explore' ? 'lesson' : 'practice'}`}
-            className="rounded-xl bg-amber-500 px-6 py-3 text-lg font-bold text-white shadow hover:bg-amber-600"
+            className="rounded-xl bg-amber-400 px-6 py-3 text-lg font-bold text-amber-950 shadow hover:bg-amber-500"
           >
             {tab === 'explore' ? '看重點整理 →' : '開始練習 →'}
           </Link>

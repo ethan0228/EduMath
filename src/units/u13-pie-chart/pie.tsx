@@ -68,13 +68,18 @@ export function PieChart({ slices, showPct = true, unknownIndex, ticks = true, s
     if (showPct === true) return `${p.label} ${p.pct}%`;
     return p.label;
   };
+  const describe = (p: (typeof parts)[number]) => {
+    if (p.i === unknownIndex) return `${p.label}，百分率未知`;
+    if (showPct === true) return `${p.label} ${p.pct}%`;
+    return `${p.label}，從百分之 ${p.start} 的位置畫到百分之 ${p.end} 的位置`;
+  };
   return (
     <svg
       viewBox="0 0 260 260"
       width={size}
       className={`h-auto max-w-full ${className}`}
       role="img"
-      aria-label={title ?? `圓形圖：${parts.map((p) => (p.i === unknownIndex ? `${p.label} 未知` : showPct === true ? `${p.label} ${p.pct}%` : p.label)).join('、')}`}
+      aria-label={title ?? `圓形圖：${parts.map(describe).join('；')}`}
     >
       <circle cx={cx} cy={cy} r={r} fill={remainderGrey ? '#e2e8f0' : '#f8fafc'} stroke="#94a3b8" />
       {parts.map(

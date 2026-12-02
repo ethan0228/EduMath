@@ -67,10 +67,10 @@ export function makeData(rng: Rng, opts: { k: number; totals: number[]; minPct?:
       pcts: order.map((o) => o.p),
     };
   }
-  // 備用資料（20 人）
-  const fallback = [8, 6, 4, 2, 0].slice(0, opts.k);
-  fallback[opts.k - 1] += 20 - fallback.reduce((a, b) => a + b, 0);
-  return { theme, total: 20, labels, counts: fallback, pcts: fallback.map((c) => c * 5) };
+  // 備用資料維持每項都有資料，最大、最小項也各只有一個。
+  const pcts = [[100], [65, 35], [50, 30, 20], [40, 30, 20, 10], [35, 25, 20, 15, 5]][opts.k - 1];
+  const total = opts.totals.find((n) => pcts.every((p) => (n * p) % 100 === 0)) ?? 20;
+  return { theme, total, labels, counts: pcts.map((p) => (total * p) / 100), pcts };
 }
 
 export const slicesOf = (d: Dataset): Slice[] => d.labels.map((label, i) => ({ label, pct: d.pcts[i], color: PIE_COLORS[i] }));
@@ -230,8 +230,9 @@ function difference(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        {askPeople ? `全班共 ${d.total} 人。` : ''}選「{d.labels[a]}」的比選「{d.labels[b]}」的多
-        {askPeople ? <b className="text-sky-700">幾人</b> : <b className="text-sky-700">百分之幾</b>}？
+        {askPeople
+          ? <>全班有 {d.total} 人。選「{d.labels[a]}」的比選「{d.labels[b]}」的多<b>幾人</b>？</>
+          : <>從圖上找出「{d.labels[a]}」和「{d.labels[b]}」的百分率。兩個百分率相差多少？</>}
       </p>
     ),
     figure: <PieChart slices={slicesOf(d)} />,
@@ -393,7 +394,7 @@ function graphType(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        想呈現「<b>{s.text}</b>」，用哪一種統計圖最合適？
+        想讓大家看清楚「<b>{s.text}</b>」，用哪一種統計圖最合適？
       </p>
     ),
     ...choice(

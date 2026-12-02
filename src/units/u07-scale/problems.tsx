@@ -64,7 +64,7 @@ function sideLength(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一個{shape}有一條邊長 {a} 公分。把它<b className="text-sky-700">{verb}</b>畫出來，這條邊的對應邊長是多少公分？
+        一個{shape}有一條邊長 {a} 公分。把它<b className="text-sky-700">{verb}</b>畫出來。新圖上和這條邊對應的邊有幾公分長？
       </p>
     ),
     ...numberAnswer(ans, {
@@ -100,7 +100,7 @@ function cornerAngle(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一個{shape}有一個角是 {angle}°。把它<b className="text-sky-700">{verb}</b>，這個角的對應角是幾度？
+        一個{shape}有一個角是 {angle}°。把它<b className="text-sky-700">{verb}</b>畫出來。新圖上和這個角對應的角是幾度？
       </p>
     ),
     ...numberAnswer(angle, {

@@ -384,7 +384,7 @@ function whichDistributive(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>下面哪一個等式是用了<b className="text-sky-700">乘法對加法的分配律</b>，而且是正確的？</p>,
+    prompt: <p>哪一個算式正確用了<b className="text-sky-700">分配律</b>，把括號外的數分別乘進去？</p>,
     ...choice(rng, [
       { label: <span className="font-mono">{`${a} × (${b} + ${c}) = ${a} × ${b} + ${a} × ${c}`}</span>, correct: true },
       { label: <span className="font-mono">{`${a} × ${b} = ${b} × ${a}`}</span>, message: '這是乘法交換律。' },

@@ -173,7 +173,7 @@ const READING: Slice[] = [
 ];
 
 const QUESTIONS: { q: string; ans: number; unit: string; why: string }[] = [
-  { q: '打球比看書多百分之幾？', ans: 5, unit: '%', why: '20% − 15% = 5%' },
+  { q: '打球和看書的百分率相差多少？', ans: 5, unit: '%', why: '20% − 15% = 5%' },
   { q: '喜歡跳繩的有幾人？', ans: 12, unit: '人', why: '40 × 30% = 40 × 30/100 = 12（人）' },
   { q: '喜歡看書和聊天的一共有幾人？', ans: 10, unit: '人', why: '15% + 10% = 25%，40 × 25% = 10（人）' },
   { q: '「盪鞦韆」這一塊的圓心角是幾度？', ans: 90, unit: '度', why: '360° × 25% = 90°' },
@@ -217,10 +217,53 @@ function NumberQuestion({ q, ans, unit, why }: (typeof QUESTIONS)[number]) {
   );
 }
 
+const WEATHER_QUESTIONS = [
+  { prompt: '抽到「晴天」和「雨天」，哪一個比較可能？', options: ['晴天', '雨天'], answer: '晴天', reason: '晴天有 32 張，雨天只有 1 張，晴天比較容易被抽到。' },
+  { prompt: '抽到「晴天」的可能性高不高？', options: ['很有可能', '很不可能'], answer: '很有可能', reason: '40 張裡有 32 張是晴天，大部分都是晴天。' },
+  { prompt: '抽到「雨天」的可能性高不高？', options: ['很有可能', '很不可能'], answer: '很不可能', reason: '40 張裡只有 1 張是雨天，還是有機會抽到。' },
+];
+
+function LikelihoodPractice() {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  return (
+    <Card title="看表格，比一比可能性" icon="☀️">
+      <p className="text-lg">小安每天記下天氣，一共做了 40 張卡片。他把卡片混在一起，隨手抽一張。請看表格回答問題。</p>
+      <table className="w-full max-w-md table-fixed border-collapse text-center text-lg">
+        <thead>
+          <tr>
+            {['天氣', '晴天', '陰天', '雨天'].map((name) => <th key={name} scope="col" className="border border-slate-300 bg-sky-50 p-1">{name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" className="border border-slate-300 p-1">張數</th>
+            {[32, 7, 1].map((count) => <td key={count} className="border border-slate-300 p-1">{count}</td>)}
+          </tr>
+        </tbody>
+      </table>
+      {WEATHER_QUESTIONS.map(({ prompt, options, answer, reason }) => (
+        <fieldset key={prompt} className="space-y-2 rounded-2xl bg-slate-50 p-4">
+          <legend className="px-1 text-lg font-semibold">{prompt}</legend>
+          <div className="flex flex-wrap gap-2">
+            {options.map((option) => (
+              <Btn key={option} active={answers[prompt] === option} onClick={() => setAnswers((prior) => ({ ...prior, [prompt]: option }))}>{option}</Btn>
+            ))}
+          </div>
+          {answers[prompt] && (
+            <p role="status" className="text-lg">
+              {answers[prompt] === answer ? `答對了！${reason}` : '再看看表格：這種天氣有幾張？和其他卡片比一比。'}
+            </p>
+          )}
+        </fieldset>
+      ))}
+    </Card>
+  );
+}
+
 function ReadingPractice() {
   const [most, setMost] = useState<string | null>(null);
   return (
-    <Card title="報讀練習：六年三班下課最喜歡的活動" icon="🔎">
+    <Card title="讀圖練習：六年三班下課最喜歡的活動" icon="🔎">
       <p className="text-lg text-slate-600">六年三班共 40 人，調查結果畫成下面的圓形圖。</p>
       <div className="grid items-start gap-6 md:grid-cols-[auto_1fr]">
         <div className="flex justify-center">
@@ -257,6 +300,7 @@ export default function Explore() {
       <StripToPieDemo />
       <PieMaker />
       <ReadingPractice />
+      <LikelihoodPractice />
     </div>
   );
 }

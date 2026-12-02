@@ -3,13 +3,17 @@ import { toMixed } from '../lib/math';
 
 /** 直式分數，例如 <F n={3} d={4} />；可帶整數部分 whole */
 export function F({ n, d, whole }: { n: number | string; d: number | string; whole?: number | string }) {
+  const hasWhole = whole !== undefined && whole !== 0;
   return (
     <span className="inline-flex items-center align-middle mx-0.5">
-      {whole !== undefined && whole !== 0 && <span className="mr-0.5">{whole}</span>}
-      <span className="inline-flex flex-col items-center leading-none text-[0.85em]">
-        <span className="px-0.5">{n}</span>
-        <span className="border-t-2 border-current w-full" />
-        <span className="px-0.5">{d}</span>
+      <span className="sr-only">{hasWhole ? `${whole} 又 ` : ''}{`${d} 分之 ${n}`}</span>
+      <span aria-hidden="true" className="inline-flex items-center">
+        {hasWhole && <span className="mr-0.5">{whole}</span>}
+        <span className="inline-flex flex-col items-center leading-none text-[0.85em]">
+          <span className="px-0.5">{n}</span>
+          <span className="border-t-2 border-current w-full" />
+          <span className="px-0.5">{d}</span>
+        </span>
       </span>
     </span>
   );

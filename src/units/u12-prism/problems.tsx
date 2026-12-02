@@ -45,7 +45,7 @@ function boxVolume(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>右圖長方體的長 {l} 公分、寬 {w} 公分、高 {h} 公分，<b>體積</b>是多少立方公分？</p>,
+    prompt: <p>圖中長方體的長 {l} 公分、寬 {w} 公分、高 {h} 公分，<b>體積</b>是多少立方公分？</p>,
     figure: <BoxFig l={l} w={w} h={h} />,
     ...answer(ans, CM3, [
       [l * w, 'forgot-height', `${l} × ${w} = ${l * w} 只是底面積，還要乘高 ${h}。`],
@@ -72,7 +72,7 @@ function triPrismVolume(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        右圖三角柱的底面是三角形（底 {b} 公分、高 {th} 公分），柱高 {height} 公分。這個三角柱的<b>體積</b>是多少立方公分？
+        圖中的三角柱，底面的三角形底是 {b} 公分、高是 {th} 公分。三角柱本身高 {height} 公分。它的<b>體積</b>是多少立方公分？
       </p>
     ),
     figure: <TriPrismFig b={b} th={th} height={height} />,
@@ -136,7 +136,7 @@ function boxSurface(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>右圖長方體的長 {l} 公分、寬 {w} 公分、高 {h} 公分，<b>表面積</b>是多少平方公分？</p>,
+    prompt: <p>圖中長方體的長 {l} 公分、寬 {w} 公分、高 {h} 公分，<b>表面積</b>是多少平方公分？</p>,
     figure: <BoxFig l={l} w={w} h={h} />,
     ...answer(ans, CM2, [
       [half, 'missed-opposite-faces', '長方體有 6 個面，相對的兩個面一樣大，你只算了 3 個面，要再乘 2！'],
@@ -207,7 +207,7 @@ function displacement(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一個長方體水箱，內部長 {l} 公分、寬 {w} 公分，原本水深 {h0} 公分。放入一塊石頭（完全沉入水中）後，水面上升了 {fmt(rise)} 公分。石頭的<b>體積</b>是多少立方公分？
+        從水箱裡面量，底部長 {l} 公分、寬 {w} 公分。原本水深 {h0} 公分。石頭整塊沉入水中後，水面上升了 {fmt(rise)} 公分。石頭的<b>體積</b>是多少立方公分？
       </p>
     ),
     figure: <TankFig l={l} w={w} rise={fmt(rise)} />,
@@ -235,7 +235,7 @@ function capacity(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一個長方體魚缸，從<b>裡面</b>量長 {l} 公分、寬 {w} 公分、高 {h} 公分。這個魚缸的容積是多少<b>公升</b>？
+        一個長方體魚缸，從<b>裡面</b>量長 {l} 公分、寬 {w} 公分、高 {h} 公分。把魚缸裝滿，最多能裝幾<b>公升</b>的水？
       </p>
     ),
     figure: <BoxFig l={l} w={w} h={h} />,

@@ -335,7 +335,7 @@ export function averageSpeedProblem(rng: Rng, level: Level, seed: number): Probl
     level,
     prompt: (
       <p>
-        爸爸開車從家裡到外婆家，路程 {d} 公里。去程時速 {v1} 公里，回程塞車，時速只有 {v2} 公里。來回的<b>平均速度</b>是時速多少公里？
+        爸爸開車從家裡到外婆家，走了 {d} 公里，時速是 {v1} 公里。回家時走同一條路，時速只有 {v2} 公里。來回的<b>平均速度</b>是時速多少公里？
       </p>
     ),
     ...answer(avg, '公里/時', [[(v1 + v2) / 2, 'average-of-speeds', '平均速度不是把兩個速度加起來除以 2！要用「總距離 ÷ 總時間」。']], 0.01),
@@ -361,13 +361,13 @@ export function speedFromMixedTime(rng: Rng, level: Level, seed: number): Proble
   const m = pick(rng, [15, 30, 45]);
   const d = v * h + (v * m) / 60;
   const wrongDecimal = d / (h + m / 100);
-  const who = pick(rng, ['小華騎腳踏車', '哥哥慢跑', '自行車隊']);
+  const who = pick(rng, ['小華騎腳踏車', '哥哥慢跑', '自行車隊騎車']);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
     prompt: (
       <p>
-        {who}，{hm(h, m)}一共前進了 {fmt(d)} 公里。平均時速是多少公里？
+        {who}，在 {hm(h, m)}內走了 {fmt(d)} 公里。平均每小時走幾公里？
       </p>
     ),
     ...answer(

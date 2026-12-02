@@ -153,7 +153,7 @@ function maxPieces(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一條緞帶長 <Fr f={total} /> 公尺，每 <Fr f={piece} /> 公尺剪成一段做蝴蝶結，<b>最多</b>可以做幾個蝴蝶結？
+        一條緞帶長 <Fr f={total} /> 公尺。做一個蝴蝶結要用 <Fr f={piece} /> 公尺。<b>最多</b>可以做幾個蝴蝶結？
       </p>
     ),
     ...numberAnswer(pieces, {
@@ -243,7 +243,7 @@ function biggerQuotient(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        不用計算，下面哪一個算式的商比 <Fr f={a} /> <b className="text-sky-700">{ask === 'big' ? '大' : '小'}</b>？
+        不用算出答案，哪一個算式的商比 <Fr f={a} /> <b className="text-sky-700">{ask === 'big' ? '大' : '小'}</b>？
       </p>
     ),
     ...choice(

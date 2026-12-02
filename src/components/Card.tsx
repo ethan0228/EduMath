@@ -42,9 +42,9 @@ export function Btn({
 }) {
   const cls =
     variant === 'primary'
-      ? 'bg-sky-600 text-white hover:bg-sky-700'
+      ? 'bg-sky-700 text-white hover:bg-sky-800'
       : active
-        ? 'bg-sky-600 text-white'
+        ? 'bg-sky-700 text-white'
         : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50';
   return (
     <button

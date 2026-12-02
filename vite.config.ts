@@ -16,7 +16,8 @@ function offlineServiceWorker(): Plugin {
       const files = ['./', ...Object.keys(bundle).map((f) => `./${f}`), './manifest.webmanifest', './icon.svg'];
       const version = Date.now().toString(36);
       const source = `// 由 vite.config.ts 自動產生，請勿手動修改
-const CACHE = 'edumath-${version}';
+const CACHE_PREFIX = 'edumath-';
+const CACHE = CACHE_PREFIX + '${version}';
 const PRECACHE = ${JSON.stringify(files)};
 
 self.addEventListener('install', (e) => {
@@ -26,7 +27,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

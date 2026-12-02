@@ -404,9 +404,9 @@ function compareDeals(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一盒色鉛筆原價 {price} 元。小安要買 <b>{qty} 盒</b>：
+        一盒色鉛筆原價 {price} 元。小安要買 <b>{qty} 盒</b>。
         <br />
-        甲店「{promoName}」，乙店「全部打{discountName(pct)}」。哪一家比較便宜？
+        甲店是「{promoName}」，乙店每盒都打{discountName(pct)}。哪一家的總價比較低，還是兩家一樣？
       </p>
     ),
     ...c,

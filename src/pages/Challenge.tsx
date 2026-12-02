@@ -36,7 +36,7 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
           目前最佳紀錄：<span className="text-2xl text-amber-500">{'★'.repeat(best)}</span>
           <span className="text-2xl text-slate-300">{'★'.repeat(3 - best)}</span>
         </p>
-        <button type="button" onClick={start} className="rounded-xl bg-amber-500 px-8 py-3 text-xl font-bold text-white shadow hover:bg-amber-600">
+        <button type="button" onClick={start} className="rounded-xl bg-amber-400 px-8 py-3 text-xl font-bold text-amber-950 shadow hover:bg-amber-500">
           開始挑戰
         </button>
       </div>
@@ -58,7 +58,7 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
           {stars === 3 ? '完美通關！你已經精熟這個單元了 🎉' : stars > 0 ? '很不錯！再挑戰一次拿更多星星吧！' : '先到「練習」多練幾題，再回來挑戰！'}
         </p>
         <div className="flex justify-center gap-3">
-          <button type="button" onClick={start} className="rounded-xl bg-amber-500 px-6 py-3 text-lg font-bold text-white hover:bg-amber-600">
+          <button type="button" onClick={start} className="rounded-xl bg-amber-400 px-6 py-3 text-lg font-bold text-amber-950 hover:bg-amber-500">
             再挑戰一次
           </button>
           <Link to={`/unit/${unit.id}/practice`} className="rounded-xl bg-sky-100 px-6 py-3 text-lg font-bold text-sky-800 hover:bg-sky-200">
@@ -77,6 +77,7 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
       key={problem.key}
       problem={problem}
       mode="challenge"
+      focusPrompt={index > 0}
       header={`挑戰 第 ${index + 1} / ${total} 題`}
       nextLabel={index + 1 === total ? '看結果 →' : '下一題 →'}
       onFinish={(o) => {

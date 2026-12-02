@@ -6,11 +6,11 @@ export default function Layout() {
   const { progress } = useProgress();
   const totalStars = Object.values(progress.units).reduce((s, u) => s + u.stars, 0);
   const navCls = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-4 py-2 text-lg font-semibold ${isActive ? 'bg-white text-sky-700 shadow' : 'text-white hover:bg-white/20'}`;
+    `rounded-full px-4 py-2 text-lg font-semibold ${isActive ? 'bg-white text-sky-800 shadow' : 'text-white hover:bg-white/10'}`;
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-50">
-      <header className="bg-sky-500 shadow-md">
+      <header className="bg-sky-800 shadow-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2">
           <Link to="/" className="flex items-center gap-2 text-white">
             <Mascot size={52} mood="wave" />
@@ -28,7 +28,7 @@ export default function Layout() {
             <NavLink to="/me" className={navCls}>
               📒 我的學習
               {progress.mistakes.length > 0 && (
-                <span className="ml-1 rounded-full bg-rose-500 px-2 text-sm text-white">{progress.mistakes.length}</span>
+                <span className="ml-1 rounded-full bg-rose-800 px-2 text-sm text-white">{progress.mistakes.length}</span>
               )}
             </NavLink>
             <span className="ml-2 rounded-full bg-amber-400 px-3 py-1 text-lg font-bold text-amber-950" title="已獲得的星星">
@@ -40,13 +40,13 @@ export default function Layout() {
       <main className="mx-auto max-w-5xl px-4 py-6">
         <Outlet />
       </main>
-      <footer className="space-y-1 pb-6 text-center text-sm text-slate-400">
+      <footer className="space-y-1 pb-6 text-center text-sm text-slate-600">
         <p>國小六年級數學・依 108 課綱設計・學習紀錄只存在這台裝置</p>
         <p>
           意見回饋：
           <a
             href={`mailto:ethan0228@gmail.com?subject=${encodeURIComponent(`P.E.的數學探險島 意見回饋（v${__APP_VERSION__}）`)}`}
-            className="text-sky-600 underline hover:text-sky-800"
+            className="text-sky-800 underline hover:text-sky-950"
           >
             ethan0228@gmail.com
           </a>

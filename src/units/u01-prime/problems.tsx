@@ -173,7 +173,7 @@ function factorizeProblem(rng: Rng, level: Level, seed: number): Problem {
       <p>
         把 <b className="text-3xl text-sky-700">{n}</b> 做質因數分解。
         <br />
-        <span className="text-lg text-slate-500">（用 × 把質因數連起來，順序不拘）</span>
+        <span className="text-lg text-slate-500">用 × 把質因數連起來，先寫哪一個都可以。</span>
       </p>
     ),
     input: { kind: 'factors' },
@@ -276,7 +276,7 @@ function commonMultipleProblem(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一個三位數同時是 {names} 的倍數，這個數<b className="text-sky-700">{smallest ? '最小' : '最大'}</b>是多少？
+        在同時是 {names} 的倍數的三位數中，<b className="text-sky-700">{smallest ? '最小' : '最大'}</b>的數是多少？
       </p>
     ),
     ...c,

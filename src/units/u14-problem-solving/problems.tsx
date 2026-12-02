@@ -296,10 +296,10 @@ function streamProblem(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一艘船在河裡航行，
+        一艘船在河上行駛。順著水流的方向叫「順水」，朝相反方向叫「逆水」。
         {useTime ? `順水 ${t} 小時可以行駛 ${down * t} 公里` : `順水時每小時行駛 ${down} 公里`}，逆水時每小時行駛 {up} 公里。
         <br />
-        {askBoat ? '船在靜水中的速度' : '水流的速度'}是每小時幾公里？
+        {askBoat ? '船在水不流動時的速度' : '水流的速度'}是每小時幾公里？
       </p>
     ),
     ...numberAnswer(ans, {
@@ -365,7 +365,7 @@ function hardPattern(rng: Rng, level: Level, seed: number): Problem {
       level,
       prompt: (
         <p>
-          長桌子一張可以坐 6 人（長邊各 2 人、短邊各 1 人）。把 {n} 張長桌子排成一長排（短邊相接），一共可以坐幾人？
+          一張長桌的兩條長邊各坐 2 人，兩條短邊各坐 1 人。把 {n} 張桌子的短邊一張接一張排好，接在一起的短邊不能坐人。一共可以坐幾人？
         </p>
       ),
       ...numberAnswer(ans, {

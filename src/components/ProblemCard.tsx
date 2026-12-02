@@ -41,7 +41,10 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
 
   const submit = (raw: string) => {
     if (done) return;
-    const fb = problem.check(raw);
+    const checked = problem.check(raw);
+    const fb: Feedback = mode === 'challenge' && checked.result === 'almost'
+      ? { ...checked, result: 'wrong' }
+      : checked;
     setFeedback(fb);
     if (fb.result === 'almost' && fb.misconception) {
       // 不算答錯，但仍記下這個常見迷思，給「我的學習」頁參考

@@ -9,7 +9,7 @@ import type { UnitMeta } from '../units/registry';
 
 export default function Challenge({ unit }: { unit: UnitMeta }) {
   const mod = unit.module!;
-  const { unit: getUnit, recordAnswer, setStars } = useProgress();
+  const { unit: getUnit, recordAnswer } = useProgress();
   const [seeds, setSeeds] = useState<number[] | null>(null);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -80,16 +80,16 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
       header={`挑戰 第 ${index + 1} / ${total} 題`}
       nextLabel={index + 1 === total ? '看結果 →' : '下一題 →'}
       onFinish={(o) => {
+        const newScore = score + (o.correct ? 1 : 0);
         recordAnswer({
           unitId: unit.id,
           problemKey: problemKey(unit.id, level, seeds[index]),
           correct: o.correct,
           misconceptions: o.misconceptions,
           recordMistake: true,
+          stars: index + 1 === total ? starsFor(newScore, total) : undefined,
         });
-        const newScore = score + (o.correct ? 1 : 0);
         setScore(newScore);
-        if (index + 1 === total) setStars(unit.id, starsFor(newScore, total));
       }}
       onNext={() => setIndex((i) => i + 1)}
     />

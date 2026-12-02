@@ -97,7 +97,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
             : '再想想看，還有一次機會';
 
   return (
-    <div className="space-y-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
+    <div data-problem-key={problem.key} className="space-y-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
       <div className="flex items-center justify-between text-base text-slate-500">
         <span>{header}</span>
         <Stars level={problem.level} />

@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import Mascot from '../components/Mascot';
 import { useProgress } from '../store/progress';
-import FeedbackDialog, { FEEDBACK_EMAIL, type FeedbackContext } from './FeedbackDialog';
+import FeedbackDialog from './FeedbackDialog';
+import type { FeedbackContext } from './feedbackForm';
 
 export default function Layout() {
   const { progress } = useProgress();
@@ -69,17 +70,8 @@ export default function Layout() {
           本網站仍持續測試、修正中，內容可能有錯誤，使用與教學請務必謹慎
         </p>
         <p>國小六年級數學・依 108 課綱設計・學習紀錄只存在這台裝置</p>
-        <p>
-          意見回饋：
-          <a
-            href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`P.E.的數學探險島 意見回饋（v${__APP_VERSION__}）`)}`}
-            className="text-sky-800 underline hover:text-sky-950"
-          >
-            {FEEDBACK_EMAIL}
-          </a>
-        </p>
       </footer>
-      <FeedbackDialog key={pathname} dialogRef={feedbackDialog} context={feedbackContext} />
+      <FeedbackDialog key={pathname} dialogRef={feedbackDialog} context={feedbackContext} onClose={() => setFeedbackContext(null)} />
     </div>
   );
 }

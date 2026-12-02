@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_FEEDBACK_FORM_URL: ${{ vars.EDUMATH_FEEDBACK_FORM_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

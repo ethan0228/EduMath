@@ -22,10 +22,10 @@ export const misconceptions: Record<string, string> = {
 type Trap = [value: number, misconception: string, message: string];
 
 /** 數字答案 + 依常見錯誤值診斷（允許 0.01 的誤差） */
-function answer(value: number, unit: string, traps: Trap[]) {
+function answer(value: number, unit: string, traps: Trap[], tolerance = 0.01) {
   return numberAnswer(round(value, 4), {
     unit,
-    tolerance: 0.01,
+    tolerance,
     diagnose: (x) => {
       const t = traps.find(([v]) => Math.abs(x - round(v, 4)) <= 0.011);
       return t ? { misconception: t[1], message: t[2] } : undefined;
@@ -103,7 +103,7 @@ function areaFromDiameter(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>一個圓的<b>直徑</b>是 {d} 公分，它的面積是多少平方公分？</p>,
+    prompt: <p>一個圓的<b>直徑</b>是 {d} 公分。它的面積是多少平方公分？（圓周率用 3.14）</p>,
     figure: <CircleFig kind="d" value={d} />,
     ...answer(ans, CM2, [
       [d * d * PI, 'diameter-as-radius', `要先把直徑變成半徑：${d} ÷ 2 = ${r} 公分。`],
@@ -121,17 +121,23 @@ function areaFromDiameter(rng: Rng, level: Level, seed: number): Problem {
 function sectorArea(rng: Rng, level: Level, seed: number): Problem {
   const angle = pick(rng, [90, 180, 60, 120, 45, 270, 30]);
   const r = angle === 45 || angle === 30 ? pick(rng, [2, 4, 6, 10]) : randInt(rng, 2, 10);
-  const ans = (r * r * PI * angle) / 360;
+  const areaInHundredths = (r * r * 314 * angle) / 360;
+  const ans = Math.round(areaInHundredths) / 100;
   const part = simplify(frac(angle, 360));
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>右圖扇形的半徑是 {r} 公分，圓心角是 {angle}°，扇形面積是多少平方公分？</p>,
+    prompt: (
+      <p>
+        圖中的扇形，半徑是 {r} 公分，圓心角是 {angle}°。面積是多少平方公分？
+        <br />圓周率用 3.14，答案四捨五入到小數第二位。
+      </p>
+    ),
     figure: <SectorFig r={r} angle={angle} />,
     ...answer(ans, CM2, [
       [r * r * PI, 'forgot-angle', `這是整個圓的面積。扇形只佔整個圓的 ${angle}/360 喔！`],
       [(2 * r * 2 * r * PI * angle) / 360, 'diameter-as-radius', `${r} 公分是半徑，不用乘 2。`],
-    ]),
+    ], 0),
     hints: [
       `扇形佔整個圓的 ${angle} ÷ 360。`,
       <>
@@ -143,7 +149,7 @@ function sectorArea(rng: Rng, level: Level, seed: number): Problem {
     ],
     solution: (
       <p>
-        {r} × {r} × 3.14 × <F n={part.n} d={part.d} /> = {fmt(r * r * PI)} × <F n={part.n} d={part.d} /> = <b>{fmt(ans)}</b>（平方公分）
+        {r} × {r} × 3.14 × <F n={part.n} d={part.d} /> {Number.isInteger(areaInHundredths) ? '=' : '≈'} <b>{ans.toFixed(2)}</b>（平方公分，四捨五入到小數第二位）
       </p>
     ),
   };
@@ -156,7 +162,7 @@ function semicirclePerimeter(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>一個半圓的直徑是 {d} 公分，這個半圓的<b>周長</b>是多少公分？</p>,
+    prompt: <p>一個半圓的直徑是 {d} 公分。這個半圓的<b>周長</b>是多少公分？（圓周率用 3.14）</p>,
     figure: <SemicircleFig d={d} />,
     ...answer(ans, CM, [
       [arc, 'forgot-diameter', '你只算了彎彎的那一段。半圓的周長還要加上下面那條直徑！'],
@@ -181,7 +187,7 @@ function squareMinusCircle(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>正方形的邊長是 {s} 公分，裡面畫一個最大的圓。黃色部分的面積是多少平方公分？</p>,
+    prompt: <p>正方形的邊長是 {s} 公分，裡面畫一個最大的圓。黃色部分的面積是多少平方公分？（圓周率用 3.14）</p>,
     figure: <SquareCircleFig s={s} />,
     ...answer(ans, CM2, [
       [circle, 'only-circle', '這是白色圓的面積。黃色部分 = 正方形 − 圓。'],
@@ -205,7 +211,7 @@ function ringArea(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>右圖是一個圓環（甜甜圈），外圓半徑 {R} 公分、內圓半徑 {r} 公分。黃色部分的面積是多少平方公分？</p>,
+    prompt: <p>圖中是甜甜圈形狀的圓環。大圓的半徑是 {R} 公分，小圓的半徑是 {r} 公分。黃色部分的面積是多少平方公分？（圓周率用 3.14）</p>,
     figure: <RingFig R={R} r={r} />,
     ...answer(ans, CM2, [
       [(R - r) * (R - r) * PI, 'ring-diff-squared', '不能直接用「半徑相減」再算！要用大圓面積 − 小圓面積。'],
@@ -228,7 +234,7 @@ function areaFromCircumference(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>一個圓形花圃的圓周長是 {fmt(C)} 公尺，花圃的面積是多少平方公尺？</p>,
+    prompt: <p>一個圓形花圃的圓周長是 {fmt(C)} 公尺。花圃的面積是多少平方公尺？（圓周率用 3.14）</p>,
     ...answer(ans, '平方公尺', [
       [d * d * PI, 'diameter-as-radius', `${fmt(C)} ÷ 3.14 = ${d} 是直徑，要再除以 2 才是半徑。`],
     ]),

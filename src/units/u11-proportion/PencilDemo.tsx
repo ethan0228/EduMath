@@ -24,7 +24,7 @@ const steps: DemoStep[] = [
   {
     say: (
       <>
-        點連起來是一條<b>通過 0 的直線</b>，而且 總價 ÷ 支數 一直是 5。這種關係叫做<b>正比</b>：總價 = 5 × 支數。
+        每支鉛筆都是 5 元。<b>總價 ÷ 支數</b>一直是 5，這就叫作<b>商不變</b>。
       </>
     ),
   },
@@ -59,7 +59,7 @@ export default function PencilDemo() {
       {(step) => {
         const bought = Math.min(MAX, step);
         return (
-          <svg viewBox="0 0 900 360" className="block h-auto w-full" role="img" aria-label="買鉛筆的動畫：支數和總價成正比">
+          <svg viewBox="0 0 900 360" className="block h-auto w-full" role="img" aria-label="買鉛筆的動畫：每支鉛筆 5 元，總價除以支數一直是 5">
             {/* 貨架與櫃台 */}
             <text x="110" y="34" textAnchor="middle" fontSize="18" fontWeight="700" fill="#334155">
               貨架（每支 5 元）

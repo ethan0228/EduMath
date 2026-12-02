@@ -175,9 +175,9 @@ function remainderProblem(rng: Rng, level: Level, seed: number): Problem {
   const total = dec(T, 1);
   const each = dec(b, 1);
   const story = pick(rng, [
-    { thing: '果汁', unit: '公升', what: '瓶', verb: '裝' },
-    { thing: '緞帶', unit: '公尺', what: '段', verb: '剪' },
-    { thing: '麵粉', unit: '公斤', what: '包', verb: '裝' },
+    { thing: '果汁', unit: '公升', what: '瓶', verb: '裝', remainder: '裝到不能再裝滿一瓶時' },
+    { thing: '緞帶', unit: '公尺', what: '段', verb: '剪', remainder: '剪到剩下的長度不夠一段時' },
+    { thing: '麵粉', unit: '公斤', what: '包', verb: '裝', remainder: '裝到不能再裝滿一包時' },
   ]);
   const askRemainder = rng() < 0.5;
   const check = askRemainder
@@ -203,10 +203,10 @@ function remainderProblem(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        有 {total} {story.unit}{story.thing}，每{story.what}{story.verb} {each} {story.unit}，
+        有 {total} {story.unit}的{story.thing}。每{story.what}{story.verb} {each} {story.unit}。
         {askRemainder ? (
           <>
-            {story.verb}完最多的{story.what}數後，<b className="text-sky-700">還剩下多少{story.unit}</b>？
+            {story.remainder}，<b className="text-sky-700">還剩下多少{story.unit}</b>？
           </>
         ) : (
           <>
@@ -246,7 +246,7 @@ function compareQuotient(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        不用計算，下面哪一個算式的商比 {a} <b className="text-sky-700">{ask === 'big' ? '大' : '小'}</b>？
+        不用算出答案，哪一個算式的商比 {a} <b className="text-sky-700">{ask === 'big' ? '大' : '小'}</b>？
       </p>
     ),
     ...choice(

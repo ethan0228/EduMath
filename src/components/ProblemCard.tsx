@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Feedback, Problem } from '../engine/types';
 import AnswerInput from './AnswerInput';
 import Mascot from './Mascot';
@@ -16,6 +16,7 @@ interface Props {
   onNext: () => void;
   nextLabel?: string;
   header?: ReactNode;
+  focusPrompt?: boolean;
 }
 
 const MAX_WRONG_PRACTICE = 2;
@@ -29,19 +30,27 @@ function Stars({ level }: { level: number }) {
   );
 }
 
-export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel = '下一題 →', header }: Props) {
+export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel = '下一題 →', header, focusPrompt }: Props) {
   const [wrong, setWrong] = useState(0);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [done, setDone] = useState<null | 'correct' | 'wrong'>(null);
   const [hints, setHints] = useState(0);
   const [misconceptions, setMisconceptions] = useState<string[]>([]);
   const [inputKey, setInputKey] = useState(0);
+  const promptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (focusPrompt) promptRef.current?.focus();
+  }, [focusPrompt]);
 
   const maxWrong = mode === 'practice' ? MAX_WRONG_PRACTICE : 1;
 
   const submit = (raw: string) => {
     if (done) return;
-    const fb = problem.check(raw);
+    const checked = problem.check(raw);
+    const fb: Feedback = mode === 'challenge' && checked.result === 'almost'
+      ? { ...checked, result: 'wrong' }
+      : checked;
     setFeedback(fb);
     if (fb.result === 'almost' && fb.misconception) {
       // 不算答錯，但仍記下這個常見迷思，給「我的學習」頁參考
@@ -94,7 +103,9 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
         <Stars level={problem.level} />
       </div>
 
-      <div className="text-2xl leading-relaxed text-slate-800">{problem.prompt}</div>
+      <div ref={promptRef} tabIndex={-1} className="rounded text-2xl leading-relaxed text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700">
+        {problem.prompt}
+      </div>
       {problem.figure && <div className="flex justify-center">{problem.figure}</div>}
 
       <AnswerInput key={`${problem.key}-${inputKey}`} spec={problem.input} disabled={!!done} onSubmit={submit} />
@@ -146,7 +157,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
             type="button"
             autoFocus
             onClick={onNext}
-            className="rounded-xl bg-amber-500 px-6 py-3 text-xl font-bold text-white shadow hover:bg-amber-600"
+            className="rounded-xl bg-amber-400 px-6 py-3 text-xl font-bold text-amber-950 shadow hover:bg-amber-500"
           >
             {nextLabel}
           </button>

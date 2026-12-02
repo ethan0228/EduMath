@@ -6,12 +6,12 @@ import { makeRng, pick, randInt, shuffle, type Rng } from '../../lib/math';
 export const UNIT_ID = 'proportion';
 
 export const misconceptions: Record<string, string> = {
-  'increasing-is-proportional': '以為兩個量一起變大就是正比',
+  'increasing-is-proportional': '以為兩個量一起變大，商就會一樣',
   'additive-vs-multiplicative': '把「乘幾倍」的關係當成「加多少」（或反過來）',
   'sum-diff-confused': '把「和不變」和「差不變」弄混',
-  'product-quotient-confused': '把「積不變」和「商不變（正比）」弄混',
+  'product-quotient-confused': '把「積不變」和「商不變」弄混',
   'constant-wrong': '算錯固定的數（例如用乘法代替除法）',
-  'missed-proportional': '沒認出正比關係（y ÷ x 固定）',
+  'missed-proportional': '沒有看出每一欄的商都一樣',
   'age-diff-changes': '以為過了幾年，年齡差也會改變',
   'total-changes': '以為互相給來給去，總數會改變',
 };
@@ -24,7 +24,7 @@ export const KIND_NAME: Record<RelKind, string> = {
   sum: '和不變',
   diff: '差不變',
   prod: '積不變',
-  prop: '商不變（正比）',
+  prop: '商不變',
 };
 
 export function relY(kind: RelKind, c: number, x: number): number {
@@ -45,7 +45,7 @@ function invariantText(kind: RelKind, c: number): string {
   if (kind === 'sum') return `每一欄 x + y 都是 ${c}（和不變）。`;
   if (kind === 'diff') return `每一欄 y − x 都是 ${c}（差不變）。`;
   if (kind === 'prod') return `每一欄 x × y 都是 ${c}（積不變）。`;
-  return `每一欄 y ÷ x 都是 ${c}（商不變，是正比）。`;
+  return `每一欄 y ÷ x 都是 ${c}（商不變）。`;
 }
 
 /**
@@ -247,7 +247,7 @@ function whichInvariant(rng: Rng, level: Level, seed: number): Problem {
   const kinds: RelKind[] = ['sum', 'diff', 'prod', 'prop'];
   const tagFor = (k: RelKind): { misconception?: string; message: string } => {
     const truth = invariantText(ctx.kind, c);
-    if (ctx.kind === 'diff' && k === 'prop') return { misconception: 'increasing-is-proportional', message: `兩個量一起變大，不一定是正比。${truth}` };
+    if (ctx.kind === 'diff' && k === 'prop') return { misconception: 'increasing-is-proportional', message: `兩個量一起變大，兩數相除的答案不一定相同。${truth}` };
     const add = (r: RelKind) => r === 'sum' || r === 'diff';
     if (add(k) !== add(ctx.kind)) return { misconception: 'additive-vs-multiplicative', message: truth };
     if (add(k)) return { misconception: 'sum-diff-confused', message: truth };
@@ -419,7 +419,7 @@ function makeScenario(rng: Rng): Scenario {
       xs,
       ys: xs.map((x) => k * x),
       proportional: true,
-      why: `每一欄 y ÷ x 都是 ${k}；x 變成幾倍，y 也變成幾倍，所以是正比。`,
+      why: `每一欄 y ÷ x 都是 ${k}；x 變成幾倍，y 也變成幾倍，所以商不變。`,
     };
   }
   if (kind === 'age') {
@@ -433,7 +433,7 @@ function makeScenario(rng: Rng): Scenario {
       xs,
       ys: xs.map((x) => x + d),
       proportional: false,
-      why: `兩人一起長大，但 y ÷ x 不固定（${xs[0] + d} ÷ ${xs[0]} 和 ${xs[1] + d} ÷ ${xs[1]} 不一樣），這是差不變，不是正比。`,
+      why: `兩人一起長大，但 y ÷ x 不固定（${xs[0] + d} ÷ ${xs[0]} 和 ${xs[1] + d} ÷ ${xs[1]} 不一樣），固定的是兩人的年齡差。`,
     };
   }
   if (kind === 'taxi') {
@@ -441,13 +441,13 @@ function makeScenario(rng: Rng): Scenario {
     const per = pick(rng, [20, 25, 30]);
     const xs = [1, 2, 3, 4];
     return {
-      text: `計程車起跳 ${base} 元，之後每公里加 ${per} 元：`,
+      text: `搭計程車一上車先付 ${base} 元，之後每多走 1 公里就加 ${per} 元。`,
       xLabel: '加跑的公里數',
       yLabel: '車資（元）',
       xs,
       ys: xs.map((x) => base + per * x),
       proportional: false,
-      why: `公里數變成 2 倍時，車資沒有變成 2 倍（${base + per} 元 → ${base + 2 * per} 元），因為有起跳價，不是正比。`,
+      why: `公里數變成 2 倍時，車資沒有變成 2 倍（${base + per} 元 → ${base + 2 * per} 元），因為一上車就要先付一筆錢。`,
     };
   }
   if (kind === 'square') {
@@ -459,7 +459,7 @@ function makeScenario(rng: Rng): Scenario {
       xs,
       ys: xs.map((x) => x * x),
       proportional: false,
-      why: '邊長變成 2 倍，面積變成 4 倍，y ÷ x 不固定，不是正比。',
+      why: '邊長變成 2 倍，面積變成 4 倍，相除的答案不一樣。',
     };
   }
   const c = pick(rng, [24, 36]);
@@ -471,7 +471,7 @@ function makeScenario(rng: Rng): Scenario {
     xs,
     ys: xs.map((x) => c / x),
     proportional: false,
-    why: `長變大時寬變小，x × y 一直是 ${c}，這是積不變，不是正比。`,
+    why: `長變大時寬變小，x × y 一直是 ${c}，固定的是長乘寬的結果。`,
   };
 }
 
@@ -485,26 +485,26 @@ function isProportional(rng: Rng, level: Level, seed: number): Problem {
       <div>
         <p>{s.text}</p>
         <RelTable xLabel={s.xLabel} yLabel={s.yLabel} xs={s.xs} ys={s.ys} />
-        <p>x 和 y 成正比嗎？</p>
+        <p>每一欄都用下面的數除以上面的數。得到的商都一樣嗎？</p>
       </div>
     ),
     ...choice(
       rng,
       [
         {
-          label: '是正比',
+          label: '商都一樣',
           correct: s.proportional,
           ...(s.proportional ? {} : { misconception: increasing ? 'increasing-is-proportional' : undefined, message: s.why }),
         },
         {
-          label: '不是正比',
+          label: '商不一樣',
           correct: !s.proportional,
           ...(s.proportional ? { misconception: 'missed-proportional', message: s.why } : {}),
         },
       ],
       { shuffled: false },
     ),
-    hints: ['正比：x 變成 2 倍、3 倍，y 也跟著變成 2 倍、3 倍。', '每一欄算算看 y ÷ x，是不是都一樣？'],
+    hints: ['如果每一份都一樣多，份數加倍，總量也會加倍。', '每一欄算算看 y ÷ x，是不是都一樣？'],
     solution: <p>{s.why}</p>,
   };
 }
@@ -541,16 +541,16 @@ function proportionWord(rng: Rng, level: Level, seed: number): Problem {
           return { misconception: 'constant-wrong', message: `要先算 1 ${t.x}是多少：${y1} ÷ ${x1} = ${k}，再乘 ${x2}。` };
         }
         if (backwards && v === y2 * k) {
-          return { misconception: 'constant-wrong', message: `求${t.x}數要用除法：${y2} ÷ ${k}。` };
+          return { misconception: 'constant-wrong', message: `把 ${y2} ${t.y} 除以每一份的量，就知道有幾份：${y2} ÷ ${k}。` };
         }
         if (backwards && v === y2 - (y1 - x1)) {
-          return { misconception: 'additive-vs-multiplicative', message: '這是正比關係，要用乘除，不是加減。' };
+          return { misconception: 'additive-vs-multiplicative', message: '先算每一份是多少，再算一共有幾份。' };
         }
         return undefined;
       },
     }),
     hints: [
-      `這是正比：${t.y}數 ÷ ${t.x}數 一直一樣。`,
+      '先想一想：每一份都一樣多嗎？',
       `先求 1 ${t.x}是多少${t.y}：${y1} ÷ ${x1} = ${k}`,
       backwards ? `${y2} ÷ ${k} = ？` : `${k} × ${x2} = ？`,
     ],

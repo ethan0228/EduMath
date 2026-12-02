@@ -36,10 +36,10 @@ export const UNITS: UnitMeta[] = [
   { id: 'mixed-ops', no: 8, semester: '六下', title: '分數與小數的四則混合計算', codes: ['N-6-5', 'R-6-1'], emoji: '🧮', summary: '運算規律與聰明算', module: mixedOps },
   { id: 'speed', no: 9, semester: '六下', title: '速度', codes: ['N-6-7'], emoji: '🏃', summary: '時速、分速、秒速換算', module: speed },
   { id: 'percent', no: 10, semester: '六下', title: '基準量與比較量', codes: ['N-6-8'], emoji: '🏷️', summary: '百分率、打折、幾成', module: percent },
-  { id: 'proportion', no: 11, semester: '六下', title: '正比與數量關係', codes: ['R-6-2', 'R-6-3', 'R-6-4'], emoji: '📈', summary: '從表格看出關係', module: proportion },
+  { id: 'proportion', no: 11, semester: '六下', title: '數量關係', codes: ['R-6-2', 'R-6-3'], emoji: '📈', summary: '從表格找出哪些數一直不變', module: proportion },
   { id: 'prism', no: 12, semester: '六下', title: '柱體的體積與表面積', codes: ['S-6-4'], emoji: '🧊', summary: '角柱、圓柱與展開圖', module: prism },
-  { id: 'pie-chart', no: 13, semester: '六下', title: '圓形圖', codes: ['D-6-1'], emoji: '🥧', summary: '報讀與製作圓形圖', module: pieChart },
-  { id: 'problem-solving', no: 14, semester: '六下', title: '怎樣解題', codes: ['N-6-9'], emoji: '🐔', summary: '雞兔同籠、年齡、流水問題', module: problemSolving },
+  { id: 'pie-chart', no: 13, semester: '六下', title: '圓形圖與可能性', codes: ['D-6-1', 'D-6-2'], emoji: '🥧', summary: '讀圖、畫圖，從資料比較可能性', module: pieChart },
+  { id: 'problem-solving', no: 14, semester: '六下', title: '怎樣解題', codes: ['N-6-9', 'R-6-4'], emoji: '🐔', summary: '雞兔同籠、年齡、流水問題', module: problemSolving },
 ];
 
 export function getUnit(id: string | undefined): UnitMeta | undefined {

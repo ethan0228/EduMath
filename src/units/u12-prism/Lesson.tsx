@@ -41,6 +41,19 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 三角柱的底面是三角形，底面積別忘了 ÷ 2！</p>
       </Card>
 
+      <Card title="兩個形體合起來的體積" icon="🧱">
+        <KeyPoint>看到兩個形體疊在一起，可以先把它們分開。分別算出體積，再把兩個體積加起來。</KeyPoint>
+        <Example>
+          <p>兩塊長方體積木疊在一起。下面一塊長 6 公分、寬 4 公分、高 2 公分。上面一塊長 3 公分、寬 4 公分、高 2 公分。兩塊的體積合起來有多少立方公分？</p>
+          <details>
+            <summary className="cursor-pointer font-semibold text-sky-800">看解法</summary>
+            <p>下面：6 × 4 × 2 = 48（立方公分）</p>
+            <p>上面：3 × 4 × 2 = 24（立方公分）</p>
+            <p>合起來：48 + 24 = <b>72</b>（立方公分）</p>
+          </details>
+        </Example>
+      </Card>
+
       <Card title="柱體的表面積" icon="✂️">
         <KeyPoint>
           <b>表面積 = 兩個底面積 + 側面積</b>（單位：平方公分 cm²）

@@ -19,7 +19,7 @@ export const ISLANDS: Island[] = [
   {
     id: 'relation',
     name: '比與關係島',
-    concept: '比・速度・百分率・正比',
+    concept: '比・速度・百分率・數量關係',
     units: ['ratio', 'speed', 'percent', 'proportion'],
   },
   {
@@ -31,7 +31,7 @@ export const ISLANDS: Island[] = [
   {
     id: 'quest',
     name: '資料與解題島',
-    concept: '圓形圖・解題策略',
+    concept: '圓形圖・可能性・解題策略',
     units: ['pie-chart', 'problem-solving'],
   },
 ];

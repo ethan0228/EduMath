@@ -9,7 +9,7 @@ import type { UnitMeta } from '../units/registry';
 
 export default function Challenge({ unit }: { unit: UnitMeta }) {
   const mod = unit.module!;
-  const { unit: getUnit, recordAnswer, setStars } = useProgress();
+  const { unit: getUnit, recordAnswer } = useProgress();
   const [seeds, setSeeds] = useState<number[] | null>(null);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -36,7 +36,7 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
           目前最佳紀錄：<span className="text-2xl text-amber-500">{'★'.repeat(best)}</span>
           <span className="text-2xl text-slate-300">{'★'.repeat(3 - best)}</span>
         </p>
-        <button type="button" onClick={start} className="rounded-xl bg-amber-500 px-8 py-3 text-xl font-bold text-white shadow hover:bg-amber-600">
+        <button type="button" onClick={start} className="rounded-xl bg-amber-400 px-8 py-3 text-xl font-bold text-amber-950 shadow hover:bg-amber-500">
           開始挑戰
         </button>
       </div>
@@ -58,7 +58,7 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
           {stars === 3 ? '完美通關！你已經精熟這個單元了 🎉' : stars > 0 ? '很不錯！再挑戰一次拿更多星星吧！' : '先到「練習」多練幾題，再回來挑戰！'}
         </p>
         <div className="flex justify-center gap-3">
-          <button type="button" onClick={start} className="rounded-xl bg-amber-500 px-6 py-3 text-lg font-bold text-white hover:bg-amber-600">
+          <button type="button" onClick={start} className="rounded-xl bg-amber-400 px-6 py-3 text-lg font-bold text-amber-950 hover:bg-amber-500">
             再挑戰一次
           </button>
           <Link to={`/unit/${unit.id}/practice`} className="rounded-xl bg-sky-100 px-6 py-3 text-lg font-bold text-sky-800 hover:bg-sky-200">
@@ -77,19 +77,20 @@ export default function Challenge({ unit }: { unit: UnitMeta }) {
       key={problem.key}
       problem={problem}
       mode="challenge"
+      focusPrompt={index > 0}
       header={`挑戰 第 ${index + 1} / ${total} 題`}
       nextLabel={index + 1 === total ? '看結果 →' : '下一題 →'}
       onFinish={(o) => {
+        const newScore = score + (o.correct ? 1 : 0);
         recordAnswer({
           unitId: unit.id,
           problemKey: problemKey(unit.id, level, seeds[index]),
           correct: o.correct,
           misconceptions: o.misconceptions,
           recordMistake: true,
+          stars: index + 1 === total ? starsFor(newScore, total) : undefined,
         });
-        const newScore = score + (o.correct ? 1 : 0);
         setScore(newScore);
-        if (index + 1 === total) setStars(unit.id, starsFor(newScore, total));
       }}
       onNext={() => setIndex((i) => i + 1)}
     />

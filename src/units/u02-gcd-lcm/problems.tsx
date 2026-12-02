@@ -188,7 +188,7 @@ function coprimeChoice(rng: Rng, level: Level, seed: number): Problem {
         message: `${a} 和 ${b} 都能被 ${primeFactors(gcd(a, b))[0]} 整除，公因數不只有 1，所以不互質。`,
       })),
     ]),
-    hints: ['互質：兩個數的公因數「只有 1」。', '試試看每一組能不能同時被 2、3、5 整除。', '兩個數不一定要是質數才會互質，例如 8 和 9。'],
+    hints: ['互質：兩個數的公因數「只有 1」。', '一組一組檢查：這兩個數有沒有 1 以外的公因數？', '兩個數不一定要是質數才會互質，例如 8 和 9。'],
     solution: (
       <p>
         {ca} 和 {cb} 的公因數只有 1，所以互質。其他組都有比 1 大的公因數。
@@ -361,7 +361,7 @@ function tileSize(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        一面牆長 {b} 公分、寬 {a} 公分，要貼上同樣大小的正方形磁磚，磁磚不能切割，而且要剛好貼滿。磁磚的邊長<b>最長</b>是幾公分？
+        一面牆長 {b} 公分、寬 {a} 公分。要用同樣大的正方形磁磚貼滿這面牆，磁磚不能切。每塊磁磚的邊長<b>最長</b>是幾公分？
       </p>
     ),
     ...numberAnswer(g, { unit: '公分', diagnose: diagGcd(a, b) }),

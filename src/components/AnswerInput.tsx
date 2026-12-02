@@ -113,7 +113,7 @@ export default function AnswerInput({ spec, disabled, onSubmit }: Props) {
         {spec.kind === 'number' && spec.unit && <span className="text-xl text-slate-600">{spec.unit}</span>}
       </div>
       {spec.kind === 'factors' && (
-        <div className="flex gap-2">
+        <div className="flex max-w-full flex-wrap gap-2">
           {['×', '2', '3', '5', '7'].map((k) => (
             <button
               key={k}

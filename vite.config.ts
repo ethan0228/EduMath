@@ -65,7 +65,7 @@ export default defineConfig({
   // 版本號與打包日期，顯示在網站左上角
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+    __BUILD_DATE__: JSON.stringify(new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' })),
   },
   plugins: [react(), tailwindcss(), offlineServiceWorker()],
   test: { environment: 'node' },

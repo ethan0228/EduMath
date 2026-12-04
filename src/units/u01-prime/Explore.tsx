@@ -7,12 +7,12 @@ import { isPrime } from '../../lib/math';
 function PrimeAndComposite() {
   const [selected, setSelected] = useState(2);
   const factors = Array.from({ length: selected }, (_, i) => i + 1).filter((n) => selected % n === 0);
-  const kind = selected === 1 ? '既不是質數，也不是合數' : isPrime(selected) ? '是質數' : '是合數';
+  const kind = isPrime(selected) ? '是質數' : '是合數';
   return (
     <Card title="20 以內的質數與合數" icon="🔍">
       <p className="text-lg text-slate-600">點一個數，看看它有哪些因數。</p>
-      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10" role="group" aria-label="1 到 20">
-        {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10" role="group" aria-label="2 到 20">
+        {Array.from({ length: 19 }, (_, i) => i + 2).map((n) => (
           <Btn key={n} active={selected === n} onClick={() => setSelected(n)}>{n}</Btn>
         ))}
       </div>
@@ -23,7 +23,7 @@ function PrimeAndComposite() {
   );
 }
 
-// ---------------- 因數樹 + 短除法 ----------------
+// ---------------- 質因數分解與短除法 ----------------
 
 const STARTS = [24, 36, 48, 60, 66, 72, 78, 90, 96, 100, 120, 150, 180];
 const DIVISORS = [2, 3, 5, 11, 13];
@@ -56,7 +56,7 @@ function FactorTree() {
     setMsg('點一個質數，試試看能不能整除！');
   };
 
-  // 樹的座標：每往下一層，往右下移；質因數葉子放在左下
+  // 樹的座標：每往下一層，往右下移；分解出的質因數放在左下
   const STEP_X = 34;
   const STEP_Y = 64;
   const R = 22;
@@ -66,7 +66,7 @@ function FactorTree() {
   const height = pos(depth).y + 40;
 
   return (
-    <Card title="因數樹與短除法：一起分解" icon="🌳">
+    <Card title="質因數分解：用圖和短除法記錄" icon="🌳">
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>選一個數：</span>
         {STARTS.map((m) => (
@@ -78,8 +78,8 @@ function FactorTree() {
 
       <div className="grid items-start gap-6 md:grid-cols-2">
         <div>
-          <p className="mb-2 text-base font-bold text-slate-500">因數樹</p>
-          <svg viewBox={`0 0 ${Math.max(width, 200)} ${height}`} className="w-full max-w-sm" role="img" aria-label={`${n} 的因數樹`}>
+          <p className="mb-2 text-base font-bold text-slate-500">用樹狀圖記錄</p>
+          <svg viewBox={`0 0 ${Math.max(width, 200)} ${height}`} className="w-full max-w-sm" role="img" aria-label={`用樹狀圖表示 ${n} 的質因數分解`}>
             {divs.map((p, k) => {
               const a = pos(k);
               const b = pos(k + 1);
@@ -146,7 +146,7 @@ function FactorTree() {
       {done && (
         <p className="rounded-2xl bg-emerald-50 p-4 text-2xl">
           {n} = <b>{[...leaves].sort((a, b) => a - b).join(' × ')}</b>
-          <span className="block text-lg text-slate-600">因數樹的「葉子」和短除法「左邊＋最下面」的數，正好是同一組質因數！</span>
+          <span className="block text-lg text-slate-600">圖中分解到最後的質數，和短除法左邊的除數及最後的商，正好是同一組質因數。</span>
         </p>
       )}
     </Card>

@@ -16,7 +16,7 @@ export const misconceptions: Record<string, string> = {
   'forgot-angle': '扇形面積忘了乘「圓心角 ÷ 360」',
   'forgot-diameter': '半圓周長忘了加上直徑',
   'only-circle': '著色面積只算了圓，沒有用正方形去扣',
-  'ring-diff-squared': '圓環面積用（大半徑 − 小半徑）² 計算',
+  'ring-diff-squared': '先減兩個半徑，再用半徑的差算面積',
 };
 
 type Trap = [value: number, misconception: string, message: string];
@@ -211,7 +211,7 @@ function ringArea(rng: Rng, level: Level, seed: number): Problem {
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>圖中是甜甜圈形狀的圓環。大圓的半徑是 {R} 公分，小圓的半徑是 {r} 公分。黃色部分的面積是多少平方公分？（圓周率用 3.14）</p>,
+    prompt: <p>圖中大圓和小圓的圓心在同一點。大圓的半徑是 {R} 公分，小圓的半徑是 {r} 公分。黃色部分的面積是多少平方公分？（圓周率用 3.14）</p>,
     figure: <RingFig R={R} r={r} />,
     ...answer(ans, CM2, [
       [(R - r) * (R - r) * PI, 'ring-diff-squared', '不能直接用「半徑相減」再算！要用大圓面積 − 小圓面積。'],

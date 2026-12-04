@@ -6,8 +6,8 @@ import { frac, fracDiv, fracEq, fracMul, gcd, makeRng, pick, randInt, shuffle, s
 export const UNIT_ID = 'fraction-div';
 
 export const misconceptions: Record<string, string> = {
-  'no-flip': '除以分數時忘了把除數顛倒（直接相乘）',
-  'flip-dividend': '把被除數顛倒，而不是除數',
+  'no-flip': '除以分數時，直接乘以除數，忘了取倒數',
+  'flip-dividend': '誤取被除數的倒數',
   'not-simplest': '答案沒有約分成最簡分數',
   'div-smaller': '以為除法的結果一定比較小',
   'inverse-op': '求被除數時用錯運算（應該用乘法）',
@@ -15,7 +15,7 @@ export const misconceptions: Record<string, string> = {
 
 const Fr = ({ f }: { f: Fraction }) => <ShowFrac f={f} mixed />;
 
-/** 常見錯誤診斷：直接相乘、顛倒錯邊 */
+/** 常見錯誤診斷：直接乘以除數或誤取被除數的倒數 */
 function diagnoseDiv(a: Fraction, b: Fraction) {
   return (x: Fraction) => {
     if (fracEq(x, fracMul(a, b))) {
@@ -29,7 +29,7 @@ function diagnoseDiv(a: Fraction, b: Fraction) {
       };
     }
     if (a.n !== 0 && fracEq(x, fracMul(frac(a.d, a.n), b))) {
-      return { misconception: 'flip-dividend', message: '要顛倒的是「除數」（後面那個數），被除數不動喔！' };
+      return { misconception: 'flip-dividend', message: '把除法改成乘法時，要乘以除數的倒數。原來的被除數照寫。' };
     }
     return undefined;
   };

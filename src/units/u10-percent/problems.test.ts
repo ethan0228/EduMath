@@ -51,7 +51,7 @@ describe('unit 10 基準量與比較量', () => {
     let found = 0;
     for (let seed = 1; seed <= 400 && found < 5; seed++) {
       const p = generate(2, seed);
-      if (p.hints[0] !== '售價 = 原價 × 折數') continue;
+      if (p.hints[0] !== '售價 = 原價 × 售價占原價的百分率') continue;
       const price = Number(String(p.hints[2]).split(' × ')[0]);
       const sale = Number(p.answer);
       if (price - sale === sale) continue; // 打對折：便宜的錢剛好等於售價
@@ -65,7 +65,7 @@ describe('unit 10 基準量與比較量', () => {
     let found = 0;
     for (let seed = 1; seed <= 400 && found < 5; seed++) {
       const p = generate(3, seed);
-      if (p.hints[0] !== '原價 × 折數 = 售價') continue;
+      if (p.hints[0] !== '原價 × 售價占原價的百分率 = 售價') continue;
       const sale = Number(String(p.hints[1]).split(' = ')[1]);
       const price = Number(p.answer);
       const pct = (sale / price) * 100;

@@ -5,7 +5,7 @@ export default function Lesson() {
     <div className="space-y-6">
       <Card title="和差問題" icon="📏">
         <KeyPoint>
-          <b>小數 = (和 − 差) ÷ 2</b>，<b>大數 = (和 + 差) ÷ 2</b>
+          <b>較小的數 = (和 − 差) ÷ 2</b>，<b>較大的數 = (和 + 差) ÷ 2</b>
           <br />
           <span className="text-lg">先畫線段圖，把「差」拿掉或補上，就變成兩段一樣長。</span>
         </KeyPoint>
@@ -14,11 +14,11 @@ export default function Lesson() {
         </Example>
       </Card>
 
-      <Card title="雞兔同籠（假設法）" icon="🐔">
+      <Card title="雞兔問題" icon="🐔">
         <KeyPoint>
           先假設<b>全部都是雞</b>，算出少了幾隻腳；每把 1 隻雞換成兔子，多 2 隻腳。
           <br />
-          <b>兔 = (腳 − 頭 × 2) ÷ 2</b>
+          <b>兔子的隻數 = (腳的總數 − 頭的總數 × 2) ÷ 2</b>
         </KeyPoint>
         <Example>
           <p>10 個頭、28 隻腳：全是雞 → 20 隻腳，少 8 隻；兔 = 8 ÷ 2 = 4 隻，雞 = 10 − 4 = 6 隻。</p>
@@ -46,9 +46,9 @@ export default function Lesson() {
         </Example>
       </Card>
 
-      <Card title="規律問題" icon="🔢">
+      <Card title="從數量模式找規律" icon="🔢">
         <KeyPoint>
-          每次多一樣的數（公差 d）：<b>第 n 個 = 第 1 個 + d × (n − 1)</b>
+          先找出每次增加多少。從第 1 個數到第 10 個數，一共增加 9 次。
         </KeyPoint>
         <Example>
           <p>3、7、11、15……第 10 個 = 3 + 4 × 9 = 39。</p>
@@ -64,9 +64,9 @@ export default function Lesson() {
         </KeyPoint>
       </Card>
 
-      <Card title="植樹問題" icon="🌲">
+      <Card title="種樹的棵數與間隔數" icon="🌲">
         <KeyPoint>
-          間隔數 = 總長 ÷ 間隔
+          間隔數 = 步道全長 ÷ 每個間隔的長度
           <br />
           兩端都種：<b>棵數 = 間隔數 + 1</b>；兩端都不種：棵數 = 間隔數 − 1；圍成一圈：棵數 = 間隔數
         </KeyPoint>

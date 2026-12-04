@@ -176,7 +176,7 @@ function Race() {
   );
 }
 
-// ---------------- 單位換算梯 ----------------
+// ---------------- 速度的單位換算 ----------------
 
 type UnitKey = 'ms' | 'mmin' | 'mh' | 'kmh';
 
@@ -208,7 +208,7 @@ function ConversionLadder() {
   for (const step of STEPS.slice(start)) values.push(step.convert(values[values.length - 1]));
 
   return (
-    <Card title="速度單位換算梯" icon="🪜">
+    <Card title="速度的單位換算" icon="🪜">
       <p className="text-lg text-slate-600">選一個速度，依序把公里換成公尺，再看每分鐘或每秒走多少公尺。</p>
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (

@@ -11,10 +11,10 @@ export const misconceptions: Record<string, string> = {
   'pattern-multiply': '排桌子／火柴棒問題直接用「每個的數量 × 個數」',
   'add-instead-of-multiply': '該用乘法原理（每種都能搭配）時用了加法',
   'multiply-instead-of-add': '該分類相加（二選一）時全部相乘',
-  'assumed-all-wrong-swap': '雞兔同籠把雞和兔的數量弄反',
-  'forgot-divide': '雞兔同籠忘了除以「每換一隻多出的腳數 2」',
+  'assumed-all-wrong-swap': '雞兔問題把雞和兔的數量弄反',
+  'forgot-divide': '雞兔問題忘了除以「每換一隻多出的腳數 2」',
   'age-diff-changes': '年齡問題只讓孩子長大，忘了爸爸也會長大（年齡差不變）',
-  'fence-post': '植樹問題把「棵數」和「間隔數」搞混',
+  'fence-post': '把種樹的棵數和間隔數混淆',
   'boat-water-swapped': '流水問題把船速和水速弄反',
 };
 

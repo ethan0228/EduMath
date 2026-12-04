@@ -7,7 +7,7 @@ function Mono({ children }: { children: React.ReactNode }) {
 export default function Lesson() {
   return (
     <div className="space-y-6">
-      <Card title="小數除法的意思" icon="🧴">
+      <Card title="小數的除法" icon="🧴">
         <KeyPoint>
           7.2 ÷ 0.6 就是問：<b>7.2 裡面有幾個 0.6？</b>
           <br />
@@ -63,7 +63,7 @@ export default function Lesson() {
         </Example>
       </Card>
 
-      <Card title="商除不盡：取概數" icon="🎯">
+      <Card title="除不盡時，對商取概數" icon="🎯">
         <KeyPoint>
           除不盡時，題目會說「四捨五入到小數第幾位」。
           <br />

@@ -40,7 +40,7 @@ export default function Lesson() {
             </p>
           </div>
           <div className="rounded-2xl bg-sky-50 p-4 text-center text-lg">
-            <p className="font-bold text-sky-800">線段比例尺</p>
+            <p className="font-bold text-sky-800">用線段表示</p>
             <ScaleBarFig step={100} unit="公尺" />
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function Lesson() {
 
       <Card title="圖上距離 ↔ 實際距離" icon="📏">
         <KeyPoint>
-          實際距離 = 圖上距離 × 比例尺的後項
+          實際距離 = 圖上距離 × 比例尺的後項（比例尺寫成 1：某個數）
           <br />
           圖上距離 = 實際距離 ÷ 比例尺的後項
         </KeyPoint>

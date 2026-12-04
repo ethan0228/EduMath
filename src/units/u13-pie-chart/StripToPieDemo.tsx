@@ -1,4 +1,4 @@
-// 動畫示範：20 位同學的投票 → 排成百分比長條 → 彎成一圈 → 圓形圖
+// 動畫示範：20 位同學的投票 → 排成用長條表示的百分率 → 彎成一圈 → 圓形圖
 import Demo, { ease, moveTo, type DemoStep } from '../../components/Demo';
 import { PIE_COLORS } from './pie';
 
@@ -54,7 +54,7 @@ const steps: DemoStep[] = [
 
 export default function StripToPieDemo() {
   return (
-    <Demo title="把長條彎成一圈：圓形圖是怎麼來的？" steps={steps}>
+    <Demo title="用圓形圖表示各項的百分率" steps={steps}>
       {(step) => {
         let acc = 0;
         const ranges = CATS.map((c) => {
@@ -63,7 +63,7 @@ export default function StripToPieDemo() {
           return { ...c, start, end: acc };
         });
         return (
-          <svg viewBox="0 0 900 380" className="block h-auto w-full" role="img" aria-label="把百分比長條彎成圓形圖的動畫">
+          <svg viewBox="0 0 900 380" className="block h-auto w-full" role="img" aria-label="用長條和圓形圖表示同一組資料的百分率">
             {/* 扇形：最後才出現 */}
             {ranges.map((c, i) => (
               <path

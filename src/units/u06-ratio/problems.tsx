@@ -166,10 +166,10 @@ function simplestDecimal(rng: Rng, level: Level, seed: number): Problem {
   const x = (p * s) / 10;
   const y = (q * s) / 10;
   const opts = distinctOptions([p, q], [
-    { v: [p * s, q * s], label: '', misconception: 'not-simplest', message: `小數點去掉後還要約分：${p * s} 和 ${q * s} 都能被 ${s} 整除。` },
+    { v: [p * s, q * s], label: '', misconception: 'not-simplest', message: `化成整數後，前項和後項還能同除以 ${s}。` },
     { v: [q, p], label: '', misconception: 'ratio-flipped', message: '前項和後項的位置弄反了。' },
     { v: [p * s, q * s * 10], label: '', message: '前項和後項要乘「同一個數」（都乘 10）。', misconception: 'one-side-only' },
-    { v: [p + 1, q], label: '', message: '再算一次：先同乘 10，再約分。' },
+    { v: [p + 1, q], label: '', message: '前項和後項先同乘 10，再同除以最大公因數。' },
   ]).slice(0, 3);
   return {
     key: problemKey(UNIT_ID, level, seed),
@@ -213,9 +213,9 @@ function simplestFraction(rng: Rng, level: Level, seed: number): Problem {
   const opts = distinctOptions([p, q], [
     { v: [f1.n, f2.n], label: '', misconception: 'numerator-only', message: '不能只比分子！分母不一樣時，要先同乘分母的公倍數。' },
     { v: [q, p], label: '', misconception: 'ratio-flipped', message: '前項和後項的位置弄反了。' },
-    { v: [p * 2, q * 2], label: '', misconception: 'not-simplest', message: '這個比還可以再約分。' },
+    { v: [p * 2, q * 2], label: '', misconception: 'not-simplest', message: '這個比的前項和後項還可以同除以 2。' },
     { v: [f1.d, f2.d], label: '', misconception: 'numerator-only', message: '不能只比分母喔！' },
-    { v: [p + 1, q + 1], label: '', message: '先同乘分母的公倍數，再約分。' },
+    { v: [p + 1, q + 1], label: '', message: '先同乘分母的公倍數，化成整數後再同除以最大公因數。' },
   ]).slice(0, 3);
   return {
     key: problemKey(UNIT_ID, level, seed),

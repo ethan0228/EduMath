@@ -1,4 +1,4 @@
-// 動畫示範：7.2 元，每人分 0.6 元 → 換成 72 個 1 角、每堆 6 角，可以分 12 堆；直式中小數點一起搬家
+// 動畫示範：7.2 元，每人分 0.6 元 → 換成 72 個 1 角、每堆 6 角，可以分 12 堆；直式中小數點移動同樣的位數
 import Demo, { ease, moveTo, type DemoStep } from '../../components/Demo';
 
 const DIMES = 72;
@@ -10,7 +10,7 @@ const steps: DemoStep[] = [
   { say: <>每 6 個 1 角放成一堆……</>, ms: 3200 },
   { say: <>數一數，剛好 <b>12 堆</b>！所以 7.2 ÷ 0.6 = 72 ÷ 6 = 12，可以分給 12 個人。</>, ms: 4200 },
   { say: <>用直式算：除數 0.6 和被除數 7.2，小數點<b>一起往右搬 1 位</b>（都 × 10），變成 72 ÷ 6。</>, ms: 4200 },
-  { say: <>72 ÷ 6 = <b>12</b>。小數點一起搬家，商不會變！</> },
+  { say: <>72 ÷ 6 = <b>12</b>。被除數和除數都乘以 10，商不變。</> },
 ];
 
 /** 第 c 個 1 角在第 step 步的位置 */
@@ -48,7 +48,7 @@ export default function CoinDemo() {
   return (
     <Demo title="7.2 元 ÷ 0.6 元：可以分給幾個人？" steps={steps}>
       {(step) => (
-        <svg viewBox="0 0 790 330" className="block h-auto w-full" role="img" aria-label="把 7.2 元換成 72 個 1 角、每 6 角一堆分成 12 堆，再看直式中小數點搬家的動畫">
+        <svg viewBox="0 0 790 330" className="block h-auto w-full" role="img" aria-label="把 7.2 元換成 72 個 1 角、每 6 角一堆分成 12 堆，再看直式中小數點移動的動畫">
           {/* 1 元硬幣：換成 1 角後就消失 */}
           {Array.from({ length: 7 }, (_, i) => (
             <g key={i} style={moveTo(62 + i * 60, 130, { ms: 600, scale: step === 0 ? 1 : 0.3, opacity: step === 0 ? 1 : 0 })}>
@@ -120,7 +120,7 @@ export default function CoinDemo() {
             <Digit ch="7" x={666} y={222} />
             <Digit ch="2" x={698} y={222} />
             <Dot x={step >= 4 ? 713 : 682} y={224} />
-            {/* 搬家的箭頭 */}
+            {/* 小數點移動的箭頭 */}
             <g opacity={step >= 4 ? 1 : 0} style={ease(400, 900)}>
               <path d="M588 240 q15 22 31 0" fill="none" stroke="#e11d48" strokeWidth="3" />
               <path d="M682 240 q15 22 31 0" fill="none" stroke="#e11d48" strokeWidth="3" />

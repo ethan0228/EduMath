@@ -19,7 +19,7 @@ export const misconceptions: Record<string, string> = {
 
 const DIGIT = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 
-/** 折數（以百分率表示）→ 中文：80 → 八折、75 → 七五折、50 → 對折 */
+/** 將售價占原價的百分率寫成折：80 → 八折、75 → 七五折、50 → 對折 */
 export function discountName(pct: number): string {
   if (pct === 50) return '對折';
   if (pct % 10 === 0) return `${DIGIT[pct / 10]}折`;
@@ -166,7 +166,7 @@ function discountToPercent(rng: Rng, level: Level, seed: number): Problem {
       ? ['一成 = 十分之一 = 10%', `${name} = ${pct / 10} × 10%`]
       : [
           '打幾折 = 付原價的十分之幾。打九折 = 付 90%。',
-          twoDigit ? `兩個字的折數直接看成百分率：${discountName(pct)} → ${pct}%` : `${discountName(pct)} → ${pct / 10} 個 10%`,
+          twoDigit ? `售價占原價的百分率：${discountName(pct)} → ${pct}%` : `${discountName(pct)} → ${pct / 10} 個 10%`,
         ],
     solution: (
       <p>
@@ -277,10 +277,10 @@ function salePrice(rng: Rng, level: Level, seed: number): Problem {
           : twoDigit && (near(x, price * (Math.floor(pct / 10) / 10 + (pct % 10) / 1000)) || near(x, (price * ((pct % 10) * 10 + Math.floor(pct / 10))) / 100))
             ? { misconception: 'discount-digits', message: `${discountName(pct)} = 0.${pct}，不是 0.${Math.floor(pct / 10)}0${pct % 10}。` }
             : near(x, price - pct)
-              ? { misconception: 'discount-as-off', message: '打折是乘以折數，不是直接減掉。' }
+              ? { misconception: 'discount-as-off', message: '求售價時，用原價乘以售價占原價的百分率。' }
               : undefined,
     }),
-    hints: ['售價 = 原價 × 折數', `打${discountName(pct)} = × ${fmt(pct / 100)}`, `${price} × ${fmt(pct / 100)}`],
+    hints: ['售價 = 原價 × 售價占原價的百分率', `打${discountName(pct)}表示售價是原價的 ${pct}%（${fmt(pct / 100)}）。`, `${price} × ${fmt(pct / 100)}`],
     solution: (
       <p>
         {price} × {fmt(pct / 100)} = <b>{fmt(ans)}</b>（元）
@@ -314,7 +314,7 @@ function originalPrice(rng: Rng, level: Level, seed: number): Problem {
             ? { misconception: 'increase-wrong-base', message: `不能把售價加上 ${100 - pct}%！便宜的 ${100 - pct}% 是以「原價」為基準，不是以售價為基準。` }
             : undefined,
     }),
-    hints: ['原價 × 折數 = 售價', `原價 × ${fmt(pct / 100)} = ${fmt(sale)}`, `原價 = ${fmt(sale)} ÷ ${fmt(pct / 100)}`],
+    hints: ['原價 × 售價占原價的百分率 = 售價', `原價 × ${fmt(pct / 100)} = ${fmt(sale)}`, `原價 = ${fmt(sale)} ÷ ${fmt(pct / 100)}`],
     solution: (
       <p>
         原價 × {fmt(pct / 100)} = {fmt(sale)}，原價 = {fmt(sale)} ÷ {fmt(pct / 100)} = <b>{price}</b>（元）

@@ -48,7 +48,7 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 互質不是「兩個都是質數」：8 和 9 都不是質數，但它們互質。</p>
       </Card>
 
-      <Card title="應用：約分、通分與文字題" icon="🧭">
+      <Card title="約分、通分與應用解題" icon="🧭">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-sky-50 p-4 text-lg leading-loose">
             <p className="font-bold text-sky-800">約分 → 最大公因數</p>

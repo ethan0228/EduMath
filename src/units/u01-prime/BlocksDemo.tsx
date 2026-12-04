@@ -37,7 +37,7 @@ const COLORS = ['#f59e0b', '#fb923c', '#f472b6', '#a78bfa', '#38bdf8', '#34d399'
 /** 每一步要在每一小堆下面標示的顆數 */
 const GROUP_SIZE = [24, 12, 6, 3, 3];
 
-// 因數樹：每次分出一個 2（質數，放左下），剩下的往右下繼續分
+// 質因數分解圖：每次分出一個 2（質數，放左下），剩下的往右下繼續分
 const TREE: { v: number; x: number; y: number; at: number; prime: boolean }[] = [
   { v: 24, x: 620, y: 50, at: 0, prime: false },
   { v: 2, x: 580, y: 120, at: 1, prime: true },
@@ -63,7 +63,7 @@ export default function BlocksDemo() {
         const groups = 2 ** Math.min(step, 3);
         const per = N / groups;
         return (
-          <svg viewBox="0 0 790 330" className="block h-auto w-full" role="img" aria-label="24 顆積木一次次平分成兩堆，對照因數樹的動畫">
+          <svg viewBox="0 0 790 330" className="block h-auto w-full" role="img" aria-label="用 24 顆積木和樹狀圖說明質因數分解的動畫">
             {/* 積木 */}
             {Array.from({ length: N }, (_, b) => {
               const [x, y] = blockPos(b, step);
@@ -90,10 +90,10 @@ export default function BlocksDemo() {
 
             <line x1="545" y1="20" x2="545" y2="310" stroke="#e2e8f0" strokeWidth="3" />
             <text x="660" y="22" textAnchor="middle" fontSize="16" fill="#64748b">
-              因數樹
+              質因數分解圖
             </text>
 
-            {/* 因數樹 */}
+            {/* 質因數分解圖 */}
             {EDGES.map(([a, b]) => (
               <line
                 key={`${a}-${b}`}

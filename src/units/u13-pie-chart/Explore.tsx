@@ -72,7 +72,7 @@ function PieMaker() {
   const allRight = checked && guess.every((g, i) => g === pcts[i]);
 
   return (
-    <Card title="圓形圖製作器：先算百分率，再畫上去" icon="🥧">
+    <Card title="用百分率製作圓形圖" icon="🥧">
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p, i) => (
           <Btn key={p.title} active={i === presetIdx} onClick={() => choosePreset(i)}>
@@ -263,7 +263,7 @@ function LikelihoodPractice() {
 function ReadingPractice() {
   const [most, setMost] = useState<string | null>(null);
   return (
-    <Card title="讀圖練習：六年三班下課最喜歡的活動" icon="🔎">
+    <Card title="報讀圓形圖：六年三班下課最喜歡的活動" icon="🔎">
       <p className="text-lg text-slate-600">六年三班共 40 人，調查結果畫成下面的圓形圖。</p>
       <div className="grid items-start gap-6 md:grid-cols-[auto_1fr]">
         <div className="flex justify-center">

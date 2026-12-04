@@ -4,7 +4,7 @@ import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { parse, Render, ruleFor, steps, ShowNum } from './expr';
 
-// ---------------- 算式積木 ----------------
+// ---------------- 用括號表示計算順序 ----------------
 
 const PRESETS: { name: string; variants: string[] }[] = [
   { name: '2.4 + 0.6 × 5', variants: ['2.4 + 0.6 × 5', '(2.4 + 0.6) × 5'] },
@@ -30,7 +30,7 @@ function ExpressionBlocks() {
   });
 
   return (
-    <Card title="算式積木：括號放哪裡，答案就不一樣" icon="🧱">
+    <Card title="觀察括號的位置與計算順序" icon="🧱">
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p, i) => (
           <Btn

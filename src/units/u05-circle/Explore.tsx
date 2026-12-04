@@ -41,7 +41,7 @@ function PizzaToRectangle() {
   const rectWidth = (half + 0.5) * w;
 
   return (
-    <Card title="把圓切開，拼成長方形" icon="🍕">
+    <Card title="用分割說明圓面積公式" icon="🍕">
       <p className="text-lg text-slate-600">把圓像披薩一樣切成很多片，上半圓、下半圓交錯排好，會變成什麼形狀？</p>
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>切成</span>
@@ -71,11 +71,11 @@ function PizzaToRectangle() {
           <g style={{ animation: 'fadeIn 0.6s 1.2s both' }}>
             <line x1={RECT_X} y1={RECT_Y + h + 14} x2={RECT_X + rectWidth} y2={RECT_Y + h + 14} stroke="#be123c" strokeWidth="2.5" />
             <text x={RECT_X + rectWidth / 2} y={RECT_Y + h + 34} textAnchor="middle" fontSize="15" fontWeight="bold" fill="#be123c">
-              底 ≈ 圓周長的一半 = 半徑 × 3.14
+              長約是圓周長的一半
             </text>
             <line x1={RECT_X - 12} y1={RECT_Y} x2={RECT_X - 12} y2={RECT_Y + h} stroke="#0369a1" strokeWidth="2.5" />
             <text x={RECT_X - 18} y={RECT_Y + h / 2} textAnchor="end" fontSize="15" fontWeight="bold" fill="#0369a1">
-              高 ≈ 半徑
+              寬約是半徑
             </text>
           </g>
         )}
@@ -83,7 +83,7 @@ function PizzaToRectangle() {
 
       <div className="flex flex-wrap gap-2">
         <Btn variant="primary" onClick={() => setRearranged((r) => !r)}>
-          {rearranged ? '↩ 拼回圓形' : '✂️ 拼成長方形'}
+          {rearranged ? '↩ 拼回圓形' : '✂️ 拼成接近長方形的圖形'}
         </Btn>
       </div>
 
@@ -93,13 +93,13 @@ function PizzaToRectangle() {
             <>
               切得越多，越像長方形！
               <br />
-              圓面積 = 長方形面積 = <b>底 × 高 = (半徑 × 3.14) × 半徑</b> = <b className="text-rose-700">半徑 × 半徑 × 3.14</b>
+              圓面積 = <b>圓周長 ÷ 2 × 半徑</b> = <b className="text-rose-700">圓周率 × 半徑 × 半徑</b>。
             </>
           ) : (
             '看起來有點像平行四邊形，邊邊還凹凹凸凸的。試試切成更多片！'
           )
         ) : (
-          '先選切幾片，再按「拼成長方形」看看！'
+          '先選切幾片，再按「拼成接近長方形的圖形」看看！'
         )}
       </MascotSays>
       <style>{'@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }'}</style>

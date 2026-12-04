@@ -165,7 +165,7 @@ function GridEnlarger() {
   const k2Text = k === 0.5 ? '1/4' : String(k * k);
 
   return (
-    <Card title="格子畫板：放大圖與縮小圖" icon="🔍">
+    <Card title="用方格圖觀察放大與縮小" icon="🔍">
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>圖形：</span>
         {SHAPES.map((s, i) => (
@@ -259,7 +259,7 @@ const MAP_SCALES: ScaleChoice[] = [
   { id: '1000', label: '1：1000', N: 1000 },
   { id: '50000', label: '1：50000', N: 50000 },
   { id: '100000', label: '1：100000', N: 100000 },
-  { id: 'bar', label: '線段比例尺', N: 50000, bar: { step: 500, unit: '公尺' } },
+  { id: 'bar', label: '用線段表示比例尺', N: 50000, bar: { step: 500, unit: '公尺' } },
 ];
 
 function MapScale() {
@@ -388,7 +388,7 @@ function MapScale() {
         </MascotSays>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2 text-lg" aria-label="單位換算階梯">
+          <div className="flex flex-wrap items-center gap-2 text-lg" aria-label="單位換算">
             <div className="rounded-2xl bg-white px-4 py-3 ring-2 ring-slate-200">
               圖上 <b>{d}</b> 公分
             </div>

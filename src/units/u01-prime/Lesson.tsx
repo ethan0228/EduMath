@@ -6,11 +6,9 @@ export default function Lesson() {
     <div className="space-y-6">
       <Card title="20 以內的質數與合數" icon="🔍">
         <KeyPoint>
-          <b>質數</b>：只有 1 和自己兩個因數的數，例如 2、3、5、7。
+          <b>質數</b>：大於 1，而且只有 1 和自己兩個因數的整數，例如 2、3、5、7。
           <br />
-          <b>合數</b>：除了 1 和自己，還有別的因數，例如 4、6、9。
-          <br />
-          <b>1</b>：只有 1 個因數，<u>既不是質數也不是合數</u>。
+          <b>合數</b>：大於 1，而且除了 1 和自己還有其他因數的整數，例如 4、6、9。
         </KeyPoint>
         <p className="text-xl">
           📌 20 以內的質數：<b className="text-emerald-700">2、3、5、7、11、13、17、19</b>
@@ -18,7 +16,7 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 2 是唯一的偶質數；奇數不一定是質數（9 = 3 × 3）。</p>
       </Card>
 
-      <Card title="判別 2、3、5 是否為質因數" icon="🧪">
+      <Card title="2、3、5 的質因數判別法" icon="🧪">
         <p className="text-lg">一個數能被 2、3 或 5 整除時，這個除數就是它的質因數。</p>
         <div className="grid gap-3 sm:grid-cols-3">
           {[

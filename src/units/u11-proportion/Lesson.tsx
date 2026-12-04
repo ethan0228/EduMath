@@ -36,7 +36,7 @@ export default function Lesson() {
         </Example>
       </Card>
 
-      <Card title="用符號表示關係" icon="✍️">
+      <Card title="數量關係的表示" icon="✍️">
         <KeyPoint>
           可以用符號代表會變的數。先說清楚每個符號代表什麼，再用算式把它們的關係寫出來。
         </KeyPoint>

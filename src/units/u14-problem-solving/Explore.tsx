@@ -46,7 +46,7 @@ function Stepper({ label, value, onChange, step = 1 }: { label: string; value: n
   );
 }
 
-// ---------------- 雞兔同籠：假設法 ----------------
+// ---------------- 雞兔問題 ----------------
 
 function ChickenRabbit() {
   const [heads, setHeads] = useState(10);
@@ -69,7 +69,7 @@ function ChickenRabbit() {
   const matched = currentLegs === legs;
 
   return (
-    <Card title="雞兔同籠：先假設全部都是雞" icon="🐔">
+    <Card title="雞兔問題：先假設全部都是雞" icon="🐔">
       <div className="flex flex-wrap gap-x-8 gap-y-2">
         <Stepper label="頭" value={heads} onChange={setH} />
         <Stepper label="腳" value={legs} onChange={setL} step={2} />

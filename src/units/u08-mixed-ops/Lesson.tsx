@@ -33,7 +33,7 @@ export default function Lesson() {
             <p>
               <F n={3} d={8} /> = 3 ÷ 8 = 0.375
             </p>
-            <p className="text-base text-slate-600">分子 ÷ 分母；或把分母擴分成 10、100、1000。</p>
+            <p className="text-base text-slate-600">分子 ÷ 分母；有些分數也可以擴分，讓分母變成 10、100 或 1000。</p>
           </div>
         </div>
         <p className="text-lg">

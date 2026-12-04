@@ -1,4 +1,4 @@
-// 動畫示範：雞兔同籠（8 個頭、22 隻腳），先假設全部是雞，再一隻一隻換成兔子
+// 動畫示範：雞兔問題（8 個頭、22 隻腳），先假設全部是雞，再一隻一隻換成兔子
 import Demo, { ease, moveTo, type DemoStep } from '../../components/Demo';
 
 const HEADS = 8;
@@ -55,13 +55,13 @@ const legsAt = (step: number) => (step < 1 ? 0 : 16 + 2 * rabbitsAt(step));
 
 export default function ChickenRabbitDemo() {
   return (
-    <Demo title="雞兔同籠：先假設全部都是雞" steps={steps}>
+    <Demo title="雞兔問題：先假設全部都是雞" steps={steps}>
       {(step) => {
         const rabbits = rabbitsAt(step);
         const legs = legsAt(step);
         const gridX = (900 - LEGS * CELL) / 2;
         return (
-          <svg viewBox="0 0 900 340" className="block h-auto w-full" role="img" aria-label="雞兔同籠的動畫：把雞一隻一隻換成兔子">
+          <svg viewBox="0 0 900 340" className="block h-auto w-full" role="img" aria-label="雞兔問題的動畫：把雞一隻一隻換成兔子">
             {/* 籠子 */}
             <rect x="40" y="40" width="820" height="140" rx="14" fill="#fffbeb" stroke="#a16207" strokeWidth="4" />
             {Array.from({ length: 9 }, (_, k) => (

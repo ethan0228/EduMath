@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../engine/types';
@@ -48,10 +49,12 @@ describe('六年級課綱題庫', () => {
   };
 
   it('質數與合數分類限於 20 以內', () => {
-    const classifications = prompts('prime', 1).filter((prompt) => prompt.includes('是質數、合數'));
+    const classifications = prompts('prime', 1).filter((prompt) => prompt.includes('是質數還是合數'));
     expect(classifications.length).toBeGreaterThan(0);
     for (const question of classifications) {
-      expect(Number(question.match(/\d+/)?.[0])).toBeLessThanOrEqual(20);
+      const value = Number(question.match(/\d+/)?.[0]);
+      expect(value).toBeGreaterThanOrEqual(2);
+      expect(value).toBeLessThanOrEqual(20);
     }
   });
 
@@ -82,4 +85,22 @@ describe('六年級課綱題庫', () => {
   ] as const)('%s level %i includes %s', (unitId, level, phrase) => {
     expect(prompts(unitId, level).some((question) => question.includes(phrase))).toBe(true);
   });
+});
+
+it('所有單元教材不顯示已替換的專有名詞', () => {
+  const replaced = /因數樹|韋恩圖|公差|假設法|植樹問題|線段比例尺|折數|小數點搬家|換算梯|算式積木|疊疊樂/;
+  for (const { title, module } of UNITS) {
+    if (!module) continue;
+    expect(renderToStaticMarkup(createElement(module.Explore)), `${title} 探索`).not.toMatch(replaced);
+    expect(renderToStaticMarkup(createElement(module.Lesson)), `${title} 重點`).not.toMatch(replaced);
+    for (const label of Object.values(module.misconceptions)) expect(label, title).not.toMatch(replaced);
+    for (const level of [1, 2, 3] as const) {
+      for (let i = 1; i <= 24; i++) {
+        const problem = module.generate(level, i * 7919);
+        const { prompt, hints, solution, input } = problem;
+        const choices = input.kind === 'choice' ? input.options : [];
+        expect(renderToStaticMarkup([prompt, ...choices, ...hints, solution]), problem.key).not.toMatch(replaced);
+      }
+    }
+  }
 });

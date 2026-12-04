@@ -75,7 +75,7 @@ export function SquareCircleFig({ s }: { s: number }) {
 export function RingFig({ R, r }: { R: number; r: number }) {
   const inner = (r / R) * 90;
   return (
-    <svg viewBox="0 0 220 220" className="w-52" role="img" aria-label={`外圓半徑 ${R} 公分、內圓半徑 ${r} 公分的圓環`}>
+    <svg viewBox="0 0 220 220" className="w-52" role="img" aria-label={`大圓半徑 ${R} 公分、小圓半徑 ${r} 公分，兩圓之間塗色`}>
       <circle cx="110" cy="110" r="90" fill={SHADE} stroke={STROKE} strokeWidth="2.5" />
       <circle cx="110" cy="110" r={inner} fill="white" stroke={STROKE} strokeWidth="2.5" />
       <line x1="110" y1="110" x2={110 + 90 * Math.cos(-0.6)} y2={110 + 90 * Math.sin(-0.6)} stroke="#be123c" strokeWidth="3" />

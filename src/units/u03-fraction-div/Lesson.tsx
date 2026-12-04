@@ -4,7 +4,7 @@ import { F } from '../../components/Frac';
 export default function Lesson() {
   return (
     <div className="space-y-6">
-      <Card title="分數除法的意思" icon="🥤">
+      <Card title="分數的除法" icon="🥤">
         <KeyPoint>
           a ÷ b 就是問：<b>a 裡面有幾個 b？</b>
           <br />例如 2 ÷ <F n={1} d={3} />：2 公升果汁，每杯 <F n={1} d={3} /> 公升，可以裝 6 杯。
@@ -24,7 +24,7 @@ export default function Lesson() {
             <F n={3} d={4} /> ÷ <F n={2} d={5} /> = <F n={3} d={4} /> × <F n={5} d={2} /> = <F n={15} d={8} /> = <F whole={1} n={7} d={8} />
           </p>
         </Example>
-        <p className="text-lg text-rose-700">⚠️ 只顛倒「除數」（÷ 後面的數），被除數不動！</p>
+        <p className="text-lg text-rose-700">⚠️ 將「除以一個數」改寫成「乘以這個數的倒數」，原來的被除數照寫。</p>
         <p className="text-lg">💡 先約分再相乘，數字會比較小、比較好算。整數也能寫成分數：3 = <F n={3} d={1} />。</p>
       </Card>
 

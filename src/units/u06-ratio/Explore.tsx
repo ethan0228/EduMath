@@ -264,7 +264,7 @@ function EqualRatioTable() {
           ÷ 2
         </Btn>
         <Btn onClick={() => push(last.a / g, last.b / g, `前後都 ÷ ${g}`)} disabled={full || g === 1}>
-          化成最簡
+          化成最簡整數比
         </Btn>
         <Btn onClick={() => push(last.a + 2, last.b + 2, '前後都 + 2 🤔')} disabled={full}>
           + 2（試試看）
@@ -275,14 +275,14 @@ function EqualRatioTable() {
       <MascotSays mood={lastWrong ? 'think' : 'happy'} size={64}>
         {lastWrong ? (
           <>
-            前項、後項「加上同一個數」，比值就改變了！相等的比只能<b>同乘</b>或<b>同除以</b>同一個數（0 除外）。
+            這一列的前項和後項各加上同一個數後，比值不同。試試讓前項和後項同乘或同除以同一個非零的數。
           </>
         ) : rows.length === 1 ? (
           '按按看 ×2、×3、÷2，觀察「比值」有沒有改變？'
         ) : (
           <>
-            前項和後項同乘或同除以同一個數，比值都是 <F n={simplify(frac(base[0], base[1])).n} d={simplify(frac(base[0], base[1])).d} />
-            ，所以這些比都相等！
+            這一列和原來的比，比值都是 <F n={simplify(frac(base[0], base[1])).n} d={simplify(frac(base[0], base[1])).d} />
+            ，所以這兩個比相等。
           </>
         )}
       </MascotSays>

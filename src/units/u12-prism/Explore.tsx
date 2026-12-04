@@ -17,7 +17,7 @@ function Range({ label, value, min, max, onChange, unit = '公分' }: { label: s
   );
 }
 
-// ---------------- 疊疊樂：體積 = 底面積 × 高 ----------------
+// ---------------- 柱體體積 = 底面積 × 高 ----------------
 
 type Shape = 'rect' | 'tri' | 'circle';
 
@@ -47,7 +47,7 @@ function StackBuilder() {
   const volume = sh.area * layers;
 
   return (
-    <Card title="疊疊樂：體積 = 底面積 × 高" icon="🥞">
+    <Card title="柱體體積 = 底面積 × 高" icon="🥞">
       <p className="text-lg text-slate-600">把一樣大的底面，一層一層疊起來（每層高 1 公分），就變成柱體！</p>
       <div className="flex flex-wrap gap-2">
         {(Object.keys(SHAPES) as Shape[]).map((k) => (

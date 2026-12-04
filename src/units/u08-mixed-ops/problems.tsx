@@ -157,7 +157,7 @@ function conversionProblem(rng: Rng, level: Level, seed: number): Problem {
       <>
         <F n={f.n} d={f.d} /> = {f.n} ÷ {f.d}
       </>,
-      '也可以把分母擴分成 10、100、1000。',
+      '有些分數可以擴分，讓分母變成 10、100 或 1000。',
     ],
     solution: (
       <p>

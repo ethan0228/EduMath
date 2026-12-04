@@ -39,7 +39,7 @@ export default function Lesson() {
           </Example>
           <Example title="小數">
             <p className="font-mono">0.6 : 1.5 = 6 : 15 = 2 : 5</p>
-            <p className="text-base">先同乘 10，再約分</p>
+            <p className="text-base">前項和後項先同乘 10，再同除以最大公因數 3</p>
           </Example>
           <Example title="分數">
             <p className="font-mono">

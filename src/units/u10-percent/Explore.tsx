@@ -134,7 +134,7 @@ function StationeryShop() {
             ))}
           </div>
           <div className="rounded-2xl bg-sky-50 p-4 text-lg leading-loose">
-            售價 = 原價 × 折數
+            售價 = 原價 × 售價占原價的百分率
             <br />= {item.price} × {fmt(pct / 100)} = <b>{fmt(sale)}</b> 元
             <br />
             <span className="text-slate-600">
@@ -147,7 +147,7 @@ function StationeryShop() {
       <div className="space-y-3 rounded-2xl bg-slate-50 p-4">
         <p className="text-xl font-bold">🤔 要買 {qty} 個{item.name}，哪一個比較划算？</p>
         <div className="flex flex-wrap items-center gap-2 text-lg">
-          <span>乙方案折數：</span>
+          <span>乙方案打幾折：</span>
           {[60, 65, 70, 75].map((d) => (
             <Btn key={d} active={d === dealPct} onClick={() => { setDealPct(d); setGuess(null); }}>
               {discountName(d)}

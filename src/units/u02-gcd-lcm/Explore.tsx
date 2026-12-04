@@ -4,7 +4,7 @@ import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
 import { gcd, lcm, primeFactors } from '../../lib/math';
 
-// ---------------- 質因數韋恩圖 ----------------
+// ---------------- 比較兩數的質因數 ----------------
 
 const VENN_PRESETS: [number, number][] = [
   [12, 18],
@@ -35,9 +35,9 @@ export function splitFactors(a: number, b: number) {
 
 const STEP_TEXT = [
   '先把兩個數都做質因數分解。',
-  '兩個數都有的質因數，放到中間「重疊」的地方。',
+  '把兩邊相同的質因數一個對一個配對，每一對只在中間寫一次。',
   '中間重疊的質因數相乘，就是最大公因數！',
-  '圖裡全部的質因數相乘（每個只算一次），就是最小公倍數！',
+  '把圖中三個區域寫出的質因數全部相乘，就是最小公倍數。',
 ];
 
 function Chips({ xs, x, y0, color }: { xs: number[]; x: number; y0: number; color: string }) {
@@ -70,7 +70,7 @@ function FactorVenn() {
   const rightChips = step === 0 ? primeFactors(b) : onlyB;
 
   return (
-    <Card title="質因數韋恩圖：找出共同的部分" icon="🔵">
+    <Card title="用質因數分解求最大公因數與最小公倍數" icon="🔵">
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>選兩個數：</span>
         {VENN_PRESETS.map(([x, y]) => (
@@ -91,7 +91,7 @@ function FactorVenn() {
         {a} = {primeFactors(a).join(' × ')}　　{b} = {primeFactors(b).join(' × ')}
       </p>
 
-      <svg viewBox="0 0 500 240" className="w-full max-w-xl" role="img" aria-label={`${a} 和 ${b} 的質因數韋恩圖`}>
+      <svg viewBox="0 0 500 240" className="w-full max-w-xl" role="img" aria-label={`比較 ${a} 和 ${b} 的質因數，中間是兩數共有的部分`}>
         <ellipse cx="185" cy="125" rx="150" ry="100" fill="#38bdf8" fillOpacity="0.15" stroke="#0284c7" strokeWidth="3" />
         <ellipse cx="315" cy="125" rx="150" ry="100" fill="#fb923c" fillOpacity="0.15" stroke="#ea580c" strokeWidth="3" />
         <text x="95" y="22" textAnchor="middle" fontSize="20" fontWeight="bold" fill="#0369a1">
@@ -124,7 +124,7 @@ function FactorVenn() {
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-emerald-50 p-4 text-xl">
             <p className="text-base font-bold text-emerald-800">最大公因數</p>
-            {coprime ? '沒有共同質因數 = 1' : `${common.join(' × ')} = `}
+            {coprime ? '兩數互質，最大公因數是 1' : `${common.join(' × ')} = `}
             {!coprime && <b>{g}</b>}
           </div>
           {step >= 3 && (

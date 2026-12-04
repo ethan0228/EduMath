@@ -22,11 +22,11 @@ function isUnitSlip(x: number, ans: number): boolean {
   return [10, 100, 1000, 10000, 100000].some((k) => Math.abs(x - ans * k) < 1e-9 || Math.abs(x * k - ans) < 1e-9);
 }
 
-/** 線段比例尺示意圖 */
+/** 用線段表示比例尺 */
 export function ScaleBarFig({ step, unit }: { step: number; unit: string }) {
   const W = 60; // 1 公分 = 60 px（示意）
   return (
-    <svg viewBox="0 0 280 70" className="w-72" role="img" aria-label={`線段比例尺：每 1 公分代表 ${step} ${unit}`}>
+    <svg viewBox="0 0 280 70" className="w-72" role="img" aria-label={`比例尺：圖上每 1 公分代表 ${step} ${unit}`}>
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
           <rect x={20 + i * W} y={20} width={W} height={12} fill={i % 2 ? '#fff' : '#0f172a'} stroke="#0f172a" strokeWidth="2" />
@@ -206,7 +206,7 @@ function scaleBar(rng: Rng, level: Level, seed: number): Problem {
     level,
     prompt: (
       <p>
-        地圖上畫著下面的線段比例尺。地圖上兩地相距 {d} 公分，實際距離是多少{unit}？
+        下圖是地圖的比例尺。地圖上兩地相距 {d} 公分，實際距離是多少{unit}？
       </p>
     ),
     figure: <ScaleBarFig step={step} unit={unit} />,
@@ -215,7 +215,7 @@ function scaleBar(rng: Rng, level: Level, seed: number): Problem {
       diagnose: (x) =>
         isUnitSlip(x, ans) ? { misconception: 'unit-conversion', message: `看清楚比例尺的單位是「${unit}」。` } : undefined,
     }),
-    hints: [`線段比例尺上每 1 公分代表多少${unit}？`, `每 1 公分代表 ${step} ${unit}，${d} 公分就是 ${d} 個 ${step}。`],
+    hints: [`從圖中的比例尺看，圖上每 1 公分代表多少${unit}？`, `每 1 公分代表 ${step} ${unit}，${d} 公分就是 ${d} 個 ${step}。`],
     solution: (
       <p>
         1 公分代表 {step} {unit}，{d} × {step} = <b>{ans}</b> {unit}

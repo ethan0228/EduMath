@@ -53,50 +53,34 @@ const times = (xs: number[]) => xs.join(' × ');
 // ---------------- L1 ----------------
 
 function classifyProblem(rng: Rng, level: Level, seed: number): Problem {
-  const n = pick(rng, Array.from({ length: 20 }, (_, i) => i + 1));
-  const kind: 'prime' | 'composite' | 'neither' = n === 1 ? 'neither' : isPrime(n) ? 'prime' : 'composite';
-  const p = primeFactors(n)[0];
-  const compositeWhy = n > 1 && !isPrime(n) ? `${n} = ${p} × ${n / p}，除了 1 和 ${n}，還有因數 ${p}，所以是合數。` : '';
-
-  const msgFor = (ans: typeof kind): { misconception?: string; message?: string } => {
-    if (n === 1) return { misconception: 'one', message: '1 的因數只有 1 一個，它既不是質數，也不是合數。' };
-    if (kind === 'prime') {
-      if (n === 2) return { misconception: 'two', message: '2 是偶數，但它的因數只有 1 和 2，所以 2 是質數，也是唯一的偶質數！' };
-      return {
-        misconception: 'prime-as-composite',
-        message: `${n} 的因數只有 1 和 ${n}，所以是質數。${ans === 'neither' ? '「都不是」只有 1 這個數。' : ''}`,
-      };
-    }
-    if (ans === 'prime' && n % 2 === 1) return { misconception: 'odd-prime', message: `${compositeWhy}奇數不一定是質數喔！` };
-    if (ans === 'prime') return { misconception: 'composite-as-prime', message: compositeWhy };
-    return { message: `${compositeWhy}「都不是」只有 1 這個數。` };
-  };
-
-  const c = choice(
-    rng,
-    (['prime', 'composite', 'neither'] as const).map((k) => ({
-      label: { prime: '質數', composite: '合數', neither: '都不是' }[k],
-      correct: k === kind,
-      ...(k === kind ? {} : msgFor(k)),
-    })),
-    { shuffled: false },
-  );
+  const n = randInt(rng, 2, 20);
+  const prime = isPrime(n);
+  const factor = primeFactors(n)[0];
+  const reason = prime
+    ? `${n} 的因數只有 1 和 ${n}，所以是質數。`
+    : `${n} = ${factor} × ${n / factor}，除了 1 和 ${n}，還有因數 ${factor}，所以是合數。`;
 
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        <b className="text-3xl text-sky-700">{n}</b> 是質數、合數，還是都不是？
-      </p>
-    ),
-    ...c,
+    prompt: <p><b className="text-3xl text-sky-700">{n}</b> 是質數還是合數？</p>,
+    ...choice(rng, [
+      {
+        label: '質數',
+        correct: prime,
+        ...(prime ? {} : { misconception: n % 2 ? 'odd-prime' : 'composite-as-prime', message: reason }),
+      },
+      {
+        label: '合數',
+        correct: !prime,
+        ...(prime ? { misconception: n === 2 ? 'two' : 'prime-as-composite', message: reason } : {}),
+      },
+    ], { shuffled: false }),
     hints: [
-      '質數：只有 1 和自己兩個因數。合數：因數超過兩個。',
-      `試試看 ${n} 能不能被 2、3、5 整除？`,
-      n === 1 ? '1 的因數有幾個呢？' : kind === 'composite' ? `${n} ÷ ${p} = ${n / p}，可以整除喔！` : `${n} 不能被 2、3、5 整除。`,
+      '大於 1 的整數，只有 1 和自己兩個因數的是質數，還有其他因數的是合數。',
+      `找找看，除了 1 和 ${n}，還有哪些整數能整除 ${n}？`,
     ],
-    solution: <p>{kind === 'neither' ? '1 只有一個因數，既不是質數也不是合數。' : kind === 'prime' ? `${n} 的因數只有 1 和 ${n}，所以是質數。` : compositeWhy}</p>,
+    solution: <p>{reason}</p>,
   };
 }
 
@@ -163,7 +147,7 @@ export function randomComposite(rng: Rng, count: number, max: number): number[] 
 }
 
 function factorizeProblem(rng: Rng, level: Level, seed: number): Problem {
-  const fs = randomComposite(rng, randInt(rng, 3, 4), 200);
+  const fs = randomComposite(rng, randInt(rng, 3, 4), 99);
   const n = fs.reduce((a, b) => a * b, 1);
   const { rows } = shortDivision(n);
   return {
@@ -248,7 +232,7 @@ function descriptorProblem(rng: Rng, level: Level, seed: number): Problem {
       </p>
     ),
     ...c,
-    hints: ['20 以內的質數有：2、3、5、7、11、13、17、19。', '1 既不是質數也不是合數；最小的合數要有 3 個以上的因數。', `先分別找出 A 和 B，再算 A ${op} B。`],
+    hints: ['20 以內的質數有：2、3、5、7、11、13、17、19。', '最小的合數是 4，它有 1、2、4 三個因數。', `先分別找出 A 和 B，再算 A ${op} B。`],
     solution: (
       <p>
         A = {a.v}，B = {b.v}，A {op} B = {a.v} {op} {b.v} = <b>{ans}</b>
@@ -296,7 +280,7 @@ function commonMultipleProblem(rng: Rng, level: Level, seed: number): Problem {
 }
 
 function missingFactorProblem(rng: Rng, level: Level, seed: number): Problem {
-  const fs = randomComposite(rng, 4, 400);
+  const fs = randomComposite(rng, 4, 200);
   const n = fs.reduce((a, b) => a * b, 1);
   const hide = randInt(rng, 0, fs.length - 1);
   const ans = fs[hide];

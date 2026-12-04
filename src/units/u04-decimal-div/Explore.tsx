@@ -5,9 +5,9 @@ import { MascotSays } from '../../components/Mascot';
 import { round } from '../../lib/math';
 import { longDivision, parseDec, type LongDivision } from './longDivision';
 
-// ---------------- 小數點搬家動畫 ----------------
+// ---------------- 小數除法的直式動畫 ----------------
 
-/** 顯示一個數，小數點可以往右「搬家」shift 位；需要補的 0 會在搬家後出現 */
+/** 顯示一個數，小數點可以往右移動 shift 位；需要時補 0 */
 function MovingPoint({ value, shift, moved, color }: { value: string; shift: number; moved: boolean; color: string }) {
   const d = parseDec(value);
   const needPad = Math.max(0, d.point + shift - d.digits.length);
@@ -151,7 +151,7 @@ function StepGuide() {
       : '';
 
   return (
-    <Card title="直式步驟引導：小數點搬家" icon="🚚">
+    <Card title="小數的除法：直式計算" icon="🚚">
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>選一題：</span>
         {PRESETS.map(([a, b], i) => (

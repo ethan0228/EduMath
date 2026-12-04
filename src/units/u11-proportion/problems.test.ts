@@ -4,7 +4,7 @@ import { diagnoseFit, generate, misconceptions, UNIT_ID } from './problems';
 
 const SEEDS = 400;
 
-describe('unit 11 正比與數量關係', () => {
+describe('unit 11 數量關係', () => {
   it.each([1, 2, 3] as Level[])('level %i: every generated problem accepts its own answer', (level) => {
     for (let seed = 1; seed <= SEEDS; seed++) {
       const s = seed * 7919;

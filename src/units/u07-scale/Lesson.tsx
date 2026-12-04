@@ -23,7 +23,7 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 邊長 2 倍，面積不是 2 倍！因為長和寬「都」變成 2 倍。</p>
       </Card>
 
-      <Card title="比例尺" icon="🗺️">
+      <Card title="地圖比例尺" icon="🗺️">
         <KeyPoint>
           比例尺 = 圖上距離 ： 實際距離（單位要相同）
         </KeyPoint>
@@ -60,7 +60,7 @@ export default function Lesson() {
           <p>比例尺 1：50000，圖上 6 公分，實際距離是多少公里？</p>
           <p>6 × 50000 = 300000 公分 = 3000 公尺 = <b>3 公里</b></p>
         </Example>
-        <p className="text-lg text-rose-700">⚠️ 算完別忘了換單位；比例尺後項越小，地圖畫得越大、越詳細。</p>
+        <p className="text-lg text-rose-700">⚠️ 算完別忘了換單位；比例尺寫成 1：某個數時，後項越小，同一段實際距離在圖上就越長。</p>
       </Card>
     </div>
   );

@@ -214,7 +214,7 @@ function mixedProblem(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-// ---------------- L3：聰明算 ----------------
+// ---------------- L3：計算規律與概數應用 ----------------
 
 const SMART_A = [
   { s: '0.25', f: frac(1, 4) },
@@ -404,11 +404,53 @@ function whichDistributive(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
+function juiceForGroups(rng: Rng, level: Level, seed: number): Problem {
+  const groups = randInt(rng, 3, 8);
+  const bottles = randInt(rng, 2, 5);
+  const water = randInt(rng, 2, 6) / 10;
+  const juice = groups * 0.75;
+  const totalWater = Number((bottles * water).toFixed(1));
+  const total = Number((juice + totalWater).toFixed(2));
+  return {
+    key: problemKey(UNIT_ID, level, seed),
+    level,
+    prompt: <p>教室有 {groups} 組，每組帶來 <F n={3} d={4} /> 公升果汁。老師另加 {bottles} 瓶水，每瓶 {water} 公升。果汁和水合起來是多少公升？</p>,
+    ...numberAnswer(total, { unit: '公升' }),
+    hints: ['先算全部的果汁，再算全部的水。', '四分之三公升可以寫成 0.75 公升。'],
+    solution: <p>果汁：{groups} × 0.75 = {juice}（公升）。水：{bottles} × {water} = {totalWater}（公升）。合計 {juice} + {totalWater} = <b>{total}</b>（公升）。</p>,
+  };
+}
+
+function estimateCost(rng: Rng, level: Level, seed: number): Problem {
+  const trays = randInt(rng, 2, 5);
+  const first = 20 * randInt(rng, 2, 6) - 1;
+  const second = 20 * randInt(rng, 1, 4) + 1;
+  const firstRounded = first + 1;
+  const secondRounded = second - 1;
+  const estimate = trays * firstRounded + secondRounded;
+  return {
+    key: problemKey(UNIT_ID, level, seed),
+    level,
+    prompt: <p>園遊會要買 {trays} 盤點心，每盤 {first} 元，另買一袋 {second} 元的水果。把每種單價四捨五入到十位，再估算共要多少元？</p>,
+    ...numberAnswer(estimate, {
+      unit: '元',
+      diagnose: (x) => x === trays * first + second
+        ? { message: '這是實際總價。這一題要先把兩種單價分別取概數。' }
+        : undefined,
+    }),
+    hints: ['每種單價都看個位數，四捨五入到十位。', `每盤點心約 ${firstRounded} 元，一袋水果約 ${secondRounded} 元。`],
+    solution: <p>{trays} 盤點心約 {trays} × {firstRounded} = {trays * firstRounded} 元。再加水果約 {secondRounded} 元，共約 <b>{estimate}</b> 元。</p>,
+  };
+}
+
 export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [orderProblem, orderProblem, conversionProblem])(rng, level, seed);
-  if (level === 2) return mixedProblem(rng, level, seed);
-  return pick(rng, [distributiveDecimal, distributiveFraction, associative, whichDistributive])(rng, level, seed);
+  if (level === 2) {
+    const problem = pick(makeRng(seed), [mixedProblem, juiceForGroups]);
+    return problem(rng, level, seed);
+  }
+  return pick(rng, [distributiveDecimal, distributiveFraction, associative, whichDistributive, estimateCost])(rng, level, seed);
 }
 
 // 讓測試可以確認小數是有限小數

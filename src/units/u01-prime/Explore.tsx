@@ -2,131 +2,31 @@ import { useState } from 'react';
 import BlocksDemo from './BlocksDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
-import { isPrime, primeFactors } from '../../lib/math';
+import { isPrime } from '../../lib/math';
 
-// ---------------- 質數篩 ----------------
-
-const MAX = 50;
-type Cell = 'none' | 'prime' | 'crossed' | 'one';
-
-function PrimeSieve() {
-  const init = (): Cell[] => Array.from({ length: MAX + 1 }, () => 'none');
-  const [cells, setCells] = useState<Cell[]>(init);
-  const [msg, setMsg] = useState<string>('從最小的質數開始：點一下「2」。');
-
-  const nextTodo = (cs: Cell[]) => {
-    for (let i = 2; i <= MAX; i++) if (cs[i] === 'none') return i;
-    return null;
-  };
-  const todo = nextTodo(cells);
-  const canFinish = todo !== null && todo * todo > MAX;
-  const finished = todo === null;
-  const primeCount = cells.filter((c) => c === 'prime').length;
-
-  const sieve = (cs: Cell[], p: number) => {
-    const next = [...cs];
-    next[p] = 'prime';
-    for (let m = p * 2; m <= MAX; m += p) if (next[m] === 'none') next[m] = 'crossed';
-    return next;
-  };
-
-  const click = (n: number) => {
-    if (n === 1) {
-      setCells((c) => Object.assign([...c], { 1: 'one' }));
-      setMsg('1 的因數只有 1 一個，它既不是質數，也不是合數。');
-      return;
-    }
-    if (cells[n] === 'crossed') {
-      const p = primeFactors(n)[0];
-      setMsg(`${n} 已經刪掉了：${n} = ${p} × ${n / p}，是 ${p} 的倍數，所以是合數。`);
-      return;
-    }
-    if (cells[n] === 'prime') {
-      setMsg(`${n} 是質數，它的因數只有 1 和 ${n}。`);
-      return;
-    }
-    if (n !== todo) {
-      setMsg(`先從最小、還沒處理的數「${todo}」開始喔！`);
-      return;
-    }
-    setCells((c) => sieve(c, n));
-    const next = nextTodo(sieve(cells, n));
-    setMsg(
-      `${n} 沒有被刪掉，所以是質數 ✓ 把 ${n} 的倍數（${n * 2}、${n * 3}…）都刪掉！` +
-        (next ? ` 下一個沒被刪的是 ${next}。` : ''),
-    );
-  };
-
-  const finish = () => {
-    setCells((c) => c.map((x, i) => (i >= 2 && x === 'none' ? 'prime' : x)));
-    setMsg(`${todo} × ${todo} = ${todo! * todo!} 已經超過 ${MAX}，剩下沒被刪的數一定都是質數！${MAX} 以內一共有 15 個質數。`);
-  };
-
+function PrimeAndComposite() {
+  const [selected, setSelected] = useState(2);
+  const factors = Array.from({ length: selected }, (_, i) => i + 1).filter((n) => selected % n === 0);
+  const kind = selected === 1 ? '既不是質數，也不是合數' : isPrime(selected) ? '是質數' : '是合數';
   return (
-    <Card title="質數篩：把合數一個一個刪掉" icon="🧹">
-      <p className="text-lg text-slate-600">
-        點一個還沒被刪的最小數 → 它就是質數 → 它的倍數全部刪掉。重複做，留下來的就是質數！
-      </p>
-      <div className="grid grid-cols-10 gap-1.5 sm:gap-2" role="grid" aria-label="1 到 50 的數字盤">
-        {Array.from({ length: MAX }, (_, i) => i + 1).map((n) => {
-          const c = cells[n];
-          const style =
-            c === 'prime'
-              ? 'bg-emerald-400 text-white ring-4 ring-emerald-200 font-black'
-              : c === 'crossed'
-                ? 'bg-slate-100 text-slate-300 line-through'
-                : c === 'one'
-                  ? 'bg-slate-200 text-slate-500'
-                  : n === todo
-                    ? 'bg-amber-100 ring-2 ring-amber-400'
-                    : 'bg-white ring-1 ring-slate-200 hover:bg-sky-50';
-          return (
-            <button
-              key={n}
-              type="button"
-              onClick={() => click(n)}
-              className={`aspect-square rounded-xl text-lg transition sm:text-xl ${style} ${n <= 20 ? '' : ''}`}
-              aria-label={`${n}${c === 'prime' ? '，質數' : c === 'crossed' ? '，已刪除' : ''}`}
-            >
-              {n}
-            </button>
-          );
-        })}
+    <Card title="20 以內的質數與合數" icon="🔍">
+      <p className="text-lg text-slate-600">點一個數，看看它有哪些因數。</p>
+      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10" role="group" aria-label="1 到 20">
+        {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+          <Btn key={n} active={selected === n} onClick={() => setSelected(n)}>{n}</Btn>
+        ))}
       </div>
-      <MascotSays mood={finished ? 'cheer' : 'think'} size={64}>
-        {msg}
+      <MascotSays mood="think" size={64}>
+        {selected} 的因數有 {factors.join('、')}，所以 {selected} {kind}。
       </MascotSays>
-      <div className="flex flex-wrap gap-2">
-        {canFinish && (
-          <Btn variant="primary" onClick={finish}>
-            ✨ 剩下的都圈起來
-          </Btn>
-        )}
-        <Btn
-          onClick={() => {
-            setCells(init());
-            setMsg('從最小的質數開始：點一下「2」。');
-          }}
-        >
-          ↺ 重來
-        </Btn>
-        <span className="self-center text-lg text-slate-600">
-          已找到 <b className="text-emerald-600">{primeCount}</b> 個質數
-        </span>
-      </div>
-      {finished && (
-        <p className="rounded-2xl bg-emerald-50 p-4 text-xl">
-          🎯 <b>20 以內的質數</b>：2、3、5、7、11、13、17、19（一共 8 個，要背起來喔！）
-        </p>
-      )}
     </Card>
   );
 }
 
 // ---------------- 因數樹 + 短除法 ----------------
 
-const STARTS = [24, 36, 42, 48, 60, 72, 84, 90, 96, 100, 120, 126, 150, 180];
-const DIVISORS = [2, 3, 5, 7, 11, 13];
+const STARTS = [24, 36, 48, 60, 66, 72, 78, 90, 96, 100, 120, 150, 180];
+const DIVISORS = [2, 3, 5, 11, 13];
 
 function FactorTree() {
   const [n, setN] = useState(60);
@@ -257,7 +157,7 @@ export default function Explore() {
   return (
     <div className="space-y-6">
       <BlocksDemo />
-      <PrimeSieve />
+      <PrimeAndComposite />
       <FactorTree />
     </div>
   );

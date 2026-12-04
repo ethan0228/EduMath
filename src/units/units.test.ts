@@ -1,6 +1,7 @@
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../engine/types';
-import { UNITS } from './registry';
+import { getUnit, UNITS } from './registry';
 
 const SEEDS = 400;
 
@@ -35,5 +36,50 @@ describe.each(UNITS.filter((u) => u.module))('unit $no $title', (unit) => {
         }
       }
     }
+  });
+});
+
+describe('六年級課綱題庫', () => {
+  const prompts = (unitId: string, level: Level) => {
+    const module = getUnit(unitId)!.module!;
+    return Array.from({ length: 100 }, (_, seed) =>
+      renderToStaticMarkup(module.generate(level, (seed + 1) * 7919).prompt).replace(/<[^>]*>/g, ''),
+    );
+  };
+
+  it('質數與合數分類限於 20 以內', () => {
+    const classifications = prompts('prime', 1).filter((prompt) => prompt.includes('是質數、合數'));
+    expect(classifications.length).toBeGreaterThan(0);
+    for (const question of classifications) {
+      expect(Number(question.match(/\d+/)?.[0])).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it('用兩數公倍數與整除生活題替換原本的三數和餘數評量', () => {
+    expect(prompts('gcd-lcm', 3).join(' ')).toContain('兩盞燈');
+    expect(prompts('gcd-lcm', 3).join(' ')).not.toContain('三盞燈');
+    expect(prompts('fraction-div', 3).join(' ')).toContain('正好剪完');
+    const decimalPrompts = prompts('decimal-div', 3).join(' ');
+    expect(decimalPrompts).toContain('正好裝完');
+    expect(decimalPrompts).not.toMatch(/還剩下|餘數/);
+  });
+
+  it('速度換算只從較大的單位換到較小的單位', () => {
+    const conversions = prompts('speed', 2).filter((prompt) => prompt.includes('等於'));
+    expect(conversions.length).toBeGreaterThan(0);
+    for (const question of conversions) {
+      expect(question).toMatch(/^(時速 \d+ 公里，等於[分秒]速|時速 \d+ 公尺，等於秒速|分速 \d+ 公尺，等於秒速)多少公尺/);
+    }
+  });
+
+  it.each([
+    ['mixed-ops', 2, '果汁和水合起來'],
+    ['mixed-ops', 3, '再估算'],
+    ['percent', 3, '改以妹妹的張數為基準'],
+    ['circle', 3, '扇形的弧長'],
+    ['prism', 3, '兩個長方體積木'],
+    ['pie-chart', 1, '天氣紀錄卡'],
+  ] as const)('%s level %i includes %s', (unitId, level, phrase) => {
+    expect(prompts(unitId, level).some((question) => question.includes(phrase))).toBe(true);
   });
 });

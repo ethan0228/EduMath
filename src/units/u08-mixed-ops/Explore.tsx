@@ -187,13 +187,13 @@ function AreaModel() {
       </MascotSays>
 
       <div className="space-y-3">
-        <p className="text-xl font-bold text-slate-800">🧠 聰明算挑戰：先自己想，再按按鈕看看</p>
+        <p className="text-xl font-bold text-slate-800">🧠 用計算規律簡化算式</p>
         {SMART.map((s, i) => (
           <div key={s.q} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xl">{s.q}</span>
               <Btn onClick={() => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]))} active={open.includes(i)}>
-                {open.includes(i) ? '收起來' : '看聰明算法'}
+                {open.includes(i) ? '收起來' : '看計算步驟'}
               </Btn>
             </div>
             {open.includes(i) && (

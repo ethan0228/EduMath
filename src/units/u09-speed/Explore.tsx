@@ -180,23 +180,22 @@ function Race() {
 
 type UnitKey = 'ms' | 'mmin' | 'mh' | 'kmh';
 
-const UNITS: { key: UnitKey; name: string; unit: string; perMs: number }[] = [
-  { key: 'ms', name: '秒速', unit: '公尺', perMs: 1 },
-  { key: 'mmin', name: '分速', unit: '公尺', perMs: 60 },
-  { key: 'mh', name: '時速', unit: '公尺', perMs: 3600 },
-  { key: 'kmh', name: '時速', unit: '公里', perMs: 3.6 },
+const UNITS: { key: UnitKey; name: string; unit: string }[] = [
+  { key: 'kmh', name: '時速', unit: '公里' },
+  { key: 'mh', name: '時速', unit: '公尺' },
+  { key: 'mmin', name: '分速', unit: '公尺' },
+  { key: 'ms', name: '秒速', unit: '公尺' },
 ];
 
-const ARROWS = [
-  { down: '× 60', up: '÷ 60', why: '1 分 = 60 秒' },
-  { down: '× 60', up: '÷ 60', why: '1 時 = 60 分' },
-  { down: '÷ 1000', up: '× 1000', why: '1 公里 = 1000 公尺' },
+const STEPS = [
+  { rule: '× 1000', why: '1 公里 = 1000 公尺', convert: (value: number) => value * 1000 },
+  { rule: '÷ 60', why: '1 小時 = 60 分鐘', convert: (value: number) => value / 60 },
+  { rule: '÷ 60', why: '1 分鐘 = 60 秒', convert: (value: number) => value / 60 },
 ];
 
 const PRESETS: { label: string; from: UnitKey; value: number }[] = [
   { label: '🚶 走路 分速 60 公尺', from: 'mmin', value: 60 },
   { label: '🚲 腳踏車 時速 18 公里', from: 'kmh', value: 18 },
-  { label: '🏃 短跑 秒速 8 公尺', from: 'ms', value: 8 },
   { label: '🚗 汽車 時速 72 公里', from: 'kmh', value: 72 },
   { label: '🚄 高鐵 時速 288 公里', from: 'kmh', value: 288 },
 ];
@@ -204,11 +203,13 @@ const PRESETS: { label: string; from: UnitKey; value: number }[] = [
 function ConversionLadder() {
   const [from, setFrom] = useState<UnitKey>('kmh');
   const [value, setValue] = useState(72);
-  const base = value / UNITS.find((u) => u.key === from)!.perMs; // 公尺/秒
+  const start = UNITS.findIndex((unit) => unit.key === from);
+  const values = [value];
+  for (const step of STEPS.slice(start)) values.push(step.convert(values[values.length - 1]));
 
   return (
     <Card title="速度單位換算梯" icon="🪜">
-      <p className="text-lg text-slate-600">選一個速度，看看它換成其他單位是多少。往下走（時間變長）數字變大，換成公里數字變小。</p>
+      <p className="text-lg text-slate-600">選一個速度，依序把公里換成公尺，再看每分鐘或每秒走多少公尺。</p>
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <Btn
@@ -231,7 +232,7 @@ function ConversionLadder() {
           className="rounded-xl border-2 border-slate-300 bg-white px-3 py-2 text-lg"
           aria-label="起始單位"
         >
-          {UNITS.map((u) => (
+          {UNITS.slice(0, -1).map((u) => (
             <option key={u.key} value={u.key}>
               {u.name}（{u.unit}）
             </option>
@@ -247,7 +248,7 @@ function ConversionLadder() {
       </div>
 
       <div className="mx-auto flex max-w-md flex-col items-stretch">
-        {UNITS.map((u, i) => (
+        {UNITS.slice(start).map((u, i) => (
           <div key={u.key}>
             <div
               className={`flex items-center justify-between rounded-2xl px-4 py-3 text-xl ${
@@ -256,14 +257,13 @@ function ConversionLadder() {
             >
               <span className="font-semibold">{u.name}</span>
               <span>
-                <b className="text-2xl">{fmt(base * u.perMs)}</b> {u.unit}
+                <b className="text-2xl">{(Number(fmt(values[i])) === values[i] ? '' : '約 ') + fmt(values[i])}</b> {u.unit}
               </span>
             </div>
-            {i < ARROWS.length && (
+            {i < values.length - 1 && (
               <div className="flex items-center justify-center gap-4 py-1 text-base text-slate-600">
-                <span className="text-emerald-700">⬇ {ARROWS[i].down}</span>
-                <span className="text-slate-400">（{ARROWS[i].why}）</span>
-                <span className="text-rose-700">⬆ {ARROWS[i].up}</span>
+                <span className="text-emerald-700">↓ {STEPS[start + i].rule}</span>
+                <span className="text-slate-400">（{STEPS[start + i].why}）</span>
               </div>
             )}
           </div>
@@ -272,7 +272,7 @@ function ConversionLadder() {
       <MascotSays mood="happy" size={64}>
         時速 72 公里 = 秒速 20 公尺！
         <br />
-        小技巧：<b>時速（公里）÷ 3.6 = 秒速（公尺）</b>，因為 1000 ÷ 3600 = 1/3.6。
+        1 小時有 3600 秒。把一小時走的公尺數除以 3600，就能求出每秒走多少公尺。
       </MascotSays>
     </Card>
   );

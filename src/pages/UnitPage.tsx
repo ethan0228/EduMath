@@ -32,7 +32,7 @@ export default function UnitPage() {
           <span className="text-4xl">{unit.emoji}</span>
           單元 {unit.no}・{unit.title}
         </h1>
-        <p className="text-sm text-slate-500">課綱學習內容：{unit.codes.join('、')}</p>
+        <p className="text-sm text-slate-500">對應課綱學習內容：{unit.codes.join('、')}</p>
       </div>
 
       <nav className="flex flex-wrap gap-2" aria-label="單元分頁">

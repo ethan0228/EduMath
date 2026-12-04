@@ -13,7 +13,7 @@ export default function Lesson() {
         <p className="text-lg text-slate-600">速度也可以寫成「60 公里/時」「80 公尺/分」「5 公尺/秒」。</p>
       </Card>
 
-      <Card title="三個好朋友公式" icon="🔺">
+      <Card title="速度、距離與時間的關係" icon="🔺">
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ['速度', '距離 ÷ 時間'],

@@ -206,7 +206,7 @@ function percentFromCount(rng: Rng, level: Level, seed: number): Problem {
               ? { misconception: 'wrong-total', message: `除反了！是 ${c} ÷ ${d.total}，部分 ÷ 全部。` }
               : undefined,
     }),
-    hints: ['百分率 = 部分 ÷ 全部 × 100', `${c} ÷ ${d.total} = ${c / d.total}`, `${c / d.total} = ${ans}%`],
+    hints: ['用部分除以全部，再把比值寫成百分率。', `${c} ÷ ${d.total} = ${c / d.total}`, `${c / d.total} = ${ans}%`],
     solution: (
       <p>
         {c} ÷ {d.total} = {c / d.total} = <b>{ans}%</b>
@@ -407,9 +407,38 @@ function graphType(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
+function comparePossibility(rng: Rng, level: Level, seed: number): Problem {
+  const sunny = randInt(rng, 24, 32);
+  const rainy = randInt(rng, 1, 4);
+  const cloudy = 40 - sunny - rainy;
+  const options = choice(rng, [
+    { label: '抽到晴天比抽到雨天更有可能', correct: true },
+    { label: '抽到雨天比抽到晴天更有可能', message: '看看表格，哪一種天氣的卡片比較多？' },
+    { label: '兩種天氣被抽到的可能性一樣', message: '晴天和雨天的卡片張數不同。' },
+  ]);
+  return {
+    key: key(level, seed),
+    level,
+    prompt: <p>小安把 40 張天氣紀錄卡混在一起，隨手抽一張。看表格，哪個說法正確？</p>,
+    figure: (
+      <table className="mx-auto text-center">
+        <thead><tr><th scope="col">天氣</th><th scope="col">張數</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">晴天</th><td>{sunny}</td></tr>
+          <tr><th scope="row">陰天</th><td>{cloudy}</td></tr>
+          <tr><th scope="row">雨天</th><td>{rainy}</td></tr>
+        </tbody>
+      </table>
+    ),
+    ...options,
+    hints: ['找出晴天和雨天的卡片張數。', '同一疊卡片中，某種卡片越多，就越可能抽到它。'],
+    solution: <p>晴天有 {sunny} 張，雨天有 {rainy} 張。晴天的卡片比較多，所以抽到晴天比抽到雨天更有可能。</p>,
+  };
+}
+
 export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
-  if (level === 1) return pick(rng, [readPercent, readPercent, largestOrSmallest])(rng, level, seed);
+  if (level === 1) return pick(rng, [readPercent, comparePossibility, largestOrSmallest])(rng, level, seed);
   if (level === 2) return pick(rng, [countFromPercent, percentFromCount, difference])(rng, level, seed);
   return pick(rng, [matchPie, centralAngle, missingCategory, graphType])(rng, level, seed);
 }

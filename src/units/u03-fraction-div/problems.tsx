@@ -10,7 +10,6 @@ export const misconceptions: Record<string, string> = {
   'flip-dividend': '把被除數顛倒，而不是除數',
   'not-simplest': '答案沒有約分成最簡分數',
   'div-smaller': '以為除法的結果一定比較小',
-  'remainder-as-pieces': '「最多幾段」時把剩下不夠一段的也算進去',
   'inverse-op': '求被除數時用錯運算（應該用乘法）',
 };
 
@@ -138,45 +137,21 @@ function fracDivFrac(rng: Rng, level: Level, seed: number): Problem {
 
 // ---------------- L3：應用與概念 ----------------
 
-function maxPieces(rng: Rng, level: Level, seed: number): Problem {
-  // 每段長度的分子必須 ≥ 2（如果是 1/d，任何 □/d 的總長都會整除，就沒有「剩下」可討論）
-  const piece = pick(rng, [frac(2, 3), frac(3, 4), frac(2, 5), frac(3, 5), frac(3, 8), frac(5, 8), frac(5, 6), frac(4, 5)]);
-  const d = piece.d;
-  // 總長 m/d：只要 m 不是 piece.n 的倍數，就不會整除
-  let m = randInt(rng, d + 1, 5 * d);
-  if (m % piece.n === 0) m += 1;
-  const total = frac(m, d);
-  const q = fracDiv(total, piece);
-  const pieces = Math.floor(q.n / q.d);
+function cutRibbon(rng: Rng, level: Level, seed: number): Problem {
+  const piece = pick(rng, [frac(2, 3), frac(3, 4), frac(2, 5), frac(3, 8), frac(5, 6)]);
+  const count = randInt(rng, 2, 7);
+  const total = fracMul(piece, frac(count));
+  const reciprocal = frac(piece.d, piece.n);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        一條緞帶長 <Fr f={total} /> 公尺。做一個蝴蝶結要用 <Fr f={piece} /> 公尺。<b>最多</b>可以做幾個蝴蝶結？
-      </p>
-    ),
-    ...numberAnswer(pieces, {
-      unit: '個',
-      diagnose: (x) =>
-        x === pieces + 1
-          ? { misconception: 'remainder-as-pieces', message: '最後剩下的緞帶不夠一整段，不能做成蝴蝶結喔！' }
-          : undefined,
-    }),
+    prompt: <p>一條緞帶長 <Fr f={total} /> 公尺。每段剪成 <Fr f={piece} /> 公尺，正好剪完。一共剪成幾段？</p>,
+    ...numberAnswer(count, { unit: '段' }),
     hints: [
-      <>
-        先算 <Fr f={total} /> ÷ <Fr f={piece} />。
-      </>,
-      <>
-        <Fr f={total} /> ÷ <Fr f={piece} /> = <Fr f={q} />
-      </>,
-      '不夠一整段的部分不能算，只取整數部分。',
+      <>用緞帶全長除以每段的長度：<Fr f={total} /> ÷ <Fr f={piece} />。</>,
+      <>除以 <Fr f={piece} />，等於乘以它的倒數 <Fr f={reciprocal} />。</>,
     ],
-    solution: (
-      <p>
-        <Fr f={total} /> ÷ <Fr f={piece} /> = <Fr f={q} />，整數部分是 {pieces}，所以最多做 <b>{pieces}</b> 個，還剩下一點點緞帶。
-      </p>
-    ),
+    solution: <p><Fr f={total} /> ÷ <Fr f={piece} /> = <Fr f={total} /> × <Fr f={reciprocal} /> = <b>{count}</b>（段）。</p>,
   };
 }
 
@@ -307,5 +282,5 @@ export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return wholeDivFrac(rng, level, seed);
   if (level === 2) return fracDivFrac(rng, level, seed);
-  return pick(rng, [maxPieces, unitPrice, biggerQuotient, findDividend])(rng, level, seed);
+  return pick(rng, [cutRibbon, unitPrice, biggerQuotient, findDividend])(rng, level, seed);
 }

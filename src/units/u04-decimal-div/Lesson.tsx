@@ -15,7 +15,7 @@ export default function Lesson() {
         </KeyPoint>
       </Card>
 
-      <Card title="被除數和除數同乘一個數，商不變" icon="⚖️">
+      <Card title="被除數和除數同乘一個非零的數，商不變" icon="⚖️">
         <KeyPoint>
           <Mono>7.2 ÷ 0.6 = 72 ÷ 6 = 12</Mono>（兩個數都 × 10）
           <br />
@@ -48,7 +48,7 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 只移除數、忘了移被除數，答案會差 10 倍或 100 倍！</p>
       </Card>
 
-      <Card title="有餘數的時候" icon="🧃">
+      <Card title="生活例題：小數除法的餘數（補充）" icon="🧃">
         <KeyPoint>
           <b>餘數的小數點，要對齊「原來」被除數的小數點。</b>
         </KeyPoint>

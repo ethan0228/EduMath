@@ -4,7 +4,7 @@ import { ShortDivision } from './problems';
 export default function Lesson() {
   return (
     <div className="space-y-6">
-      <Card title="質數與合數" icon="🔍">
+      <Card title="20 以內的質數與合數" icon="🔍">
         <KeyPoint>
           <b>質數</b>：只有 1 和自己兩個因數的數，例如 2、3、5、7。
           <br />
@@ -18,7 +18,8 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 2 是唯一的偶質數；奇數不一定是質數（9 = 3 × 3）。</p>
       </Card>
 
-      <Card title="2、3、5 的倍數判別法" icon="🧪">
+      <Card title="判別 2、3、5 是否為質因數" icon="🧪">
+        <p className="text-lg">一個數能被 2、3 或 5 整除時，這個除數就是它的質因數。</p>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ['2 的倍數', '個位數是 0、2、4、6、8', '358 ✓'],

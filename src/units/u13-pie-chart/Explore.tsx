@@ -81,7 +81,7 @@ function PieMaker() {
         ))}
       </div>
       <p className="text-lg text-slate-600">
-        「{preset.title}」共 <b>{total}</b> 人。算出每一項的百分率（人數 ÷ 總人數），再用「你畫的 %」把圓形圖畫出來。人數也可以自己改改看！
+        「{preset.title}」共 <b>{total}</b> 人。每一項的人數先除以總人數，把比值寫成百分率，再用「你畫的 %」在圓形百格圖上畫出來。人數也可以自己改改看！
       </p>
 
       <div className="grid items-start gap-6 md:grid-cols-[1fr_auto]">
@@ -156,7 +156,7 @@ function PieMaker() {
           ? '完全正確！每一項的百分率加起來剛好是 100%，整個圓都畫滿了。'
           : checked
             ? '有幾項不對，看看表格的提示再調整一下！'
-            : '從 12 點鐘方向開始，順時針一項一項畫。每一小格是 1%。'}
+            : '從圓形百格圖的 12 點鐘方向開始，順時針一項一項畫。每一格代表 1%。'}
       </MascotSays>
     </Card>
   );

@@ -44,7 +44,7 @@ export default function Lesson() {
         </p>
       </Card>
 
-      <Card title="運算規律與聰明算" icon="🧠">
+      <Card title="數的計算規律" icon="🧠">
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ['交換律', 'a + b = b + a', 'a × b = b × a'],
@@ -58,11 +58,18 @@ export default function Lesson() {
             </div>
           ))}
         </div>
-        <Example title="例題：聰明算">
+        <Example title="例題：利用計算規律簡化算式">
           <p className="font-mono">0.25 × 37 + 0.25 × 63 = 0.25 × (37 + 63) = 0.25 × 100 = 25</p>
           <p className="font-mono">1.25 × 4.6 × 8 = 4.6 × (1.25 × 8) = 4.6 × 10 = 46</p>
         </Example>
         <p className="text-lg text-rose-700">⚠️ 用分配律時，括號裡的每一個數都要乘到；原本是減號就要保持減號。</p>
+      </Card>
+      <Card title="用概數估算" icon="🛒">
+        <Example title="生活應用：估算總價">
+          <p>買 3 盒每盒 39 元的點心，再買一袋 21 元的水果，總價大約是多少？</p>
+          <p>把兩種單價四捨五入到十位。點心每盒約 40 元，水果約 20 元。</p>
+          <p>估算：3 × 40 + 20 = <b>140</b>，所以總價約 140 元。</p>
+        </Example>
       </Card>
     </div>
   );

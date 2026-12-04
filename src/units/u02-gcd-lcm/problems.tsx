@@ -12,7 +12,6 @@ export const misconceptions: Record<string, string> = {
   'common-not-least': '找到公倍數，但不是「最小」的',
   'not-coprime': '誤判兩數互質（沒發現共同的因數）',
   'not-simplest': '約分沒有約到最簡分數',
-  'missed-number': '三個數的公倍數只考慮了其中兩個數',
 };
 
 // ---------------- 短除法（兩個數） ----------------
@@ -95,19 +94,6 @@ const REDUCE = pairs(6, 120, (a, b) => gcd(a, b) >= 3 && b % a !== 0);
 const DENOMS = pairs(4, 24, (a, b) => gcd(a, b) > 1 && b % a !== 0);
 const WORD_GCD = pairs(12, 96, (a, b) => gcd(a, b) >= 3 && gcd(a, b) <= 24 && b % a !== 0);
 const BUS = pairs(4, 30, (a, b) => gcd(a, b) > 1 && b % a !== 0 && lcm(a, b) <= 120);
-
-const TRIPLE_POOL = [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20];
-const TRIPLES: [number, number, number][] = [];
-for (let i = 0; i < TRIPLE_POOL.length; i++)
-  for (let j = i + 1; j < TRIPLE_POOL.length; j++)
-    for (let k = j + 1; k < TRIPLE_POOL.length; k++) {
-      const [a, b, c] = [TRIPLE_POOL[i], TRIPLE_POOL[j], TRIPLE_POOL[k]];
-      const L = lcm(lcm(a, b), c);
-      // 三個數都要「有用」：任兩個的公倍數都不等於答案
-      if (L <= 180 && lcm(a, b) !== L && lcm(a, c) !== L && lcm(b, c) !== L) TRIPLES.push([a, b, c]);
-    }
-
-// ---------------- 診斷 ----------------
 
 export function diagGcd(a: number, b: number) {
   const g = gcd(a, b);
@@ -381,39 +367,20 @@ function tileSize(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-function threeLights(rng: Rng, level: Level, seed: number): Problem {
-  const [a, b, c] = pick(rng, TRIPLES);
-  const L = lcm(lcm(a, b), c);
-  const partial = [lcm(a, b), lcm(a, c), lcm(b, c)];
+function flashingLights(rng: Rng, level: Level, seed: number): Problem {
+  const [a, b] = pick(rng, BUS);
+  const interval = lcm(a, b);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        三盞燈分別每 {a} 秒、{b} 秒、{c} 秒閃一次。剛剛三盞燈同時閃，<b>至少</b>再過幾秒，三盞燈又會同時閃？
-      </p>
-    ),
-    ...numberAnswer(L, {
-      unit: '秒',
-      diagnose: (x) => {
-        if (partial.includes(x)) return { misconception: 'missed-number', message: `${x} 只是其中兩盞燈的公倍數，第三盞燈也要一起算！` };
-        if (x === a * b * c) return { misconception: 'lcm-is-product', message: `${a} × ${b} × ${c} = ${x} 是公倍數，但不是最小的。` };
-        if (x > L && x % a === 0 && x % b === 0 && x % c === 0) return { misconception: 'common-not-least', message: `${x} 是公倍數，但還有更小的！` };
-        const bad = [a, b, c].find((k) => x % k !== 0);
-        return bad ? { message: `${x} 不是 ${bad} 的倍數。` } : undefined;
-      },
-    }),
-    hints: [
-      `要同時是 ${a}、${b}、${c} 的倍數 → 求三個數的最小公倍數。`,
-      `先求 ${a} 和 ${b} 的最小公倍數是 ${lcm(a, b)}。`,
-      `再求 ${lcm(a, b)} 和 ${c} 的最小公倍數。`,
-    ],
+    prompt: <p>紅燈每 {a} 秒閃一次，藍燈每 {b} 秒閃一次。兩盞燈剛剛同時閃，最少再過幾秒會一起閃？</p>,
+    ...numberAnswer(interval, { unit: '秒', diagnose: diagLcm(a, b) }),
+    hints: [`同時閃的時刻要同時是 ${a} 和 ${b} 的倍數。`, '求兩個數的最小公倍數。'],
     solution: (
-      <p>
-        {a} 和 {b} 的最小公倍數是 {lcm(a, b)}；{lcm(a, b)} 和 {c} 的最小公倍數是 <b>{L}</b>。
-        <br />
-        所以至少再過 {L} 秒。
-      </p>
+      <div>
+        <SDSolution a={a} b={b} ask="lcm" />
+        <p>所以最少再過 <b>{interval}</b> 秒，兩盞燈會一起閃。</p>
+      </div>
     ),
   };
 }
@@ -422,5 +389,5 @@ export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [basicGcdLcm, basicGcdLcm, coprimeChoice])(rng, level, seed);
   if (level === 2) return pick(rng, [bigShortDivision, reduceFraction, commonDenominator])(rng, level, seed);
-  return pick(rng, [shareCandies, busTogether, tileSize, threeLights])(rng, level, seed);
+  return pick(rng, [shareCandies, busTogether, tileSize, flashingLights])(rng, level, seed);
 }

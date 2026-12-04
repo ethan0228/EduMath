@@ -25,7 +25,7 @@ export default function Lesson() {
 
       <Card title="百分率與人數互換" icon="🔄">
         <KeyPoint>
-          <b>百分率 = 部分 ÷ 全部 × 100%</b>
+          <b>用部分除以全部，再把比值寫成百分率。</b>
           <br />
           <b>人數 = 總人數 × 百分率</b>
         </KeyPoint>
@@ -39,7 +39,7 @@ export default function Lesson() {
       <Card title="畫圓形圖的步驟" icon="✏️">
         <ol className="list-decimal space-y-1 pl-6 text-xl">
           <li>先算每一項佔全部的百分之幾。若要畫成整格，四捨五入後再檢查總格數是不是 100。</li>
-          <li>用分成 100 小格的「百等分圓」，每一小格是 1%。</li>
+          <li>用分成 100 小格的「圓形百格圖」，每一小格是 1%。</li>
           <li>從 <b>12 點鐘方向</b>開始，<b>順時針</b>依序畫出每一塊。</li>
           <li>在每一塊寫上項目名稱和百分率，最後加上標題。</li>
         </ol>

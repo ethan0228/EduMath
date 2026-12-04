@@ -88,35 +88,3 @@ export function CylinderFig({ kind, value, h }: { kind: 'r' | 'd'; value: number
     </svg>
   );
 }
-
-/** 排水法：長方體水箱，放入石頭後水面上升 */
-export function TankFig({ l, w, rise }: { l: number; w: number; rise: string }) {
-  const L = 4.2;
-  const W = 2;
-  const H = 3;
-  const before = 1.3;
-  const after = 2;
-  const water = solidFaces(rectBase(L, W), 0, after, S, { sideFill: () => '#7dd3fc', topFill: '#bae6fd' });
-  const tank = solidFaces(rectBase(L, W), 0, H, S, { sideFill: () => 'none', topFill: 'none', stroke: '#334155' });
-  const rock = project(L * 0.55, 0.35, W * 0.4, S);
-  const b0 = project(0, before, 0, S);
-  const b1 = project(L, before, 0, S);
-  const a1 = project(L, after, 0, S);
-  const riseLabel = add([(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2], 10, 5);
-  const lLabel = add(project(L / 2, 0, 0, S), 0, 20);
-  const wLabel = add(project(L, 0, W / 2, S), 8, 12);
-  return (
-    <svg viewBox={viewBoxOf([...tank.flatMap((f) => f.points), riseLabel, add(riseLabel, 110, 0), lLabel, wLabel], 30)} className="w-full max-w-80" role="img" aria-label={`長 ${l}、寬 ${w} 公分的水箱，放入石頭後水面上升 ${rise} 公分`}>
-      <g opacity={0.75}>
-        <Faces faces={water} />
-      </g>
-      <ellipse cx={rock[0]} cy={rock[1]} rx={26} ry={14} fill="#78716c" stroke="#44403c" strokeWidth="1.5" />
-      <Faces faces={tank} />
-      <line x1={b0[0]} y1={b0[1]} x2={b1[0]} y2={b1[1]} stroke="#0369a1" strokeWidth="2" strokeDasharray="6 4" />
-      <line x1={b1[0] + 4} y1={b1[1]} x2={a1[0] + 4} y2={a1[1]} stroke="#be123c" strokeWidth="3" />
-      <Label at={riseLabel} anchor="start">{`上升 ${rise} cm`}</Label>
-      <Label at={lLabel}>{`${l} cm`}</Label>
-      <Label at={wLabel} anchor="start">{`${w} cm`}</Label>
-    </svg>
-  );
-}

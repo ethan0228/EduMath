@@ -126,7 +126,7 @@ export function basicProblem(rng: Rng, level: Level, seed: number): Problem {
 // ---------------- L2：單位換算、混合時間單位 ----------------
 
 export function conversionProblem(rng: Rng, level: Level, seed: number): Problem {
-  const kind = pick(rng, ['kmh-to-ms', 'mmin-to-kmh', 'ms-to-mmin', 'kmh-to-mmin'] as const);
+  const kind = pick(rng, ['kmh-to-ms', 'mh-to-ms', 'mmin-to-ms', 'kmh-to-mmin'] as const);
   const key = problemKey(UNIT_ID, level, seed);
 
   if (kind === 'kmh-to-ms') {
@@ -149,43 +149,23 @@ export function conversionProblem(rng: Rng, level: Level, seed: number): Problem
       ),
     };
   }
-  if (kind === 'mmin-to-kmh') {
-    const Y = 50 * randInt(rng, 1, 10); // 分速 50…500 公尺 → 時速 3…30 公里
-    const ans = (Y * 60) / 1000;
+  if (kind === 'mh-to-ms' || kind === 'mmin-to-ms') {
+    const hour = kind === 'mh-to-ms';
+    const seconds = hour ? 3600 : 60;
+    const speedName = hour ? '時速' : '分速';
+    const timeUnit = hour ? '小時' : '分鐘';
+    const ans = randInt(rng, 2, 15);
+    const distance = ans * seconds;
     return {
       key,
       level,
-      prompt: <p>分速 {Y} 公尺，等於時速多少公里？</p>,
-      ...answer(ans, '公里/時', [
-        [Y * 60, 'unit-km', `這是「時速 ${Y * 60} 公尺」。公尺要換成公里，還要 ÷ 1000。`],
-        [Y / 60 / 1000, 'convert-wrong-direction', '1 小時有 60 分鐘，一小時走的路比一分鐘多，要 × 60。'],
-        [Y / 60, 'convert-wrong-direction', '1 小時有 60 分鐘，一小時走的路比一分鐘多，要 × 60。'],
+      prompt: <p>{speedName} {distance} 公尺，等於秒速多少公尺？</p>,
+      ...answer(ans, '公尺/秒', [
+        [distance * seconds, 'convert-wrong-direction', '求每秒走多少公尺，要用距離除以秒數。'],
+        [distance, 'missed-step', '這是原來的距離，還要除以秒數。'],
       ]),
-      hints: ['1 小時 = 60 分鐘，所以 1 小時走的距離 = 分速 × 60', '1 公里 = 1000 公尺', `${Y} × 60 ÷ 1000`],
-      solution: (
-        <p>
-          {Y} × 60 = {Y * 60}（公尺/時）；{Y * 60} ÷ 1000 = <b>{fmt(ans)}</b>（公里/時）
-        </p>
-      ),
-    };
-  }
-  if (kind === 'ms-to-mmin') {
-    const Z = randInt(rng, 2, 25);
-    const ans = Z * 60;
-    return {
-      key,
-      level,
-      prompt: <p>秒速 {Z} 公尺，等於分速多少公尺？</p>,
-      ...answer(ans, '公尺/分', [
-        [Z / 60, 'convert-wrong-direction', '1 分鐘有 60 秒，一分鐘走的路比一秒多，要 × 60。'],
-        [Z * 3600, 'missed-step', '這是時速了！分速只要 × 60 一次。'],
-      ]),
-      hints: ['1 分鐘 = 60 秒', `${Z} × 60 = ？`],
-      solution: (
-        <p>
-          {Z} × 60 = <b>{ans}</b>（公尺/分）
-        </p>
-      ),
+      hints: [`1 ${timeUnit} = ${seconds} 秒`, `用 ${distance} 公尺除以 ${seconds} 秒。`],
+      solution: <p>{distance} ÷ {seconds} = <b>{ans}</b>（公尺／秒）</p>,
     };
   }
   // 時速公里 → 分速公尺
@@ -250,7 +230,7 @@ export function mixedTimeProblem(rng: Rng, level: Level, seed: number): Problem 
 // ---------------- L3：比較速度、平均速度、求速度 ----------------
 
 export function compareProblem(rng: Rng, level: Level, seed: number): Problem {
-  // 全部換成「公尺/分」比較；每個人用不同單位表示
+  // 以每分鐘的距離建立題目，解題時統一比較每秒的距離。
   let a = 0;
   let b = 0;
   let c = 0;
@@ -298,13 +278,13 @@ export function compareProblem(rng: Rng, level: Level, seed: number): Problem {
         message:
           it === fastest
             ? undefined
-            : `${it.who}換成分速是 ${it.v} 公尺，${fastest.who}是 ${fastest.v} 公尺。${it === rawMax ? '單位不同時，不能直接比數字大小！' : ''}`,
+            : `${it.who}每秒走 ${round(it.v / 60, 2)} 公尺，${fastest.who}每秒走 ${round(fastest.v / 60, 2)} 公尺（取到小數第二位）。${it === rawMax ? '單位不同時，不能直接比數字大小！' : ''}`,
       })),
     ),
-    hints: ['單位不一樣，不能直接比數字！', '把三個速度都換成「分速幾公尺」再比較。', '時速公里 × 1000 ÷ 60；秒速 × 60。'],
+    hints: ['單位不一樣，不能直接比數字！', '把速度都寫成每秒走多少公尺。', '時速的公里數先換成公尺，再除以 3600。分速的公尺數除以 60。'],
     solution: (
       <p>
-        換成分速：{items.map((it) => `${it.who} ${it.v} 公尺`).join('、')}。
+        換成秒速（公尺／秒，取到小數第二位）：{items.map((it) => `${it.who} ${round(it.v / 60, 2)}`).join('、')}。
         <br />
         最快的是 <b>{fastest.who}</b>。
       </p>

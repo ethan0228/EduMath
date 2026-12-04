@@ -58,7 +58,7 @@ export default function Lesson() {
         <KeyPoint>
           <b>表面積 = 兩個底面積 + 側面積</b>（單位：平方公分 cm²）
           <br />
-          <b>圓柱側面積 = 圓周長 × 高 = 直徑 × 3.14 × 高</b>
+          <b>圓柱的側面積 = 底面圓周長 × 高</b>
         </KeyPoint>
         <Example>
           <p>長 5、寬 3、高 4 公分的長方體：</p>
@@ -69,7 +69,7 @@ export default function Lesson() {
         <p className="text-lg text-rose-700">⚠️ 圓柱的側面攤開是長方形，長是「圓周長」，不是半徑或直徑。</p>
       </Card>
 
-      <Card title="體積與容積" icon="🐟">
+      <Card title="複習：體積與容積（N-5-15）" icon="🐟">
         <KeyPoint>
           <b>容積</b>：容器<b>裡面</b>可以裝多少東西，要用「從裡面量」的長、寬、高來算。
           <br />1 公升 = 1000 立方公分，1 毫升 = 1 立方公分

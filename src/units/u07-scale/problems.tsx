@@ -308,10 +308,8 @@ function findScale(rng: Rng, level: Level, seed: number): Problem {
 function compareMaps(rng: Rng, level: Level, seed: number): Problem {
   const [n1, n2] = shuffle(rng, SCALES).slice(0, 2);
   const detailed = n1 < n2 ? '甲' : '乙';
-  const ask = pick(rng, ['detail', 'longer'] as const);
-  const question =
-    ask === 'detail' ? '哪一張地圖畫得比較詳細？' : '同樣是實際 1 公里的路，畫在哪一張地圖上會比較長？';
-  const wrongMsg = `1：${Math.min(n1, n2)} 表示圖上 1 公分只代表 ${Math.min(n1, n2)} 公分，代表的實際距離比較短，所以同樣的距離會畫得比較長、比較詳細。`;
+  const question = '同樣是實際 1 公里的路，畫在哪一張地圖上會比較長？';
+  const wrongMsg = `1：${Math.min(n1, n2)} 表示圖上 1 公分只代表 ${Math.min(n1, n2)} 公分，代表的實際距離比較短，所以同樣的距離會畫得比較長。`;
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
@@ -329,12 +327,12 @@ function compareMaps(rng: Rng, level: Level, seed: number): Problem {
       ],
       { shuffled: false },
     ),
-    hints: ['比較兩張地圖上「1 公分」各代表實際多少公分。', '1 公分代表的實際距離越短，地圖就畫得越大、越詳細。'],
+    hints: ['比較兩張地圖上「1 公分」各代表實際多少公分。', '1 公分代表的實際距離越短，同一段實際距離在圖上就越長。'],
     solution: (
       <p>
         甲：1 公分代表 {n1} 公分；乙：1 公分代表 {n2} 公分。
         <br />
-        後項比較小的 <b>{detailed}地圖</b>畫得比較詳細，同樣的距離也畫得比較長。
+        後項比較小的 <b>{detailed}地圖</b>會把同一段實際距離畫得比較長。
       </p>
     ),
   };

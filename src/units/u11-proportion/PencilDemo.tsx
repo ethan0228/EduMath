@@ -1,23 +1,15 @@
-// 動畫示範：一支鉛筆 5 元，買越多支，總價跟著變多 → 正比
-import Demo, { ease, moveTo, type DemoStep } from '../../components/Demo';
+// 動畫示範：一支鉛筆 5 元，買越多支，總價跟著變多
+import Demo, { moveTo, type DemoStep } from '../../components/Demo';
 
 const PRICE = 5;
 const MAX = 4;
-
-// 圖表座標
-const OX = 560;
-const OY = 300;
-const SX = 70; // 每 1 支
-const SY = 11; // 每 1 元
-const gx = (n: number) => OX + n * SX;
-const gy = (y: number) => OY - y * SY;
 
 const COIN_X = 470;
 const COIN_Y = 290;
 
 const steps: DemoStep[] = [
   { say: <>一支鉛筆 <b>5 元</b>。買越多支，總價會怎麼變？</>, ms: 3200 },
-  { say: <>買 1 支 → 付 <b>5 元</b>。在圖上點一個點 (1, 5)。</>, ms: 3000 },
+  { say: <>買 1 支 → 付 <b>5 元</b>。</>, ms: 3000 },
   { say: <>買 2 支 → <b>10 元</b>。</>, ms: 2600 },
   { say: <>買 3 支 → <b>15 元</b>。</>, ms: 2600 },
   { say: <>買 4 支 → <b>20 元</b>。支數變 2 倍、3 倍，總價也變 2 倍、3 倍！</>, ms: 3800 },
@@ -93,60 +85,17 @@ export default function PencilDemo() {
               {bought * PRICE} 元
             </text>
 
-            {/* 圖表 */}
-            <path d={`M${OX} ${gy(24)} V${OY} H${gx(MAX + 0.6)}`} fill="none" stroke="#334155" strokeWidth="3" />
-            {[5, 10, 15, 20].map((y) => (
-              <g key={y}>
-                <path d={`M${OX} ${gy(y)} H${gx(MAX + 0.4)}`} stroke="#e2e8f0" strokeWidth="2" />
-                <text x={OX - 10} y={gy(y) + 6} textAnchor="end" fontSize="16" fill="#64748b">
-                  {y}
-                </text>
-              </g>
-            ))}
-            {[1, 2, 3, 4].map((n) => (
-              <text key={n} x={gx(n)} y={OY + 24} textAnchor="middle" fontSize="16" fill="#64748b">
-                {n}
-              </text>
-            ))}
-            <text x={OX - 10} y={OY + 24} textAnchor="end" fontSize="16" fill="#64748b">
-              0
-            </text>
-            <text x={gx(MAX + 0.5)} y={OY + 48} textAnchor="end" fontSize="16" fontWeight="700" fill="#334155">
-              支數
-            </text>
-            <text x={OX - 4} y={gy(24) - 10} fontSize="16" fontWeight="700" fill="#334155">
-              總價（元）
-            </text>
-
-            {/* 通過 0 的直線 */}
-            <path
-              d={`M${OX} ${OY} L${gx(MAX + 0.4)} ${gy((MAX + 0.4) * PRICE)}`}
-              stroke="#0ea5e9"
-              strokeWidth="5"
-              strokeLinecap="round"
-              opacity={step >= 5 ? 1 : 0}
-              style={ease(900)}
-            />
-            {step >= 5 && <circle cx={OX} cy={OY} r="9" fill="#0ea5e9" />}
-
-            {/* 點：從錢幣那邊飛到圖上 */}
-            {Array.from({ length: MAX }, (_, i) => {
-              const n = i + 1;
-              const done = n <= bought;
-              return (
-                <g key={n} style={moveTo(done ? gx(n) : COIN_X, done ? gy(n * PRICE) : COIN_Y - 40, { opacity: done ? 1 : 0, ms: 900, delay: 700 })}>
-                  <circle r="10" fill="#e11d48" stroke="#fff" strokeWidth="3" />
-                  <text x="-14" y="-16" textAnchor="middle" fontSize="15" fontWeight="700" fill="#be123c">
-                    ({n}, {n * PRICE})
-                  </text>
+            <g fontSize="20" fill="#334155">
+              <text x="610" y="64" fontWeight="700">支數</text>
+              <text x="720" y="64" fontWeight="700">總價（元）</text>
+              {Array.from({ length: bought }, (_, i) => (
+                <g key={i}>
+                  <text x="627" y={105 + i * 42}>{i + 1}</text>
+                  <text x="753" y={105 + i * 42}>{(i + 1) * PRICE}</text>
                 </g>
-              );
-            })}
-            {step >= 5 && (
-              <text x={gx(0.25)} y={gy(21)} fontSize="20" fontWeight="900" fill="#0369a1">
-                總價 ÷ 支數 = 5
-              </text>
-            )}
+              ))}
+              {step >= 5 && <text x="590" y="298" fontWeight="700" fill="#0369a1">總價 ÷ 支數 = 5</text>}
+            </g>
           </svg>
         );
       }}

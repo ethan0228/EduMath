@@ -226,26 +226,21 @@ function ringArea(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-function areaFromCircumference(rng: Rng, level: Level, seed: number): Problem {
-  const d = randInt(rng, 1, 10) * 2;
-  const C = round(d * PI);
-  const r = d / 2;
-  const ans = r * r * PI;
+function sectorArcLength(rng: Rng, level: Level, seed: number): Problem {
+  const [angle, denominator] = pick(rng, [[180, 2], [120, 3], [90, 4], [60, 6]]);
+  const radius = denominator * randInt(rng, 1, 2);
+  const circumference = round(2 * radius * PI, 2);
+  const length = round(circumference / denominator, 2);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>一個圓形花圃的圓周長是 {fmt(C)} 公尺。花圃的面積是多少平方公尺？（圓周率用 3.14）</p>,
-    ...answer(ans, '平方公尺', [
-      [d * d * PI, 'diameter-as-radius', `${fmt(C)} ÷ 3.14 = ${d} 是直徑，要再除以 2 才是半徑。`],
+    prompt: <p>扇形的半徑是 {radius} 公分，圓心角是 {angle}°。扇形的弧長是多少公分？（圓周率用 3.14）</p>,
+    figure: <SectorFig r={radius} angle={angle} />,
+    ...answer(length, CM, [
+      [circumference, 'forgot-angle', '這是整個圓的圓周長，還要乘以扇形佔整個圓的分數。'],
     ]),
-    hints: ['先用圓周長求出直徑：直徑 = 圓周長 ÷ 3.14', `直徑 = ${d}，半徑 = ${r}`, `${r} × ${r} × 3.14`],
-    solution: (
-      <p>
-        直徑 = {fmt(C)} ÷ 3.14 = {d}，半徑 = {r}
-        <br />
-        面積 = {r} × {r} × 3.14 = <b>{fmt(ans)}</b>（平方公尺）
-      </p>
-    ),
+    hints: [`圓心角是 ${angle}°，所以扇形佔整個圓的 1/${denominator}。`, `先算圓周長：${radius} × 2 × 3.14，再除以 ${denominator}。`],
+    solution: <p>用 3.14 計算，圓周長是 {circumference} 公分。扇形的弧長是 {circumference} ÷ {denominator} = <b>{length}</b>（公分）。</p>,
   };
 }
 
@@ -253,5 +248,5 @@ export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [areaFromRadius, areaFromRadius, circumference])(rng, level, seed);
   if (level === 2) return pick(rng, [areaFromDiameter, sectorArea, semicirclePerimeter])(rng, level, seed);
-  return pick(rng, [squareMinusCircle, ringArea, areaFromCircumference])(rng, level, seed);
+  return pick(rng, [squareMinusCircle, ringArea, sectorArcLength])(rng, level, seed);
 }

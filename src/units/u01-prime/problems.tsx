@@ -53,7 +53,7 @@ const times = (xs: number[]) => xs.join(' × ');
 // ---------------- L1 ----------------
 
 function classifyProblem(rng: Rng, level: Level, seed: number): Problem {
-  const n = pick(rng, [1, 2, 9, 15, 21, 25, 27, 11, 13, 17, 19, 23, 29, 4, 6, 12, 18, 20, 22, 24, 26, 28, 3, 5, 7]);
+  const n = pick(rng, Array.from({ length: 20 }, (_, i) => i + 1));
   const kind: 'prime' | 'composite' | 'neither' = n === 1 ? 'neither' : isPrime(n) ? 'prime' : 'composite';
   const p = primeFactors(n)[0];
   const compositeWhy = n > 1 && !isPrime(n) ? `${n} = ${p} × ${n / p}，除了 1 和 ${n}，還有因數 ${p}，所以是合數。` : '';
@@ -156,7 +156,7 @@ function multipleProblem(rng: Rng, level: Level, seed: number): Problem {
 
 export function randomComposite(rng: Rng, count: number, max: number): number[] {
   for (;;) {
-    const fs = Array.from({ length: count }, () => pick(rng, [2, 2, 2, 3, 3, 5, 7])).sort((a, b) => a - b);
+    const fs = Array.from({ length: count }, () => pick(rng, [2, 2, 2, 3, 3, 5])).sort((a, b) => a - b);
     const n = fs.reduce((a, b) => a * b, 1);
     if (n <= max && n >= 12) return fs;
   }
@@ -199,7 +199,7 @@ function factorizeProblem(rng: Rng, level: Level, seed: number): Problem {
     },
     hints: [
       `先看 ${n} 能不能被 2 整除，可以的話就一直除下去。`,
-      '不能被 2 整除時，換 3、5、7 試試看，直到商是質數為止。',
+      '不能被 2 整除時，換 3 或 5 試試看，直到商是質數為止。',
       `第一步：${rows[0][1]} ÷ ${rows[0][0]} = ${rows[0][1] / rows[0][0]}`,
     ],
     solution: (
@@ -258,7 +258,7 @@ function descriptorProblem(rng: Rng, level: Level, seed: number): Problem {
 }
 
 function commonMultipleProblem(rng: Rng, level: Level, seed: number): Problem {
-  const set = pick(rng, [[2, 3], [2, 5], [3, 5], [2, 3, 5]]);
+  const set = pick(rng, [[2, 3], [2, 5], [3, 5]]);
   const L = set.reduce((x, y) => lcm(x, y), 1);
   const smallest = rng() < 0.5;
   const ans = smallest ? Math.ceil(100 / L) * L : Math.floor(999 / L) * L;
@@ -282,7 +282,7 @@ function commonMultipleProblem(rng: Rng, level: Level, seed: number): Problem {
     ...c,
     hints: [
       `同時是 ${names} 的倍數，就是 ${set.join(' × ')} = ${L} 的倍數。`,
-      smallest ? `找比 100 大、最接近 100 的 ${L} 的倍數。` : `找比 999 小、最接近 999 的 ${L} 的倍數。`,
+      smallest ? `找從 100 開始的第一個 ${L} 的倍數。` : `從 999 往下找第一個 ${L} 的倍數。`,
     ],
     solution: (
       <p>

@@ -6,8 +6,6 @@ export const UNIT_ID = 'decimal-div';
 
 export const misconceptions: Record<string, string> = {
   'only-moved-divisor': '只移動除數的小數點，被除數沒有跟著移（答案差 10 倍或 100 倍）',
-  'remainder-decimal-wrong': '餘數的小數點沒有對齊原來被除數的小數點',
-  'remainder-as-pieces': '「最多幾個」時把剩下不夠一份的也算進去',
   'div-smaller': '以為除法的結果一定比被除數小',
   'rounding-truncated': '取概數時直接捨去，沒有四捨五入',
   'rounding-place': '四捨五入到錯誤的位數',
@@ -165,71 +163,22 @@ function roundedQuotient(rng: Rng, level: Level, seed: number): Problem {
 
 // ---------------- L3：應用 ----------------
 
-function remainderProblem(rng: Rng, level: Level, seed: number): Problem {
-  const b = randInt(rng, 3, 9); // 每份 = b / 10
-  let T = nonRound(rng, 50, 300); // 總量 = T / 10
-  if (T % b === 0) T += 1; // 一定有剩下（b ≥ 3，所以 T + 1 不會整除）
-  const pieces = Math.floor(T / b);
-  const remTenths = T - pieces * b;
-  const rem = dec(remTenths, 1);
-  const total = dec(T, 1);
-  const each = dec(b, 1);
-  const story = pick(rng, [
-    { thing: '果汁', unit: '公升', what: '瓶', verb: '裝', remainder: '裝到不能再裝滿一瓶時' },
-    { thing: '緞帶', unit: '公尺', what: '段', verb: '剪', remainder: '剪到剩下的長度不夠一段時' },
-    { thing: '麵粉', unit: '公斤', what: '包', verb: '裝', remainder: '裝到不能再裝滿一包時' },
-  ]);
-  const askRemainder = rng() < 0.5;
-  const check = askRemainder
-    ? numberAnswer(rem, {
-        unit: story.unit,
-        diagnose: (x) =>
-          near(x, remTenths)
-            ? {
-                misconception: 'remainder-decimal-wrong',
-                message: `餘數的小數點要對齊「原來」被除數的小數點：剩下的是 ${rem} ${story.unit}，不是 ${remTenths} ${story.unit}。`,
-              }
-            : undefined,
-      })
-    : numberAnswer(pieces, {
-        unit: story.what,
-        diagnose: (x) =>
-          x === pieces + 1
-            ? { misconception: 'remainder-as-pieces', message: `剩下的不夠 ${each} ${story.unit}，不能再${story.verb}一${story.what}喔！` }
-            : undefined,
-      });
+function exactPacking(rng: Rng, level: Level, seed: number): Problem {
+  const perBottle = nonRound(rng, 4, 18);
+  const bottles = randInt(rng, 3, 15);
+  const totalTenths = bottles * perBottle;
+  const total = dec(totalTenths, 1);
+  const each = dec(perBottle, 1);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        有 {total} {story.unit}的{story.thing}。每{story.what}{story.verb} {each} {story.unit}。
-        {askRemainder ? (
-          <>
-            {story.remainder}，<b className="text-sky-700">還剩下多少{story.unit}</b>？
-          </>
-        ) : (
-          <>
-            <b className="text-sky-700">最多</b>可以{story.verb}幾{story.what}？
-          </>
-        )}
-      </p>
-    ),
-    ...check,
-    hints: [
-      `兩個數都 × 10：${T} ÷ ${b}`,
-      `${T} ÷ ${b} = ${pieces} … ${remTenths}`,
-      askRemainder ? '餘數的小數點要對齊原來被除數的小數點。' : '剩下不夠一份的不能算。',
-    ],
-    solution: (
-      <p>
-        {total} ÷ {each} → {T} ÷ {b} = {pieces} … {remTenths}
-        <br />
-        最多{story.verb} {pieces} {story.what}，剩下 {rem} {story.unit}（驗算：{each} × {pieces} + {rem} = {total}）
-        <br />
-        答案：<b>{askRemainder ? `${rem} ${story.unit}` : `${pieces} ${story.what}`}</b>
-      </p>
-    ),
+    prompt: <p>有 {total} 公升果汁，每瓶裝 {each} 公升，正好裝完。一共裝了幾瓶？</p>,
+    ...numberAnswer(bottles, {
+      unit: '瓶',
+      diagnose: (x) => offByPower(x, bottles) ? { misconception: 'only-moved-divisor', message: shiftMsg } : undefined,
+    }),
+    hints: [`用果汁的總量除以每瓶的量：${total} ÷ ${each}。`, `被除數和除數都乘以 10，商不變：${totalTenths} ÷ ${perBottle}。`],
+    solution: <p>{total} ÷ {each} = {totalTenths} ÷ {perBottle} = <b>{bottles}</b>（瓶）。</p>,
   };
 }
 
@@ -308,5 +257,5 @@ export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [wholeDivDecimal, decimalDivDecimal])(rng, level, seed);
   if (level === 2) return pick(rng, [twoPlaceExact, twoPlaceExact, roundedQuotient])(rng, level, seed);
-  return pick(rng, [remainderProblem, remainderProblem, compareQuotient, unitPrice])(rng, level, seed);
+  return pick(rng, [exactPacking, exactPacking, compareQuotient, unitPrice])(rng, level, seed);
 }

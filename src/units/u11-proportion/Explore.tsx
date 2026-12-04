@@ -6,7 +6,7 @@ import { MascotSays } from '../../components/Mascot';
 import { frac, simplify } from '../../lib/math';
 import { formulaOf, KIND_NAME, relY, RelTable, type RelKind } from './problems';
 
-// ---------------- 關係表＋即時圖 ----------------
+// ---------------- 用表格找規律 ----------------
 
 interface Situation {
   id: string;
@@ -17,15 +17,13 @@ interface Situation {
   xName: string;
   yName: string;
   xs: number[]; // 可以依序加入的 x
-  maxX: number;
-  maxY: number;
 }
 
 const SITUATIONS: Situation[] = [
-  { id: 'age', emoji: '👫', title: '兄妹年齡', kind: 'diff', c: 3, xName: '妹妹（歲）', yName: '哥哥（歲）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], maxX: 10, maxY: 14 },
-  { id: 'perimeter', emoji: '📐', title: '周長 20 公分的長方形', kind: 'sum', c: 10, xName: '長（公分）', yName: '寬（公分）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9], maxX: 10, maxY: 10 },
-  { id: 'area', emoji: '🟦', title: '面積 24 平方公分的長方形', kind: 'prod', c: 24, xName: '長（公分）', yName: '寬（公分）', xs: [1, 2, 3, 4, 6, 8, 12, 24], maxX: 24, maxY: 24 },
-  { id: 'pencil', emoji: '✏️', title: '每枝 15 元的鉛筆', kind: 'prop', c: 15, xName: '枝數', yName: '總價（元）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], maxX: 10, maxY: 150 },
+  { id: 'age', emoji: '👫', title: '兄妹年齡', kind: 'diff', c: 3, xName: '妹妹（歲）', yName: '哥哥（歲）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+  { id: 'perimeter', emoji: '📐', title: '周長 20 公分的長方形', kind: 'sum', c: 10, xName: '長（公分）', yName: '寬（公分）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+  { id: 'area', emoji: '🟦', title: '面積 24 平方公分的長方形', kind: 'prod', c: 24, xName: '長（公分）', yName: '寬（公分）', xs: [1, 2, 3, 4, 6, 8, 12, 24] },
+  { id: 'pencil', emoji: '✏️', title: '每枝 15 元的鉛筆', kind: 'prop', c: 15, xName: '枝數', yName: '總價（元）', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
 ];
 
 const OPS: { kind: RelKind; label: string; calc: (x: number, y: number) => number }[] = [
@@ -35,57 +33,6 @@ const OPS: { kind: RelKind; label: string; calc: (x: number, y: number) => numbe
   { kind: 'prop', label: 'y ÷ x', calc: (x, y) => y / x },
 ];
 
-function Plot({ s, xs }: { s: Situation; xs: number[] }) {
-  const W = 320;
-  const H = 240;
-  const L = 40;
-  const B = 30;
-  const px = (x: number) => L + (x / s.maxX) * (W - L - 12);
-  const py = (y: number) => H - B - (y / s.maxY) * (H - B - 12);
-  const xTicks = 5;
-  const yTicks = 5;
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md" role="img" aria-label={`${s.title} 的點圖`}>
-      {Array.from({ length: xTicks + 1 }, (_, i) => {
-        const v = (s.maxX / xTicks) * i;
-        return (
-          <g key={`x${i}`}>
-            <line x1={px(v)} x2={px(v)} y1={py(0)} y2={py(s.maxY)} stroke="#e2e8f0" />
-            <text x={px(v)} y={H - 12} textAnchor="middle" fontSize="11" fill="#64748b">
-              {Math.round(v * 10) / 10}
-            </text>
-          </g>
-        );
-      })}
-      {Array.from({ length: yTicks + 1 }, (_, i) => {
-        const v = (s.maxY / yTicks) * i;
-        return (
-          <g key={`y${i}`}>
-            <line x1={px(0)} x2={px(s.maxX)} y1={py(v)} y2={py(v)} stroke="#e2e8f0" />
-            <text x={L - 6} y={py(v) + 4} textAnchor="end" fontSize="11" fill="#64748b">
-              {Math.round(v * 10) / 10}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={px(0)} y1={py(0)} x2={px(s.maxX)} y2={py(0)} stroke="#334155" strokeWidth="2" />
-      <line x1={px(0)} y1={py(0)} x2={px(0)} y2={py(s.maxY)} stroke="#334155" strokeWidth="2" />
-      <text x={W - 4} y={py(0) - 6} textAnchor="end" fontSize="12" fill="#0369a1" fontWeight="bold">
-        x
-      </text>
-      <text x={px(0) + 6} y={14} fontSize="12" fill="#b45309" fontWeight="bold">
-        y
-      </text>
-      {s.kind === 'prop' && xs.length >= 2 && (
-        <line x1={px(0)} y1={py(0)} x2={px(s.maxX)} y2={py(s.c * s.maxX)} stroke="#f59e0b" strokeWidth="2" strokeDasharray="6 5" />
-      )}
-      {xs.map((x) => (
-        <circle key={x} cx={px(x)} cy={py(relY(s.kind, s.c, x))} r="6" fill="#0ea5e9" stroke="white" strokeWidth="2" />
-      ))}
-    </svg>
-  );
-}
-
 function RelationLab() {
   const [sid, setSid] = useState(SITUATIONS[0].id);
   const s = SITUATIONS.find((v) => v.id === sid)!;
@@ -94,7 +41,7 @@ function RelationLab() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const shown = s.xs.slice(0, count);
-  // 手機寬度有限：表格只顯示最近 5 欄（點圖與下方計算仍包含全部）
+  // 表格最多呈現最近五欄，方便在手機閱讀。
   const tableXs = shown.slice(-5);
   const nextX = s.xs[count];
   const done = count >= s.xs.length;
@@ -126,7 +73,7 @@ function RelationLab() {
   };
 
   return (
-    <Card title="關係表＋即時圖：誰一直不變？" icon="📈">
+    <Card title="從表格觀察數量關係" icon="📈">
       <div className="flex flex-wrap gap-2">
         {SITUATIONS.map((v) => (
           <Btn key={v.id} active={v.id === sid} onClick={() => choose(v.id)}>
@@ -177,11 +124,6 @@ function RelationLab() {
           })}
         </div>
       </div>
-      <details className="rounded-xl bg-slate-50 p-4">
-        <summary className="cursor-pointer text-lg font-bold">延伸閱讀：把表格的數量畫成點</summary>
-        <Plot s={s} xs={shown} />
-      </details>
-
       <MascotSays mood={count >= 3 ? 'cheer' : 'think'} size={64}>
         {count >= 3 ? (
           <>
@@ -196,7 +138,7 @@ function RelationLab() {
   );
 }
 
-// ---------------- 是不是正比？ ----------------
+// ---------------- 商是否相同？ ----------------
 
 interface SortCard {
   text: string;

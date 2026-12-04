@@ -80,15 +80,15 @@ function decimalToPercent(rng: Rng, level: Level, seed: number): Problem {
       unit: '%',
       diagnose: (x) =>
         near(x, k / 10) || near(x, k * 10)
-          ? { misconception: 'percent-decimal-place', message: `小數化成百分率，要乘以 100：${fmt(d)} × 100 = ${k}，小數點往右移兩位。` }
+          ? { misconception: 'percent-decimal-place', message: `把 ${fmt(d)} 寫成分母是 100 的分數：${k}/100，也就是 ${k}%。` }
           : near(x, d)
             ? { misconception: 'forgot-percent', message: '要先乘以 100，才是百分率的數字喔！' }
             : undefined,
     }),
-    hints: ['1 = 100%，0.01 = 1%', `${fmt(d)} × 100 = ?`],
+    hints: ['1 = 100%，0.01 = 1%', `${fmt(d)} 是百分之幾？`],
     solution: (
       <p>
-        {fmt(d)} × 100 = {k}，所以 {fmt(d)} = <b>{k}%</b>
+        {fmt(d)} = {k}/100 = <b>{k}%</b>
       </p>
     ),
   };
@@ -115,7 +115,7 @@ function fractionToPercent(rng: Rng, level: Level, seed: number): Problem {
       unit: '%',
       diagnose: (x) =>
         near(x, ans / 100)
-          ? { misconception: 'forgot-percent', message: `${fmt(ans / 100)} 是小數，還要乘以 100 才是百分率。` }
+          ? { misconception: 'forgot-percent', message: `${fmt(ans / 100)} 是小數，還要把這個比值寫成百分率。` }
           : near(x, ans / 10) || near(x, ans * 10)
             ? { misconception: 'percent-decimal-place', message: '小數點的位置再檢查一次！' }
             : undefined,
@@ -243,10 +243,10 @@ function findPercent(rng: Rng, level: Level, seed: number): Problem {
         near(x, (base * 100) / part)
           ? { misconception: 'base-compare-swapped', message: `要用「部分 ÷ 全部」：${part} ÷ ${base}，全部的 ${base} 是基準量。` }
           : near(x, part / base)
-            ? { misconception: 'forgot-percent', message: `${part} ÷ ${base} = ${fmt(part / base)}，還要乘以 100 才是百分率。` }
+            ? { misconception: 'forgot-percent', message: `${part} ÷ ${base} = ${fmt(part / base)}，還要把這個比值寫成百分率。` }
             : undefined,
     }),
-    hints: ['百分率 = 比較量 ÷ 基準量 × 100%', `基準量是全部的 ${base}，比較量是 ${part}`, `${part} ÷ ${base} = ${fmt(part / base)}`],
+    hints: ['先用比較量除以基準量，再把比值寫成百分率。', `基準量是全部的 ${base}，比較量是 ${part}`, `${part} ÷ ${base} = ${fmt(part / base)}`],
     solution: (
       <p>
         {part} ÷ {base} = {fmt(part / base)} = <b>{fmt(ans)}%</b>
@@ -356,7 +356,7 @@ function changePercent(rng: Rng, level: Level, seed: number): Problem {
               ? { misconception: 'forgot-percent', message: `${up ? '增加' : '減少'}了 ${change} ${ctx.unit}，還要除以基準量 ${old} 再化成百分率。` }
               : undefined,
     }),
-    hints: [`先算${up ? '增加' : '減少'}了多少：${up ? `${now} − ${old}` : `${old} − ${now}`} = ${change}`, `「比${ctx.t1}」，基準量是${ctx.t1}的 ${old}`, `${change} ÷ ${old} × 100%`],
+    hints: [`先算${up ? '增加' : '減少'}了多少：${up ? `${now} − ${old}` : `${old} − ${now}`} = ${change}`, `「比${ctx.t1}」，基準量是${ctx.t1}的 ${old}`, `把 ${change} ÷ ${old} 得到的比值寫成百分率。`],
     solution: (
       <p>
         {up ? '增加' : '減少'}了 {change} {ctx.unit}，{change} ÷ {old} = {fmt(change / old)} = <b>{p}%</b>
@@ -425,9 +425,33 @@ function compareDeals(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
+function switchBase(rng: Rng, level: Level, seed: number): Problem {
+  const [smaller, larger] = pick(rng, [[4, 5], [5, 8], [5, 10], [8, 12]]);
+  const count = randInt(rng, 2, 6);
+  const base = smaller * count;
+  const comparison = larger * count;
+  const percent = (100 * larger) / smaller;
+  return {
+    key: problemKey(UNIT_ID, level, seed),
+    level,
+    prompt: <p>哥哥有 {comparison} 張卡片，妹妹有 {base} 張。原先以哥哥的張數為基準，現在改以妹妹的張數為基準。哥哥的張數是妹妹的百分之幾？</p>,
+    ...numberAnswer(percent, {
+      unit: '%',
+      diagnose: (x) => x < 100
+        ? { misconception: 'base-compare-swapped', message: '以妹妹的張數為基準，用哥哥的張數除以妹妹的張數。哥哥的張數比妹妹多。' }
+        : undefined,
+    }),
+    hints: [
+      `基準量是妹妹的 ${base} 張，拿來比較的是哥哥的 ${comparison} 張。`,
+      `先算 ${comparison} ÷ ${base}，再把比值寫成百分率。`,
+    ],
+    solution: <p>以哥哥為基準，要算 {base} ÷ {comparison}。交換基準後，要算 {comparison} ÷ {base} = {comparison / base} = <b>{percent}%</b>。</p>,
+  };
+}
+
 export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [percentToDecimal, decimalToPercent, fractionToPercent, discountToPercent])(rng, level, seed);
   if (level === 2) return pick(rng, [compareQuantity, findPercent, salePrice])(rng, level, seed);
-  return pick(rng, [originalPrice, changePercent, compareDeals])(rng, level, seed);
+  return pick(rng, [originalPrice, changePercent, compareDeals, switchBase])(rng, level, seed);
 }

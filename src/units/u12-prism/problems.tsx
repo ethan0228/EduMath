@@ -1,7 +1,7 @@
 import { numberAnswer } from '../../engine/builders';
 import { problemKey, type Level, type Problem } from '../../engine/types';
 import { fmt, makeRng, pick, randInt, round, type Rng } from '../../lib/math';
-import { BoxFig, CylinderFig, TankFig, TriPrismFig } from './figures';
+import { BoxFig, CylinderFig, TriPrismFig } from './figures';
 
 export const UNIT_ID = 'prism';
 const PI = 3.14;
@@ -14,8 +14,6 @@ export const misconceptions: Record<string, string> = {
   'lateral-uses-radius': '圓柱側面的長用了「半徑 × 3.14」（應該是圓周長）',
   'forgot-height': '體積只算了底面積，忘了乘高',
   'missed-opposite-faces': '長方體表面積只算了三個面（相對的面也要算）',
-  'used-total-height': '排水法用了全部的水深，而不是「上升」的高度',
-  'unit-conversion': '立方公分和公升的換算錯誤（1 公升 = 1000 立方公分）',
 };
 
 type Trap = [value: number, misconception: string, message: string];
@@ -195,60 +193,34 @@ function cylinderSurface(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-function displacement(rng: Rng, level: Level, seed: number): Problem {
-  const rise10 = pick(rng, [5, 10, 15, 20, 25, 30]); // 上升高度 × 10
-  const l = randInt(rng, 5, 15) * 2; // 偶數，配合 0.5 公分也能是整數
-  const w = randInt(rng, 5, 20);
-  const h0 = randInt(rng, 5, 15);
-  const rise = rise10 / 10;
-  const ans = (l * w * rise10) / 10;
+function compositeVolume(rng: Rng, level: Level, seed: number): Problem {
+  const length = randInt(rng, 6, 12);
+  const width = randInt(rng, 3, 6);
+  const bottomHeight = randInt(rng, 2, 5);
+  const topLength = randInt(rng, 2, length - 2);
+  const topHeight = randInt(rng, 2, 5);
+  const bottomVolume = length * width * bottomHeight;
+  const topVolume = topLength * width * topHeight;
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
     prompt: (
-      <p>
-        從水箱裡面量，底部長 {l} 公分、寬 {w} 公分。原本水深 {h0} 公分。石頭整塊沉入水中後，水面上升了 {fmt(rise)} 公分。石頭的<b>體積</b>是多少立方公分？
-      </p>
+      <p>兩個長方體積木疊在一起。下方長 {length} 公分、寬 {width} 公分、高 {bottomHeight} 公分。
+        上方長 {topLength} 公分、寬 {width} 公分、高 {topHeight} 公分。合起來的體積是多少立方公分？</p>
     ),
-    figure: <TankFig l={l} w={w} rise={fmt(rise)} />,
-    ...answer(ans, CM3, [
-      [l * w * (h0 + rise), 'used-total-height', '石頭的體積 = 「上升」那一層水的體積，不是全部的水。'],
-      [l * w * h0, 'used-total-height', '這是原本水的體積。石頭的體積 = 上升那一層水的體積。'],
-    ]),
-    hints: ['石頭放進去，把水「擠」上來，上升那一層水的體積就是石頭的體積。', `上升的水是一個長 ${l}、寬 ${w}、高 ${fmt(rise)} 的長方體。`, `${l} × ${w} × ${fmt(rise)} = ？`],
+    ...numberAnswer(bottomVolume + topVolume, {
+      unit: CM3,
+      diagnose: (x) => x === bottomVolume || x === topVolume
+        ? { message: '這是一塊積木的體積，還要加上另一塊。' }
+        : undefined,
+    }),
+    hints: ['先把形體分成上下兩個長方體。', '各算出一個長方體的體積，再把兩個體積相加。'],
     solution: (
-      <p>
-        石頭體積 = 上升的水的體積 = {l} × {w} × {fmt(rise)} = <b>{fmt(ans)}</b>（立方公分）
-      </p>
-    ),
-  };
-}
-
-function capacity(rng: Rng, level: Level, seed: number): Problem {
-  const l = pick(rng, [20, 30, 40, 50, 60]);
-  const w = pick(rng, [10, 20, 25, 30]);
-  const h = pick(rng, [10, 20, 30, 40]);
-  const cm3 = l * w * h;
-  const ans = cm3 / 1000;
-  return {
-    key: problemKey(UNIT_ID, level, seed),
-    level,
-    prompt: (
-      <p>
-        一個長方體魚缸，從<b>裡面</b>量長 {l} 公分、寬 {w} 公分、高 {h} 公分。把魚缸裝滿，最多能裝幾<b>公升</b>的水？
-      </p>
-    ),
-    figure: <BoxFig l={l} w={w} h={h} />,
-    ...answer(ans, '公升', [
-      [cm3, 'unit-conversion', `${cm3} 是立方公分。1 公升 = 1000 立方公分，還要再換算。`],
-      [cm3 / 100, 'unit-conversion', '1 公升 = 1000 立方公分，不是 100。'],
-      [2 * (l * w + l * h + w * h), 'volume-surface-confused', '容積要用「長 × 寬 × 高」，不是表面積。'],
-    ]),
-    hints: ['容積 = 從裡面量的長 × 寬 × 高', `${l} × ${w} × ${h} = ${cm3} 立方公分`, '1 公升 = 1000 立方公分'],
-    solution: (
-      <p>
-        {l} × {w} × {h} = {cm3}（立方公分），{cm3} ÷ 1000 = <b>{fmt(ans)}</b>（公升）
-      </p>
+      <div>
+        <p>下方體積：{length} × {width} × {bottomHeight} = {bottomVolume}（立方公分）</p>
+        <p>上方體積：{topLength} × {width} × {topHeight} = {topVolume}（立方公分）</p>
+        <p>合起來：{bottomVolume} + {topVolume} = <b>{bottomVolume + topVolume}</b>（立方公分）</p>
+      </div>
     ),
   };
 }
@@ -257,5 +229,5 @@ export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [boxVolume, triPrismVolume])(rng, level, seed);
   if (level === 2) return pick(rng, [cylinderVolume, boxSurface])(rng, level, seed);
-  return pick(rng, [cylinderSurface, displacement, capacity])(rng, level, seed);
+  return pick(rng, [cylinderSurface, compositeVolume, compositeVolume])(rng, level, seed);
 }

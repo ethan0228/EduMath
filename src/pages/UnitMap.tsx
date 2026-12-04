@@ -67,7 +67,7 @@ function StagePanel({
     <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 lg:grid-cols-1">
       <div className="space-y-2 lg:space-y-3">
         <p className="text-sm font-bold tracking-wider text-sky-700">
-          {island.name}・{u.semester}・課綱 {u.codes.join('、')}
+          {island.name}・本站安排 {u.semester}・對應課綱學習內容 {u.codes.join('、')}
         </p>
         <div className="flex items-start gap-3">
           <span className="text-5xl">{u.emoji}</span>

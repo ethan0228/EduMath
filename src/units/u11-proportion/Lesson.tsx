@@ -11,7 +11,7 @@ const INVARIANTS = [
 export default function Lesson() {
   return (
     <div className="space-y-6">
-      <Card title="四種數量關係" icon="🔎">
+      <Card title="四種常見的數量關係" icon="🔎">
         <p className="text-lg text-slate-600">把兩個會變的量記成 x 和 y，找找看什麼一直不變：</p>
         <div className="grid gap-4 md:grid-cols-2">
           {INVARIANTS.map((v) => (
@@ -34,10 +34,6 @@ export default function Lesson() {
           <p>先算每公升的價錢：180 ÷ 5 = 36（元）。</p>
           <p>12 公升的價錢：36 × 12 = <b>432</b>（元）。</p>
         </Example>
-        <details className="rounded-xl bg-slate-50 p-4 text-lg">
-          <summary className="cursor-pointer font-bold">延伸閱讀：國中會用到的「正比」</summary>
-          <p className="mt-2">例如總價是單價乘以枝數。用 x 表示枝數、y 表示總價、k 表示單價，就能寫成 y = k × x。把這些點標在圖上，會排在一條通過原點（0, 0）的直線上。</p>
-        </details>
       </Card>
 
       <Card title="用符號表示關係" icon="✍️">
@@ -45,10 +41,8 @@ export default function Lesson() {
           可以用符號代表會變的數。先說清楚每個符號代表什麼，再用算式把它們的關係寫出來。
         </KeyPoint>
         <Example>
-          <p className="font-mono">y = 8 × x，當 y = 96 時：</p>
-          <p className="font-mono">
-            96 = 8 × x，x = 96 ÷ 8 = <b>12</b>
-          </p>
+          <p>一本筆記本 8 元。把本數記成 □，總價就是 8 × □ 元。</p>
+          <p>如果總價是 96 元，可以用除法求本數：96 ÷ 8 = <b>12</b>（本）。</p>
         </Example>
       </Card>
     </div>

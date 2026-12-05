@@ -53,7 +53,7 @@ const times = (xs: number[]) => xs.join(' × ');
 // ---------------- L1 ----------------
 
 function classifyProblem(rng: Rng, level: Level, seed: number): Problem {
-  const n = randInt(rng, 2, 20);
+  const n = randInt(rng, 2, 19);
   const prime = isPrime(n);
   const factor = primeFactors(n)[0];
   const reason = prime
@@ -203,7 +203,7 @@ const DESCRIPTORS = [
   { t: '20 以內最大的質數', v: 19 },
   { t: '最小的質數', v: 2, trap: 1 },
   { t: '最小的合數', v: 4 },
-  { t: '20 以內最大的合數', v: 20 },
+  { t: '小於 20 的最大合數', v: 18 },
   { t: '20 以內質數的個數', v: 8 },
   { t: '10 以內最大的質數', v: 7 },
 ];

@@ -14,7 +14,7 @@ export const misconceptions: Record<string, string> = {
   'used-area': '求周長時用了面積公式',
   'r-not-squared': '圓面積公式漏了一個半徑（r × r）',
   'forgot-angle': '扇形面積忘了乘「圓心角 ÷ 360」',
-  'forgot-diameter': '半圓周長忘了加上直徑',
+  'added-diameter': '計算半圓的弧長時多加了直徑',
   'only-circle': '著色面積只算了圓，沒有用正方形去扣',
   'ring-diff-squared': '先減兩個半徑，再用半徑的差算面積',
 };
@@ -155,25 +155,21 @@ function sectorArea(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-function semicirclePerimeter(rng: Rng, level: Level, seed: number): Problem {
+function semicircleArcLength(rng: Rng, level: Level, seed: number): Problem {
   const d = randInt(rng, 2, 10) * 2;
-  const arc = (d * PI) / 2;
-  const ans = arc + d;
+  const circumference = round(d * PI, 2);
+  const arc = round(circumference / 2, 2);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>一個半圓的直徑是 {d} 公分。這個半圓的<b>周長</b>是多少公分？（圓周率用 3.14）</p>,
+    prompt: <p>圖中扇形的圓心角是 180°，原來的圓直徑是 {d} 公分。這個扇形的<b>弧長</b>是多少公分？（圓周率用 3.14）</p>,
     figure: <SemicircleFig d={d} />,
-    ...answer(ans, CM, [
-      [arc, 'forgot-diameter', '你只算了彎彎的那一段。半圓的周長還要加上下面那條直徑！'],
-      [d * PI, 'forgot-diameter', '這是整個圓的周長。半圓周長 = 圓周長的一半 + 直徑。'],
+    ...answer(arc, CM, [
+      [arc + d, 'added-diameter', '題目問的是彎曲那一段的弧長，直徑不用加進去。'],
+      [circumference, 'forgot-angle', '這是整個圓的圓周長。圓心角 180° 的扇形占整個圓的一半。'],
     ]),
-    hints: ['用手指沿著半圓的外圍繞一圈，經過哪些線？', '半圓周長 = 圓周長 ÷ 2 + 直徑', `${d} × 3.14 ÷ 2 + ${d}`],
-    solution: (
-      <p>
-        {d} × 3.14 ÷ 2 + {d} = {fmt(arc)} + {d} = <b>{fmt(ans)}</b>（公分）
-      </p>
-    ),
+    hints: ['圓心角 180° 是整個圓 360° 的一半。', `先算圓周長：${d} × 3.14，再除以 2。`],
+    solution: <p>用 3.14 計算，圓周長是 {d} × 3.14 = {circumference} 公分。弧長是 {circumference} ÷ 2 = <b>{arc}</b>（公分）。</p>,
   };
 }
 
@@ -247,6 +243,6 @@ function sectorArcLength(rng: Rng, level: Level, seed: number): Problem {
 export function generate(level: Level, seed: number): Problem {
   const rng = makeRng(seed);
   if (level === 1) return pick(rng, [areaFromRadius, areaFromRadius, circumference])(rng, level, seed);
-  if (level === 2) return pick(rng, [areaFromDiameter, sectorArea, semicirclePerimeter])(rng, level, seed);
+  if (level === 2) return pick(rng, [areaFromDiameter, sectorArea, semicircleArcLength])(rng, level, seed);
   return pick(rng, [squareMinusCircle, ringArea, sectorArcLength])(rng, level, seed);
 }

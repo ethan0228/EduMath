@@ -347,12 +347,12 @@ function chooseFormula(rng: Rng, level: Level, seed: number): Problem {
           misconception: o.misconception,
           message:
             bad === 0
-              ? `代入第 1 欄 x = ${xs[0]}、y = ${ys[0]}，這個式子就不成立了。`
-              : `第 1 欄成立，但代入第 ${bad + 1} 欄 x = ${xs[bad]}、y = ${ys[bad]} 就不成立了。每一欄都要檢查！`,
+              ? `用第 1 欄的 x = ${xs[0]}、y = ${ys[0]} 檢查，這個關係式不成立。`
+              : `第 1 欄符合，但用第 ${bad + 1} 欄的 x = ${xs[bad]}、y = ${ys[bad]} 檢查時，這個關係式不成立。`,
         };
       }),
     ),
-    hints: ['把每個式子代入表格的每一欄檢查，全部都成立才算對。', invariantText(ctx.kind, c)],
+    hints: ['用表格每一欄的數檢查關係式，看看哪一個關係式每一欄都成立。', invariantText(ctx.kind, c)],
     solution: (
       <p>
         {invariantText(ctx.kind, c)}所以 <Mono>{clean[0].text}</Mono>。
@@ -665,18 +665,15 @@ function symbolProblem(rng: Rng, level: Level, seed: number): Problem {
       unit: '枝',
       diagnose: (v) =>
         v === Y * k
-          ? { misconception: 'constant-wrong', message: `已知 y 求 x，要用除法：x = ${Y} ÷ ${k}。` }
+          ? { misconception: 'constant-wrong', message: `要求本題的枝數，用總價 ${Y} 元除以每枝 ${k} 元。` }
           : v === Y - k
             ? { misconception: 'additive-vs-multiplicative', message: `式子是「${k} 乘 x」，不是「${k} 加 x」。` }
             : undefined,
     }),
-    hints: [<>把 y = {Y} 代入：<Mono>{Y} = {k} × x</Mono></>, `x = ${Y} ÷ ${k}`],
+    hints: [<>每枝原子筆 {k} 元，總價是 {Y} 元。</>, '用總價除以單價，就能求出枝數。'],
     solution: (
       <p>
-        <Mono>
-          {Y} = {k} × x
-        </Mono>
-        ，x = {Y} ÷ {k} = <b>{x}</b>（枝）
+        枝數 = 總價 ÷ 單價 = {Y} ÷ {k} = <b>{x}</b>（枝）
       </p>
     ),
   };

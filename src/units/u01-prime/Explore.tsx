@@ -9,10 +9,10 @@ function PrimeAndComposite() {
   const factors = Array.from({ length: selected }, (_, i) => i + 1).filter((n) => selected % n === 0);
   const kind = isPrime(selected) ? '是質數' : '是合數';
   return (
-    <Card title="20 以內的質數與合數" icon="🔍">
+    <Card title="小於 20 的質數與合數" icon="🔍">
       <p className="text-lg text-slate-600">點一個數，看看它有哪些因數。</p>
-      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10" role="group" aria-label="2 到 20">
-        {Array.from({ length: 19 }, (_, i) => i + 2).map((n) => (
+      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10" role="group" aria-label="2 到 19">
+        {Array.from({ length: 18 }, (_, i) => i + 2).map((n) => (
           <Btn key={n} active={selected === n} onClick={() => setSelected(n)}>{n}</Btn>
         ))}
       </div>

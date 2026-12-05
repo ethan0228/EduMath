@@ -1,4 +1,4 @@
-import { choice, fractionAnswer, numberAnswer } from '../../engine/builders';
+import { fractionAnswer, numberAnswer } from '../../engine/builders';
 import { problemKey, type Level, type Problem } from '../../engine/types';
 import { F, ShowFrac } from '../../components/Frac';
 import { fracEq, frac, gcd, lcm, makeRng, pick, randInt, simplify, type Fraction, type Rng } from '../../lib/math';
@@ -376,31 +376,27 @@ function associative(rng: Rng, level: Level, seed: number): Problem {
   };
 }
 
-function whichDistributive(rng: Rng, level: Level, seed: number): Problem {
-  const a = randInt(rng, 2, 9);
-  const b = randInt(rng, 2, 9);
-  let c = randInt(rng, 2, 9);
-  if (c === b) c = b === 9 ? 2 : b + 1;
+function suppliesForClasses(rng: Rng, level: Level, seed: number): Problem {
+  const classes = randInt(rng, 3, 8);
+  const paper = randInt(rng, 8, 17) / 2;
+  const tape = randInt(rng, 3, 7);
+  const perClass = paper + tape;
+  const total = perClass * classes;
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: <p>哪一個算式正確用了<b className="text-sky-700">分配律</b>，把括號外的數分別乘進去？</p>,
-    ...choice(rng, [
-      { label: <span className="font-mono">{`${a} × (${b} + ${c}) = ${a} × ${b} + ${a} × ${c}`}</span>, correct: true },
-      { label: <span className="font-mono">{`${a} × ${b} = ${b} × ${a}`}</span>, message: '這是乘法交換律。' },
-      { label: <span className="font-mono">{`(${a} × ${b}) × ${c} = ${a} × (${b} × ${c})`}</span>, message: '這是乘法結合律。' },
-      {
-        label: <span className="font-mono">{`${a} × (${b} + ${c}) = ${a} × ${b} + ${c}`}</span>,
-        misconception: 'distributive-partial',
-        message: `這個等式不成立！${a} 要分別乘 ${b} 和 ${c}。`,
-      },
-    ]),
-    hints: ['分配律：a × (b + c) = a × b + a × c', '括號裡的每一個數都要乘到。'],
-    solution: (
-      <p className="font-mono">
-        {a} × ({b} + {c}) = {a} × {b} + {a} × {c}（{a * (b + c)} = {a * b} + {a * c}）
-      </p>
-    ),
+    prompt: <p>園遊會有 {classes} 班做布置。每班買一張 {paper} 元的色紙和一卷 {tape} 元的膠帶，一共要付多少元？</p>,
+    ...numberAnswer(total, {
+      unit: '元',
+      diagnose: (value) => value === paper * classes + tape
+        ? { misconception: 'distributive-partial', message: '每一班都買一卷膠帶，也要把膠帶的單價乘以班數。' }
+        : undefined,
+    }),
+    hints: [
+      `先把色紙和膠帶的單價相加，求一班的費用：${paper} + ${tape}。`,
+      `每班花 ${perClass} 元，再乘以 ${classes} 班。`,
+    ],
+    solution: <p>依乘法對加法的分配律，可以先把同一班的費用相加：{classes} × {paper} + {classes} × {tape} = {classes} × ({paper} + {tape}) = {classes} × {perClass} = <b>{total}</b>（元）。</p>,
   };
 }
 
@@ -450,7 +446,7 @@ export function generate(level: Level, seed: number): Problem {
     const problem = pick(makeRng(seed), [mixedProblem, juiceForGroups]);
     return problem(rng, level, seed);
   }
-  return pick(rng, [distributiveDecimal, distributiveFraction, associative, whichDistributive, estimateCost])(rng, level, seed);
+  return pick(rng, [distributiveDecimal, distributiveFraction, associative, suppliesForClasses, estimateCost])(rng, level, seed);
 }
 
 // 讓測試可以確認小數是有限小數

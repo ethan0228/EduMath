@@ -65,11 +65,11 @@ function SDSolution({ a, b, ask }: { a: number; b: number; ask: 'gcd' | 'lcm' })
       <p>
         {ask === 'gcd' ? (
           <>
-            最大公因數 = 左邊相乘 = {left.length ? left.join(' × ') : '1'} = <b>{g}</b>
+            最大公因數 = 各步的除數相乘 = {left.length ? left.join(' × ') : '1'} = <b>{g}</b>
           </>
         ) : (
           <>
-            最小公倍數 = 左邊 × 最下面 = {[...left, ...last].join(' × ')} = <b>{lcm(a, b)}</b>
+            最小公倍數 = 各步的除數與最後兩個商相乘 = {[...left, ...last].join(' × ')} = <b>{lcm(a, b)}</b>
           </>
         )}
       </p>
@@ -80,8 +80,15 @@ function SDSolution({ a, b, ask }: { a: number; b: number; ask: 'gcd' | 'lcm' })
 // ---------------- 預先算好的數對（避免無界迴圈） ----------------
 
 function pairs(min: number, max: number, ok: (a: number, b: number) => boolean): [number, number][] {
+  const eligible = Array.from({ length: max - min + 1 }, (_, i) => min + i).filter((n) => {
+    // N-6-1、N-6-2：去除 2、3、5 的因數後，只保留課綱備註列出的餘下因數。
+    for (const factor of [2, 3, 5]) while (n % factor === 0) n /= factor;
+    return [1, 11, 13, 17, 19, 49, 77, 91].includes(n);
+  });
   const out: [number, number][] = [];
-  for (let a = min; a <= max; a++) for (let b = a + 1; b <= max; b++) if (ok(a, b)) out.push([a, b]);
+  for (const [i, a] of eligible.entries()) {
+    for (const b of eligible.slice(i + 1)) if (ok(a, b)) out.push([a, b]);
+  }
   return out;
 }
 
@@ -149,8 +156,8 @@ function basicGcdLcm(rng: Rng, level: Level, seed: number): Problem {
     ...numberAnswer(ans, { diagnose: ask === 'gcd' ? diagGcd(a, b) : diagLcm(a, b) }),
     hints:
       ask === 'gcd'
-        ? [`公因數：同時能整除 ${a} 和 ${b} 的數。`, `把 ${a} 和 ${b} 的因數都列出來，找共同的、最大的那個。`, '也可以用短除法：左邊的數相乘。']
-        : [`公倍數：同時是 ${a} 和 ${b} 的倍數。`, `從 ${b} 的倍數 ${b}、${b * 2}、${b * 3}… 裡，找第一個也是 ${a} 倍數的數。`, '也可以用短除法：左邊 × 最下面。'],
+        ? [`公因數：同時能整除 ${a} 和 ${b} 的數。`, `把 ${a} 和 ${b} 的因數都列出來，找共同的、最大的那個。`, '也可以用短除法：把各步的除數相乘。']
+        : [`公倍數：同時是 ${a} 和 ${b} 的倍數。`, `從 ${b} 的倍數 ${b}、${b * 2}、${b * 3}… 裡，找第一個也是 ${a} 倍數的數。`, '也可以用短除法：把各步的除數和最後兩個商相乘。'],
     solution: <SDSolution a={a} b={b} ask={ask} />,
   };
 }
@@ -204,7 +211,7 @@ function bigShortDivision(rng: Rng, level: Level, seed: number): Problem {
     hints: [
       '用兩個數「共同的」質因數去除，一直除到兩個商互質為止。',
       `第一步：${a} 和 ${b} 都能被 ${first[0]} 整除。`,
-      ask === 'gcd' ? '最大公因數 = 左邊所有的數相乘。' : '最小公倍數 = 左邊所有的數 × 最下面兩個數。',
+      ask === 'gcd' ? '把各步的除數相乘，就是最大公因數。' : '把各步的除數與最後兩個商相乘，就是最小公倍數。',
     ],
     solution: <SDSolution a={a} b={b} ask={ask} />,
   };

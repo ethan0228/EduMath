@@ -4,7 +4,7 @@ import { ShortDivision } from './problems';
 export default function Lesson() {
   return (
     <div className="space-y-6">
-      <Card title="20 以內的質數與合數" icon="🔍">
+      <Card title="小於 20 的質數與合數" icon="🔍">
         <KeyPoint>
           <b>質數</b>：大於 1，而且只有 1 和自己兩個因數的整數，例如 2、3、5、7。
           <br />

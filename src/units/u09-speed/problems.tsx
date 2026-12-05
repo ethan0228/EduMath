@@ -190,39 +190,32 @@ export function conversionProblem(rng: Rng, level: Level, seed: number): Problem
 }
 
 export function mixedTimeProblem(rng: Rng, level: Level, seed: number): Problem {
-  const v = 12 * randInt(rng, 3, 8); // 36…96，乘以 15、20、30、40、45 分一定是整數
+  const hourlySpeed = 12 * randInt(rng, 3, 8);
   const h = randInt(rng, 1, 3);
   const m = pick(rng, [15, 20, 30, 40, 45]);
-  const d = v * h + (v * m) / 60;
-  const wrongDecimal = v * (h + m / 100);
+  const minutes = 60 * h + m;
+  const minuteSpeed = hourlySpeed / 60;
+  const distance = minuteSpeed * minutes;
+  const wrongDecimal = hourlySpeed * (h + m / 100);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        一輛汽車的時速是 {v} 公里，開了 {hm(h, m)}，一共開了幾公里？
-      </p>
-    ),
-    ...answer(
-      d,
-      '公里',
-      [
-        [wrongDecimal, 'hour-minute-decimal', `${h} 小時 ${m} 分不是 ${h}.${m} 小時！${m} 分 = ${m}/60 小時。`],
-        [v * h, 'ignored-minutes', `別忘了還有 ${m} 分鐘喔！`],
-      ],
-      0.01,
-    ),
+    prompt: <p>一輛汽車的時速是 {hourlySpeed} 公里，開了 {hm(h, m)}，一共開了幾公里？</p>,
+    ...answer(distance, '公里', [
+      [wrongDecimal, 'hour-minute-decimal', `1 小時是 60 分鐘。全程時間是 ${h} × 60 + ${m} = ${minutes} 分鐘。`],
+      [hourlySpeed * h, 'ignored-minutes', `別忘了加上 ${m} 分鐘：${h} × 60 + ${m} = ${minutes} 分鐘。`],
+    ], 0.01),
     hints: [
-      `${m} 分 = ${m}/60 小時，不是 0.${m} 小時。`,
-      `可以分開算：${h} 小時走 ${v} × ${h}，${m} 分走 ${v} × ${m}/60。`,
-      `${v * h} + ${(v * m) / 60} = ？`,
+      `先把小時換成分鐘：${h} × 60 + ${m} = ${minutes}（分鐘）。`,
+      `一小時走 ${hourlySpeed} 公里，每分鐘走 ${hourlySpeed} ÷ 60 = ${fmt(minuteSpeed)} 公里。`,
+      `用每分鐘走的距離乘以總分鐘數：${fmt(minuteSpeed)} × ${minutes}。`,
     ],
     solution: (
-      <p>
-        {hm(h, m)} = {fmt(h + m / 60)} 小時（{m} 分 = {m}/60 小時）
-        <br />
-        {v} × {h} + {v} × {m}/60 = {v * h} + {(v * m) / 60} = <b>{fmt(d)}</b>（公里）
-      </p>
+      <div>
+        <p>時間：{h} × 60 + {m} = {minutes}（分鐘）。</p>
+        <p>分速：{hourlySpeed} ÷ 60 = {fmt(minuteSpeed)}（公里／分）。</p>
+        <p>距離：{fmt(minuteSpeed)} × {minutes} = <b>{fmt(distance)}</b>（公里）。</p>
+      </div>
     ),
   };
 }
@@ -336,37 +329,32 @@ function gcdLocal(a: number, b: number): number {
 }
 
 export function speedFromMixedTime(rng: Rng, level: Level, seed: number): Problem {
-  const v = 4 * randInt(rng, 2, 15); // 8…60，配合 15、30、45 分
+  const speed = 60 * randInt(rng, 2, 10);
   const h = randInt(rng, 1, 2);
   const m = pick(rng, [15, 30, 45]);
-  const d = v * h + (v * m) / 60;
-  const wrongDecimal = d / (h + m / 100);
+  const minutes = h * 60 + m;
+  const metres = speed * minutes;
+  const kilometres = metres / 1000;
   const who = pick(rng, ['小華騎腳踏車', '哥哥慢跑', '自行車隊騎車']);
   return {
     key: problemKey(UNIT_ID, level, seed),
     level,
-    prompt: (
-      <p>
-        {who}，在 {hm(h, m)}內走了 {fmt(d)} 公里。平均每小時走幾公里？
-      </p>
-    ),
-    ...answer(
-      v,
-      '公里/時',
-      [
-        [wrongDecimal, 'hour-minute-decimal', `${h} 小時 ${m} 分 = ${fmt(h + m / 60)} 小時，不是 ${h}.${m} 小時。`],
-        [d / h, 'ignored-minutes', `時間是 ${hm(h, m)}，別漏掉 ${m} 分鐘。`],
-        [d * (h + m / 60), 'wrong-operation', '求速度要用「距離 ÷ 時間」。'],
-      ],
-      0.01,
-    ),
-    hints: [`先把 ${hm(h, m)} 換成小時：${m} 分 = ${m}/60 小時。`, `${hm(h, m)} = ${fmt(h + m / 60)} 小時`, `${fmt(d)} ÷ ${fmt(h + m / 60)} = ？`],
+    prompt: <p>{who}，在 {hm(h, m)}內走了 {fmt(kilometres)} 公里。平均每分鐘走幾公尺？</p>,
+    ...answer(speed, '公尺/分', [
+      [kilometres / minutes, 'unit-km', '先把公里換成公尺，再除以分鐘數。'],
+      [metres / (h * 60), 'ignored-minutes', `總時間也要算進 ${m} 分鐘。`],
+      [metres * minutes, 'wrong-operation', '求速度要用距離除以時間。'],
+    ]),
+    hints: [
+      `把小時換成分鐘：${h} × 60 + ${m} = ${minutes}（分鐘）。`,
+      `把公里換成公尺：${fmt(kilometres)} × 1000 = ${metres}（公尺）。`,
+      `用總距離除以總時間：${metres} ÷ ${minutes}。`,
+    ],
     solution: (
-      <p>
-        {hm(h, m)} = {fmt(h + m / 60)} 小時
-        <br />
-        速度 = {fmt(d)} ÷ {fmt(h + m / 60)} = <b>{v}</b>（公里/時）
-      </p>
+      <div>
+        <p>時間：{h} × 60 + {m} = {minutes}（分鐘）。距離：{fmt(kilometres)} × 1000 = {metres}（公尺）。</p>
+        <p>平均速度：{metres} ÷ {minutes} = <b>{speed}</b>（公尺／分）。</p>
+      </div>
     ),
   };
 }

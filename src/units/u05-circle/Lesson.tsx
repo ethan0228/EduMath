@@ -25,15 +25,13 @@ export default function Lesson() {
         </Example>
       </Card>
 
-      <Card title="扇形弧長、扇形面積與半圓周長" icon="🧀">
+      <Card title="扇形弧長與扇形面積" icon="🧀">
         <KeyPoint>
           扇形外面彎彎的那一段叫「弧」。圓心角是整個圓的幾分之幾，弧長和面積也各是全圓對應量的幾分之幾。
           <br />
           <b>扇形弧長 = 圓周長 × <F n="圓心角" d="360" /></b>
           <br />
           <b>扇形面積 = 圓面積 × <F n="圓心角" d="360" /></b>
-          <br />
-          <b>半圓周長 = 圓周長 ÷ 2 + 直徑</b>
         </KeyPoint>
         <Example>
           <p>扇形的半徑是 6 公分，圓心角是 120°。因為 120 ÷ 360 = <F n={1} d={3} />，所以扇形佔整個圓的三分之一。以下用 3.14 估算。</p>
@@ -44,7 +42,7 @@ export default function Lesson() {
             面積：6 × 6 × 3.14 × <F n={1} d={3} /> = <b>37.68</b> 平方公分
           </p>
         </Example>
-        <p className="text-lg text-rose-700">⚠️ 半圓的周長別忘了加上那條直徑！</p>
+        <p className="text-lg text-rose-700">補充觀察：沿著半圓的外圍走一圈，會經過一段弧和一條直徑。弧長只量彎曲的那一段。</p>
       </Card>
     </div>
   );

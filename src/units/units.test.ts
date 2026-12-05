@@ -54,7 +54,7 @@ describe('六年級課綱題庫', () => {
     for (const question of classifications) {
       const value = Number(question.match(/\d+/)?.[0]);
       expect(value).toBeGreaterThanOrEqual(2);
-      expect(value).toBeLessThanOrEqual(20);
+      expect(value).toBeLessThan(20);
     }
   });
 
@@ -65,6 +65,41 @@ describe('六年級課綱題庫', () => {
     const decimalPrompts = prompts('decimal-div', 3).join(' ');
     expect(decimalPrompts).toContain('正好裝完');
     expect(decimalPrompts).not.toMatch(/還剩下|餘數/);
+  });
+
+  it('短除法的選數符合 N-6-1 與 N-6-2', () => {
+    const examples = [1, 2].flatMap((level) => prompts('gcd-lcm', level as Level))
+      .map((prompt) => prompt.match(/(\d+) 和 (\d+) 的(?:最大公因數|最小公倍數)/))
+      .filter((match) => match !== null);
+    expect(examples.length).toBeGreaterThan(0);
+    for (const [, a, b] of examples) {
+      for (const operand of [a, b]) {
+        let remaining = Number(operand);
+        for (const factor of [2, 3, 5]) while (remaining % factor === 0) remaining /= factor;
+        expect([1, 11, 13, 17, 19, 49, 77, 91]).toContain(remaining);
+      }
+    }
+  });
+
+  it('用求扇形弧長與生活應用取代原本的計分題', () => {
+    const circle = prompts('circle', 2).join(' ');
+    expect(circle).toContain('圓心角是 180°');
+    expect(circle).not.toMatch(/半圓.{0,20}周長/);
+    const mixed = prompts('mixed-ops', 3).join(' ');
+    expect(mixed).toContain('色紙');
+    expect(mixed).not.toContain('哪一個算式正確用了分配律');
+  });
+
+  it('混合時間的速度題從小時換成分鐘，求分速時先把公里換成公尺', () => {
+    const speed = getUnit('speed')!.module!;
+    const distance = speed.generate(2, 2);
+    expect(renderToStaticMarkup(distance.solution)).toContain('90（分鐘）');
+    expect(distance.check('72').result).toBe('correct');
+    const perMinute = Array.from({ length: 100 }, (_, i) => speed.generate(3, i + 1))
+      .find((problem) => renderToStaticMarkup(problem.prompt).includes('平均每分鐘走幾公尺'));
+    expect(perMinute).toBeDefined();
+    expect(perMinute?.hints.join(' ')).toContain('把公里換成公尺');
+    expect(perMinute?.hints.join(' ')).not.toContain('換成小時');
   });
 
   it('速度換算只從較大的單位換到較小的單位', () => {

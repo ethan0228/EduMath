@@ -305,7 +305,7 @@ function streamProblem(rng: Rng, level: Level, seed: number): Problem {
     ...numberAnswer(ans, {
       unit: '公里',
       diagnose: traps(ans, [
-        [askBoat ? water : boat, 'boat-water-swapped', `這是${askBoat ? '水速' : '船速'}喔！順水 = 船速 + 水速，逆水 = 船速 − 水速。`],
+        [askBoat ? water : boat, 'boat-water-swapped', `這是${askBoat ? '水速' : '船速'}喔！順水速度 = 船速 + 水速，逆水速度 = 船速 − 水速。`],
         [askBoat ? down + up : down - up, 'sum-diff-wrong', '這是兩倍的值，還要除以 2。'],
         [useTime ? down * t : -1, 'boat-water-swapped', `${down * t} 公里是 ${t} 小時的距離，要先算出每小時的順水速度。`],
       ]),
@@ -313,7 +313,7 @@ function streamProblem(rng: Rng, level: Level, seed: number): Problem {
     hints: [
       '順水速度 = 船速 + 水速；逆水速度 = 船速 − 水速。',
       useTime ? `順水速度 = ${down * t} ÷ ${t} = ${down}（公里／小時）` : '這和「和差問題」一模一樣！',
-      askBoat ? `船速 = (順水 + 逆水) ÷ 2` : `水速 = (順水 − 逆水) ÷ 2`,
+      askBoat ? `船速 = (順水速度 + 逆水速度) ÷ 2` : `水速 = (順水速度 − 逆水速度) ÷ 2`,
     ],
     solution: (
       <p>

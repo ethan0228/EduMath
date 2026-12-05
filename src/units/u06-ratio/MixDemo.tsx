@@ -68,7 +68,7 @@ const steps: DemoStep[] = [
     ),
     ms: 3800,
   },
-  { say: <>先把 2 杯原汁倒進 A 壺。</>, ms: 2600 },
+  { say: <>先把 2 杯原汁倒進 A 壺。</>, sound: { cue: 'pour', delay: 1080 }, ms: 2600 },
   {
     say: (
       <>

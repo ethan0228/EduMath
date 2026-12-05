@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import BusDemo from './BusDemo';
 import { Btn, Card } from '../../components/Card';
 import { MascotSays } from '../../components/Mascot';
+import { useSoundEffects } from '../../components/SoundEffects';
 import { fmt } from '../../lib/math';
 
 // ---------------- 原創角色：小烏龜「慢慢」與小刺蝟「咚咚」 ----------------
@@ -201,6 +202,7 @@ const PRESETS: { label: string; from: UnitKey; value: number }[] = [
 ];
 
 function ConversionLadder() {
+  const effects = useSoundEffects();
   const [from, setFrom] = useState<UnitKey>('kmh');
   const [value, setValue] = useState(72);
   const start = UNITS.findIndex((unit) => unit.key === from);
@@ -218,6 +220,7 @@ function ConversionLadder() {
             onClick={() => {
               setFrom(p.from);
               setValue(p.value);
+              if (p.from !== from || p.value !== value) effects?.play('step');
             }}
           >
             {p.label}
@@ -228,7 +231,7 @@ function ConversionLadder() {
         <span>或自己調：</span>
         <select
           value={from}
-          onChange={(e) => setFrom(e.target.value as UnitKey)}
+          onChange={(e) => { setFrom(e.target.value as UnitKey); effects?.play('step'); }}
           className="rounded-xl border-2 border-slate-300 bg-white px-3 py-2 text-lg"
           aria-label="起始單位"
         >

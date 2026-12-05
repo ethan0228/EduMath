@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Feedback, Problem } from '../engine/types';
 import AnswerInput from './AnswerInput';
 import Mascot from './Mascot';
+import { useSoundEffects } from './SoundEffects';
 
 export interface ProblemOutcome {
   correct: boolean;
@@ -38,6 +39,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
   const [misconceptions, setMisconceptions] = useState<string[]>([]);
   const [inputKey, setInputKey] = useState(0);
   const promptRef = useRef<HTMLDivElement>(null);
+  const effects = useSoundEffects();
 
   useEffect(() => {
     if (focusPrompt) promptRef.current?.focus();
@@ -59,6 +61,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
     if (fb.result === 'invalid' || fb.result === 'almost') return;
     if (fb.result === 'correct') {
       setDone('correct');
+      if (wrong > 0 || mode === 'challenge') effects?.play('detail');
       onFinish({ correct: true, firstTry: wrong === 0, misconceptions });
       return;
     }
@@ -68,6 +71,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
     setWrong(w);
     if (w >= maxWrong) {
       setDone('wrong');
+      effects?.play('detail');
       onFinish({ correct: false, firstTry: false, misconceptions: mis });
     } else {
       // 再給一次機會：清空輸入並自動多給一層提示
@@ -156,7 +160,7 @@ export default function ProblemCard({ problem, mode, onFinish, onNext, nextLabel
           <button
             type="button"
             autoFocus
-            onClick={onNext}
+            onClick={() => { effects?.stop(); onNext(); }}
             className="rounded-xl bg-amber-400 px-6 py-3 text-xl font-bold text-amber-950 shadow hover:bg-amber-500"
           >
             {nextLabel}

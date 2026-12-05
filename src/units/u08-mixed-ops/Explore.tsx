@@ -87,10 +87,10 @@ function ExpressionBlocks() {
       </MascotSays>
 
       <div className="flex flex-wrap gap-2">
-        <Btn variant="primary" onClick={() => setShown((s) => Math.min(s + 1, ss.length))} disabled={finished}>
+        <Btn variant="primary" sound={shown + 1 === ss.length ? "complete" : "step"} onClick={() => setShown((s) => Math.min(s + 1, ss.length))} disabled={finished}>
           👉 下一步
         </Btn>
-        <Btn onClick={() => setShown(ss.length)} disabled={finished}>
+        <Btn sound="complete" onClick={() => setShown(ss.length)} disabled={finished}>
           全部算完
         </Btn>
         <Btn onClick={() => setShown(1)}>↺ 重來</Btn>

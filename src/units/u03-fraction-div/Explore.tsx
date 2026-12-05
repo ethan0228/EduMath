@@ -3,6 +3,7 @@ import PourDemo from './PourDemo';
 import { Btn, Card } from '../../components/Card';
 import { F, ShowFrac } from '../../components/Frac';
 import { MascotSays } from '../../components/Mascot';
+import { useSoundEffects } from '../../components/SoundEffects';
 import { frac, fracDiv, lcm, simplify, toMixed, type Fraction } from '../../lib/math';
 
 interface Pair {
@@ -57,6 +58,7 @@ function FracEditor({ name, f, onChange }: { name: string; f: Fraction; onChange
 const COLORS = ['#38bdf8', '#818cf8'];
 
 function BarModel() {
+  const effects = useSoundEffects();
   const [pair, setPair] = useState<Pair>(PRESETS[0].p);
   const [steps, setSteps] = useState(0);
   const [warn, setWarn] = useState<string | null>(null);
@@ -68,6 +70,7 @@ function BarModel() {
       setWarn(err);
       return;
     }
+    effects?.stop();
     setWarn(null);
     setPair(p);
     setSteps(0);
@@ -82,6 +85,10 @@ function BarModel() {
   const q = fracDiv(a, b);
   const full = Math.floor(A / B);
   const rem = simplify(frac(A - full * B, B));
+  const pour = (next: number) => {
+    setSteps(next);
+    effects?.play(next < maxSteps ? 'pour' : 'complete');
+  };
 
   const X0 = 20;
   const WIDTH = 600;
@@ -144,13 +151,13 @@ function BarModel() {
       </svg>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Btn variant="primary" onClick={() => setSteps((s) => Math.min(s + 1, maxSteps))} disabled={steps >= maxSteps}>
+        <Btn variant="primary" onClick={() => pour(steps + 1)} disabled={steps >= maxSteps}>
           🥤 倒一杯
         </Btn>
-        <Btn onClick={() => setSteps(maxSteps)} disabled={steps >= maxSteps}>
+        <Btn onClick={() => pour(maxSteps)} disabled={steps >= maxSteps}>
           全部倒完
         </Btn>
-        <Btn onClick={() => setSteps(0)}>↺ 重來</Btn>
+        <Btn onClick={() => { effects?.stop(); setSteps(0); }}>↺ 重來</Btn>
       </div>
 
       {steps >= maxSteps ? (

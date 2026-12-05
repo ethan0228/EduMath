@@ -108,10 +108,10 @@ function ChickenRabbit() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Btn variant="primary" onClick={() => setSwaps((s) => s + 1)} disabled={matched}>
+        <Btn variant="primary" sound={swaps + 1 === target ? "complete" : "step"} onClick={() => setSwaps((s) => s + 1)} disabled={matched}>
           🐔→🐰 換一隻
         </Btn>
-        <Btn onClick={() => setSwaps(target)} disabled={matched}>
+        <Btn sound="complete" onClick={() => setSwaps(target)} disabled={matched}>
           直接換到對
         </Btn>
         <Btn onClick={() => setSwaps(0)}>↺ 重來</Btn>

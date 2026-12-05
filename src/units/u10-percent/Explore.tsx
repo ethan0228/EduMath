@@ -128,7 +128,7 @@ function StationeryShop() {
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2">
             {DISCOUNTS.map((d) => (
-              <Btn key={d} active={d === pct} onClick={() => setPct(d)}>
+              <Btn key={d} sound={d === pct ? undefined : "step"} active={d === pct} onClick={() => setPct(d)}>
                 打{discountName(d)}
               </Btn>
             ))}

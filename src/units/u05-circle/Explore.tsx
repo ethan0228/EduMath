@@ -82,7 +82,7 @@ function PizzaToRectangle() {
       </svg>
 
       <div className="flex flex-wrap gap-2">
-        <Btn variant="primary" onClick={() => setRearranged((r) => !r)}>
+        <Btn variant="primary" sound="step" onClick={() => setRearranged((r) => !r)}>
           {rearranged ? '↩ 拼回圓形' : '✂️ 拼成接近長方形的圖形'}
         </Btn>
       </div>

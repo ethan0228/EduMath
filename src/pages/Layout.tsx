@@ -1,13 +1,20 @@
 import { useRef, useState } from 'react';
-import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation, useMatch } from 'react-router-dom';
 import Mascot from '../components/Mascot';
+import { SoundEffectsControl } from '../components/SoundEffects';
+import { parseProblemKey } from '../engine/types';
 import { useProgress } from '../store/progress';
+import { getUnit } from '../units/registry';
 import FeedbackDialog from './FeedbackDialog';
 import type { FeedbackContext } from './feedbackForm';
 
 export default function Layout() {
   const { progress } = useProgress();
   const { pathname } = useLocation();
+  const unit = useMatch('/unit/:unitId/:tab');
+  const retry = useMatch('/retry/:key');
+  const unitId = unit?.params.unitId ?? parseProblemKey(retry?.params.key ?? '')?.unitId;
+  const soundPage = unit?.params.tab !== 'lesson' && !!getUnit(unitId)?.module;
   const mainRef = useRef<HTMLElement>(null);
   const feedbackDialog = useRef<HTMLDialogElement>(null);
   const [feedbackContext, setFeedbackContext] = useState<FeedbackContext | null>(null);
@@ -63,6 +70,7 @@ export default function Layout() {
         </div>
       </header>
       <main ref={mainRef} className="mx-auto max-w-5xl px-4 py-6">
+        {soundPage && <SoundEffectsControl />}
         <Outlet />
       </main>
       <footer className="mx-auto max-w-5xl space-y-2 px-4 pb-6 text-center text-sm text-slate-600">

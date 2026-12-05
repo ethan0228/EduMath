@@ -4,6 +4,8 @@ import { F } from '../../components/Frac';
 
 const BLOCK_W = 64;
 const BLOCK_H = 28;
+const POUR_DURATION = 900;
+const POUR_STAGGER = 150;
 const N = 8; // 2 公升 = 8 個 ¼ 公升
 const PER_CUP = 3; // 一杯 ¾ 公升 = 3 個 ¼ 公升
 const CUPS = [270, 430, 590]; // 杯子左邊的 x
@@ -12,15 +14,16 @@ const FLOOR = 290; // 杯底、壺底的 y
 const steps: DemoStep[] = [
   { say: <>壺裡有 2 公升果汁。每個杯子可以裝 <F n={3} d={4} /> 公升，可以倒滿幾杯？</>, ms: 3500 },
   { say: <>先把果汁用 <F n={1} d={4} /> 公升來量：2 公升就是 <b>8 個 <F n={1} d={4} /></b> 公升。</>, ms: 3500 },
-  { say: <>一杯要 <b>3 個 <F n={1} d={4} /></b>，倒滿第 1 杯！</>, ms: 2800 },
-  { say: <>再倒 3 個，第 2 杯也滿了！</>, ms: 2800 },
-  { say: <>只剩 <b>2 個 <F n={1} d={4} /></b>，第 3 杯裝不滿，只裝了 3 份裡的 2 份，也就是 <F n={2} d={3} /> 杯。</>, ms: 4000 },
+  { say: <>一杯要 <b>3 個 <F n={1} d={4} /></b>，倒滿第 1 杯！</>, sound: { cue: 'pour', delay: POUR_DURATION + 2 * POUR_STAGGER }, ms: 2800 },
+  { say: <>再倒 3 個，第 2 杯也滿了！</>, sound: { cue: 'pour', delay: POUR_DURATION + 2 * POUR_STAGGER }, ms: 2800 },
+  { say: <>只剩 <b>2 個 <F n={1} d={4} /></b>，第 3 杯裝不滿，只裝了 3 份裡的 2 份，也就是 <F n={2} d={3} /> 杯。</>, sound: { cue: 'pour', delay: POUR_DURATION + POUR_STAGGER }, ms: 4000 },
   {
     say: (
       <>
         所以 2 ÷ <F n={3} d={4} /> = 8 ÷ 3 = <b>2<F n={2} d={3} /> 杯</b>。這就是為什麼可以寫成 2 × <F n={4} d={3} />！
       </>
     ),
+    sound: { cue: 'complete' },
   },
 ];
 
@@ -71,7 +74,7 @@ export default function PourDemo() {
             const [x, y] = blockPos(j, step);
             const cut = step >= 1;
             return (
-              <g key={j} style={moveTo(x, y, { ms: 900, delay: (j % PER_CUP) * 150 })}>
+              <g key={j} style={moveTo(x, y, { ms: POUR_DURATION, delay: (j % PER_CUP) * POUR_STAGGER })}>
                 <rect width={BLOCK_W} height={BLOCK_H} fill="#fb923c" stroke="#fff" strokeWidth={cut ? 3 : 0} />
                 {cut && (
                   <text x={BLOCK_W / 2} y={20} textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">

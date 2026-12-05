@@ -168,7 +168,7 @@ function JuiceMixer() {
         <CupPanel name="A 杯" mix={a} setMix={setAndHide(setA)} />
         <CupPanel name="B 杯" mix={b} setMix={setAndHide(setB)} />
       </div>
-      <Btn variant="primary" onClick={() => setRevealed(true)} disabled={!valid}>
+      <Btn variant="primary" sound={revealed ? undefined : "detail"} onClick={() => setRevealed(true)} disabled={!valid}>
         😋 喝喝看
       </Btn>
       <MascotSays mood={revealed && valid ? 'cheer' : 'think'} size={64}>

@@ -129,7 +129,7 @@ function PieMaker() {
       {!exact && <p className="rounded-xl bg-amber-50 p-3 text-base text-amber-900">⚠️ 這組人數除不盡，百分率要四捨五入到整數，加起來仍要是 100%。</p>}
 
       <div className="flex flex-wrap gap-2">
-        <Btn variant="primary" onClick={() => setChecked(true)} disabled={total === 0}>
+        <Btn variant="primary" sound="detail" onClick={() => setChecked(true)} disabled={total === 0}>
           ✅ 檢查
         </Btn>
         <Btn

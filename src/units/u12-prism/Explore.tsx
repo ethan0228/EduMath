@@ -149,7 +149,7 @@ function BoxNet() {
         <Range label="高" value={h} min={1} max={5} onChange={setH} />
       </div>
       <Crossfade showSecond={open} first={box} second={net} />
-      <Btn variant="primary" onClick={() => setOpen((o) => !o)}>
+      <Btn variant="primary" sound="step" onClick={() => setOpen((o) => !o)}>
         {open ? '📦 組合回去' : '✂️ 展開'}
       </Btn>
       <div className="grid gap-2 text-lg sm:grid-cols-3">
@@ -211,7 +211,7 @@ function CylinderNet() {
         <Range label="高" value={h} min={2} max={6} onChange={setH} />
       </div>
       <Crossfade showSecond={open} first={cyl} second={net} />
-      <Btn variant="primary" onClick={() => setOpen((o) => !o)}>
+      <Btn variant="primary" sound="step" onClick={() => setOpen((o) => !o)}>
         {open ? '🥫 捲回去' : '✂️ 沿著高剪開、攤平'}
       </Btn>
       <div className="grid gap-2 text-lg sm:grid-cols-2">

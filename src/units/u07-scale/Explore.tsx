@@ -177,7 +177,7 @@ function GridEnlarger() {
       <div className="flex flex-wrap items-center gap-2 text-lg">
         <span>變成：</span>
         {FACTORS.map((f) => (
-          <Btn key={f.k} active={f.k === k} onClick={() => setK(f.k)}>
+          <Btn key={f.k} sound={f.k === k ? undefined : "step"} active={f.k === k} onClick={() => setK(f.k)}>
             {f.label}
           </Btn>
         ))}

@@ -99,7 +99,7 @@ function RelationLab() {
           <button type="submit" className="rounded-xl bg-sky-600 px-4 py-2 text-lg font-semibold text-white hover:bg-sky-700">
             猜！
           </button>
-          <Btn onClick={reveal}>直接看答案</Btn>
+          <Btn sound="detail" onClick={reveal}>直接看答案</Btn>
         </form>
       )}
       {msg && <p className="rounded-xl bg-sky-50 p-3 text-lg text-sky-900">{msg}</p>}

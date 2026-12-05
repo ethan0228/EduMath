@@ -1,11 +1,13 @@
 // 「看 P.E. 示範」：一步一步播放的動畫演示
 // 各單元只要描述每一步要說的話，畫面依 step 畫出來；位置改變用 CSS transition 做出動畫。
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { MascotSays, type Mood } from './Mascot';
+import { useSoundEffects, type SoundCue } from './SoundEffects';
 
 export interface DemoStep {
   /** P.E. 這一步要說的話 */
   say: ReactNode;
+  sound?: { cue: SoundCue; delay?: number };
   /** 自動播放時停留多久（毫秒），預設 3200 */
   ms?: number;
   mood?: Mood;
@@ -57,17 +59,33 @@ export default function Demo({
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
+  const cancelCue = useRef<() => void>(undefined);
+  const playCue = useSoundEffects()?.play;
   const last = steps.length - 1;
+  const cur = steps[step];
 
   useEffect(() => {
     if (!playing) return;
-    if (step >= last) {
+    if (step === last) {
       setPlaying(false);
       return;
     }
-    const t = setTimeout(() => setStep((s) => Math.min(last, s + 1)), steps[step].ms ?? 3200);
-    return () => clearTimeout(t);
-  }, [playing, step, last, steps]);
+    const timer = setTimeout(() => setStep(step + 1), cur.ms ?? 3200);
+    return () => clearTimeout(timer);
+  }, [playing, step, last, cur]);
+
+  useLayoutEffect(() => {
+    const effect = cur.sound ?? (step === last ? { cue: 'complete' as const } : undefined);
+    if (!started || !effect || !playCue) return;
+    let cancel: (() => void) | undefined;
+    const timer = setTimeout(() => { cancel = playCue(effect.cue); }, effect.delay ?? 0);
+    const clear = () => {
+      clearTimeout(timer);
+      cancel?.();
+    };
+    cancelCue.current = clear;
+    return clear;
+  }, [started, cur, step, last, playCue]);
 
   const go = (s: number) => {
     setStarted(true);
@@ -80,7 +98,6 @@ export default function Demo({
     setPlaying(true);
   };
 
-  const cur = steps[step];
   const btn = 'rounded-xl px-4 py-2 text-lg font-semibold ring-1 ring-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40';
 
   return (
@@ -115,7 +132,7 @@ export default function Demo({
           ◀ 上一步
         </button>
         {playing ? (
-          <button type="button" className={`${btn} min-w-28`} onClick={() => setPlaying(false)}>
+          <button type="button" className={`${btn} min-w-28`} onClick={() => { cancelCue.current?.(); setPlaying(false); }}>
             ⏸ 暫停
           </button>
         ) : (

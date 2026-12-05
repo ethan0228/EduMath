@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSoundEffects, type SoundCue } from './SoundEffects';
 
 export function Card({ title, icon, children }: { title: ReactNode; icon?: string; children: ReactNode }) {
   return (
@@ -32,6 +33,7 @@ export function Btn({
   disabled,
   variant = 'default',
   label,
+  sound,
 }: {
   children: ReactNode;
   onClick: () => void;
@@ -39,7 +41,9 @@ export function Btn({
   disabled?: boolean;
   variant?: 'default' | 'primary';
   label?: string;
+  sound?: SoundCue;
 }) {
+  const effects = useSoundEffects();
   const cls =
     variant === 'primary'
       ? 'bg-sky-700 text-white hover:bg-sky-800'
@@ -51,7 +55,10 @@ export function Btn({
       type="button"
       aria-label={label}
       aria-pressed={variant === 'default' ? !!active : undefined}
-      onClick={onClick}
+      onClick={() => {
+        onClick();
+        if (sound) effects?.play(sound);
+      }}
       disabled={disabled}
       className={`rounded-xl px-4 py-2 text-lg font-semibold disabled:opacity-40 ${cls}`}
     >

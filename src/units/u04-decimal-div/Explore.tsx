@@ -193,7 +193,7 @@ function StepGuide() {
       </MascotSays>
 
       <div className="flex flex-wrap gap-2">
-        <Btn variant="primary" onClick={() => setStage((s) => Math.min(s + 1, lastStage))} disabled={stage >= lastStage}>
+        <Btn variant="primary" sound={stage + 1 === lastStage ? "complete" : "step"} onClick={() => setStage((s) => Math.min(s + 1, lastStage))} disabled={stage >= lastStage}>
           下一步 →
         </Btn>
         <Btn onClick={() => setStage(0)}>↺ 重來</Btn>

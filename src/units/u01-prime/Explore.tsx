@@ -132,7 +132,7 @@ function FactorTree() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-lg">{current} ÷</span>
           {DIVISORS.map((p) => (
-            <Btn key={p} onClick={() => tryDiv(p)}>
+            <Btn key={p} sound={current % p === 0 ? "step" : undefined} onClick={() => tryDiv(p)}>
               {p}
             </Btn>
           ))}

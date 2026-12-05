@@ -138,7 +138,7 @@ function FactorVenn() {
       )}
 
       <div className="flex gap-2">
-        <Btn variant="primary" onClick={() => setStep((s) => Math.min(s + 1, 3))} disabled={step >= 3}>
+        <Btn variant="primary" sound={step === 2 ? "complete" : "step"} onClick={() => setStep((s) => Math.min(s + 1, 3))} disabled={step >= 3}>
           下一步 →
         </Btn>
         <Btn onClick={() => setStep(0)}>↺ 重來</Btn>

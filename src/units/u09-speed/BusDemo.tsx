@@ -4,14 +4,15 @@ import Demo, { moveTo, type DemoStep } from '../../components/Demo';
 const START = 90; // 0 公尺的位置
 const SEG = 160; // 每 500 公尺（1 分鐘）的長度
 const ROAD_Y = 170;
+const FLAG_DELAY = 1700;
 const MINUTES = [1, 2, 3, 4];
 
 const steps: DemoStep[] = [
   { say: <>公車的時速是 30 公里，一小時走 30000 公尺。一小時有 60 分鐘，所以每分鐘走 30000 ÷ 60 = <b>500 公尺</b>。</>, ms: 5200 },
-  { say: <>過了 1 分鐘，走了 500 公尺。插一支旗子！</>, ms: 2600 },
-  { say: <>2 分鐘：又走了一樣長的 500 公尺，一共 1000 公尺。</>, ms: 2600 },
-  { say: <>3 分鐘：1500 公尺。每一段都一樣長！</>, ms: 2600 },
-  { say: <>4 分鐘：2000 公尺。</>, ms: 2600 },
+  { say: <>過了 1 分鐘，走了 500 公尺。插一支旗子！</>, sound: { cue: 'step', delay: FLAG_DELAY }, ms: 2600 },
+  { say: <>2 分鐘：又走了一樣長的 500 公尺，一共 1000 公尺。</>, sound: { cue: 'step', delay: FLAG_DELAY }, ms: 2600 },
+  { say: <>3 分鐘：1500 公尺。每一段都一樣長！</>, sound: { cue: 'step', delay: FLAG_DELAY }, ms: 2600 },
+  { say: <>4 分鐘：2000 公尺。</>, sound: { cue: 'step', delay: FLAG_DELAY }, ms: 2600 },
   { say: <>距離 = 速度 × 時間：500 × 4 = <b>2000 公尺</b>。</>, ms: 4000 },
   {
     say: (
@@ -19,6 +20,7 @@ const steps: DemoStep[] = [
         把一小時走的 30000 公尺平分成 60 段，每段代表一分鐘走的 500 公尺。橘色的 4 段就是這次走的 2000 公尺。
       </>
     ),
+    sound: { cue: 'complete' },
   },
 ];
 
@@ -88,14 +90,14 @@ export default function BusDemo() {
 
             {/* 每分鐘的旗子 */}
             {MINUTES.map((m) => (
-              <g key={m} style={moveTo(START + m * SEG, ROAD_Y, { ms: 500, delay: step === m ? 1700 : 0, opacity: step >= m ? 1 : 0 })}>
+              <g key={m} style={moveTo(START + m * SEG, ROAD_Y, { ms: 500, delay: step === m ? FLAG_DELAY : 0, opacity: step >= m ? 1 : 0 })}>
                 <Flag label={`${m} 分`} />
               </g>
             ))}
 
             {/* 每一段 500 公尺 */}
             {MINUTES.map((m) => (
-              <g key={`seg${m}`} opacity={step >= m ? 1 : 0} style={{ transition: 'opacity 500ms ease 1700ms' }}>
+              <g key={`seg${m}`} opacity={step >= m ? 1 : 0} style={{ transition: `opacity 500ms ease ${FLAG_DELAY}ms` }}>
                 <path d={`M${START + (m - 1) * SEG + 6} ${ROAD_Y - 64} h${SEG - 12}`} stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
                 <text x={START + (m - 0.5) * SEG} y={ROAD_Y - 74} textAnchor="middle" fontSize="15" fontWeight="700" fill="#b45309">
                   500 公尺
